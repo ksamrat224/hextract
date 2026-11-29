@@ -10,7 +10,7 @@ The run, current chamber, arena return position, revealed items and deadline are
 
 ## Scope and next gate
 
-The two-slot inventory intentionally makes the third item a choice. Moving enemies, floor hazards, competitive rankings and onchain extraction are deferred until player feedback. Distinct reward rules, timed gameplay and early extraction require a separate versioned program and a fairness/recovery design before any verified Devnet release. Existing V5/V6 hunts and reservations must remain recoverable. The manual Phantom checklist and normal-app V6 activation remain separate pending release checks.
+The two-slot inventory intentionally makes the third item a choice. Phase 3 implements one patrolling slime and one spike tile in the arena for new runs. Human hazard playtesting, competitive rankings and onchain extraction remain pending. Distinct reward rules, timed gameplay and early extraction require a separate versioned program and a fairness/recovery design before any verified Devnet release. Existing V5/V6 hunts and reservations must remain recoverable. The manual Phantom checklist and normal-app V6 activation remain separate pending release checks.
 
 ## Playtest observations
 
@@ -47,3 +47,15 @@ Verification: 32 extraction rules, browser and keyboard tests passed, including 
 Extraction now uses the same remaining-height approach as the main hunt: a `100dvh` shell, compact header/stats, a flexible Phaser frame and aligned movement controls. The page and objective sidebar do not scroll. The final result panel contains the banked score, encounter/health summary and both replay/details actions; the complete breakdown and history are available in a separate Run details dialog. Its close control stays visible while its body scrolls. Active inventory is likewise available through a dedicated dialog, with Escape dismissal and focus restoration. Modal windows block movement, interaction and hold-to-extract shortcuts; the run timer still continues.
 
 Layout assertions cover ready, active and settled states at 375×667, 768×900, 1280×720 and 844×390, plus ready/active at 1920×1080. They check both document axes, sidebar content height and action bounds rather than merely hiding scrollbars. Gameplay rules, artwork and transaction behavior remain unchanged. These are local frontend changes, not a deployment or wallet-verification result.
+
+## Phase 3 — arena hazards
+
+New runs use browser-save format 3 (unrelated to onchain hunt reward versions). One slime patrols the lower central passage from `(6,6)` to `(9,6)` and back, dealing 10 HP on same-tile contact. A marked spike tile at `(7,4)` deals 20 HP while active. Resting, warning and active states use different symbols and outlines; the slime shows its next step. No new walls, shortcuts, purchased assets or sounds are introduced.
+
+Environmental hits give one second of immunity and record actual HP lost. Curse and failed encounter damage bypass environmental immunity. Damage interrupts extraction; deadline and death checks take precedence over collection. Normal slime steps last 900 ms, speeding up to 650 ms when 90 seconds remain. Spikes normally rest for 2,400 ms, warn for 1,200 ms and activate for 600 ms; heightened danger shortens resting to 1,600 ms at a cycle boundary. At 30 seconds the objective warns the player to escape.
+
+A rules-owned 100 ms update advances hazards only in the visible arena with no dialog open. Chambers, inventory/encounter/help dialogs and hidden tabs freeze hazards, not the original three-minute deadline. Long scheduling gaps do not replay accumulated collisions. Reload and chamber return grant one second of protection; reload preserves the original deadline, room outcomes, inventory, HP and hazard progress. Hazard clock changes persist at most once per second; gameplay changes, damage and page hiding flush state immediately. Local-storage failure still permits session-only play. Version-1/2 saves finish without hazards; Play again explicitly starts format 3.
+
+The compact HUD includes the danger stage and a How to survive dialog. Static pixel cues and text work with reduced motion and add no sound. Human balance feedback is pending: verify that danger is avoidable, alternate routes matter and three minutes still feels fair. Automated path checks prove reachability, not fun or competitive fairness. Full verification is recorded in [the phase log](phase-log.md).
+
+Phase 3 verification: frontend lint, production build and the final full browser suite (**171 passed**) succeeded. Original SVG assets, program/client instruction interfaces and normal-app feature flags remain unchanged. Human balance acceptance is still pending.

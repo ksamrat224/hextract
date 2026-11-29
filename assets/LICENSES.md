@@ -16,3 +16,7 @@ The six guardian lore entries and cosmetic route badges were written for this re
 - **Silkscreen**, Copyright 2001 The Silkscreen Project Authors. Source: [Google Fonts / Silkscreen](https://github.com/google/fonts/tree/main/ofl/silkscreen). SIL Open Font License 1.1; full notice ships at `app/public/licenses/silkscreen-OFL.txt`.
 
 Both fonts are self-hosted through Next.js font optimization. The dashboard adopts the supplied `design.md` and reference's layout direction without copying replacement dungeon artwork. Existing door, player, floor and wall SVGs remain unchanged.
+
+## Extraction hazards
+
+The slime, next-step marker, spike tile and damage outline are original programmatic Phaser graphics authored for this repository. No third-party visual or sound asset is added. Existing door, player, floor and wall SVGs remain unchanged.

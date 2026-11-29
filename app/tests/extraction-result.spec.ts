@@ -19,7 +19,8 @@ test("recap records exact replacements and terminal time without changing scores
 for (const [width,height] of [[375,667],[768,900],[1280,720],[844,390]]) {
   test(`informative extraction recap at ${width}x${height}`,async ({page}) => {
     await page.setViewportSize({width,height});
-    const run={...newRun(Date.now()-60000),endedAt:Date.now(),status:"extracted",banked:44,opened:7,items:[{room:0,value:23},{room:2,value:21}],history:["Safe Vault: found 23 demo gold.","Trap Vault: found 86 demo gold.","Healing Vault: found 21 demo gold.","Replaced Trap Vault relic (86 gold) with Healing Vault relic (21 gold)."]};
+    const endedAt=Date.now();
+    const run={...newRun(endedAt-60000),endedAt,status:"extracted",banked:44,opened:7,items:[{room:0,value:23},{room:2,value:21}],history:["Safe Vault: found 23 demo gold.","Trap Vault: found 86 demo gold.","Healing Vault: found 21 demo gold.","Replaced Trap Vault relic (86 gold) with Healing Vault relic (21 gold)."]};
     await page.addInitScript(({key,run})=>localStorage.setItem(key,JSON.stringify(run)),{key:EXTRACTION_STORAGE,run});
     await page.goto("/extraction");
     const recap=page.getByRole("region",{name:"Run recap"});

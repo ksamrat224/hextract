@@ -13,6 +13,7 @@ import {
 import { QUESTS } from "./quest-rules";
 import { GATES } from "./wager-rules";
 import { GUARDIANS } from "./hunt-discovery";
+import type { HazardView } from "./extraction-hazards";
 import type { ChamberLayout } from "./extraction-chambers";
 
 type Props = {
@@ -26,6 +27,7 @@ type Props = {
   exploration?: { tiles: readonly string[] };
   portal?: { x: number; y: number };
   chamber?: ChamberLayout;
+  extractionHazards?: HazardView;
 };
 
 export function PhaserBoard({
@@ -39,7 +41,10 @@ export function PhaserBoard({
   exploration,
   portal,
   chamber,
+  extractionHazards,
 }: Props) {
+  const hazardRef = useRef(extractionHazards);
+  hazardRef.current = extractionHazards;
   const explorationRef = useRef(exploration);
   explorationRef.current = exploration;
   const host = useRef<HTMLDivElement>(null);
@@ -80,6 +85,8 @@ export function PhaserBoard({
         private encounterArt?: import("phaser").GameObjects.Graphics;
         private keys?: Record<string, import("phaser").Input.Keyboard.Key>;
         private lastStep = 0;
+        private hazardArt?: import("phaser").GameObjects.Graphics;
+        private hazardLabel?: import("phaser").GameObjects.Text;
         constructor() {
           super("dungeon");
         }
@@ -234,6 +241,8 @@ export function PhaserBoard({
               fontSize: "19px",
             });
           }
+          this.hazardArt = this.add.graphics().setDepth(2);
+          this.hazardLabel = this.add.text(0, 0, "", {fontFamily: "monospace", fontSize: "22px", color: "#fff2d4"}).setOrigin(0.5).setDepth(2);
           this.player = this.add.image(stateRef.current.x * tile + 19, stateRef.current.y * tile + 19, "player-art");
           if (wagerMode) {
             [
@@ -278,6 +287,29 @@ export function PhaserBoard({
         }
         update(time: number) {
           const current = stateRef.current;
+          const hazard = hazardRef.current;
+          const art = this.hazardArt;
+          art?.clear();
+          this.hazardLabel?.setVisible(!!hazard && !chamber);
+          if (hazard && art && !chamber) {
+            this.player?.setDepth(3);
+            const sx = hazard.slime.x * tile + 19, sy = hazard.slime.y * tile + 19;
+            const nx = hazard.next.x * tile + 19, ny = hazard.next.y * tile + 19;
+            art.lineStyle(2, 0x83d7c5, 0.8).strokeRect(nx - 11, ny - 11, 22, 22);
+            art.lineBetween(sx, sy, nx, ny);
+            art.fillStyle(0x386c49).fillRect(sx - 13, sy - 6, 26, 16);
+            art.fillStyle(0x83d7a0).fillRect(sx - 10, sy - 12, 20, 17);
+            art.fillStyle(0x172119).fillRect(sx - 6, sy - 7, 4, 4).fillRect(sx + 3, sy - 7, 4, 4);
+            const px = hazard.spike.x * tile + 19, py = hazard.spike.y * tile + 19;
+            const color = hazard.phase === "Active" ? 0xe98c78 : hazard.phase === "Warning" ? 0xf2c46e : 0xb8aa95;
+            art.lineStyle(hazard.phase === "Resting" ? 2 : 3, color).strokeRect(px - 16, py - 16, 32, 32);
+            if (hazard.phase === "Active") {
+              for (let i = -1; i <= 1; i++) art.fillStyle(color).fillTriangle(px+i*9-4, py+12, px+i*9, py+3, px+i*9+4, py+12);
+            }
+            this.hazardLabel?.setPosition(px, py - 3).setText(hazard.phase === "Active" ? "×" : hazard.phase === "Warning" ? "!" : "−");
+            if (hazard.hit) art.lineStyle(3, 0xf2c46e).strokeRect(current.x*tile+3,current.y*tile+3,32,32);
+          }
+
           const tiles = explorationRef.current?.tiles;
           if (tiles !== this.lastTiles) {
             const visible = new Set(tiles);
@@ -397,6 +429,7 @@ export function PhaserBoard({
       <div
         ref={host}
         className="game-canvas"
+        aria-description={extractionHazards ? `Spikes at 7,4: ${extractionHazards.phase}. Slime at ${extractionHazards.slime.x},${extractionHazards.slime.y}; next tile ${extractionHazards.next.x},${extractionHazards.next.y}.` : undefined}
         aria-label={chamber ? `${chamber.object} chamber: use WASD or arrow keys to move` : "Dungeon map: use WASD or arrow keys to move"}
       />
       <div className="touch-controls" aria-label="Touch game controls">

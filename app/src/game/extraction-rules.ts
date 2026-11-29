@@ -1,3 +1,4 @@
+import { initialHazards, validHazards, type HazardState } from "./extraction-hazards";
 import { CHAMBERS, CHAMBER_SPAWN, chamberWalkable } from "./extraction-chambers";
 import { distance, isWalkable, type Direction } from "./model";
 import { QUESTS, STEP_DELTAS } from "./hunt-rules";
@@ -14,13 +15,13 @@ export const ROOMS = [
 ] as const;
 export type Item = { room: number; value: number };
 export type ExtractionRun = {
-  version: 2; chamberId: number | null; arenaPosition: { x: number; y: number } | null; startedAt: number; x: number; y: number; hp: number;
+  version: 2 | 3; hazards?: HazardState; chamberId: number | null; arenaPosition: { x: number; y: number } | null; startedAt: number; x: number; y: number; hp: number;
   opened: number; cursed: boolean; items: Item[]; offer: Item | null;
   history: string[]; status: "active" | "extracted" | "dead" | "timed_out";
   banked: number; endedAt?: number;
 };
 export function newRun(now: number): ExtractionRun {
-  return { version: 2, chamberId: null, arenaPosition: null, startedAt: now, x: 1, y: 1, hp: 100, opened: 0, cursed: false, items: [], offer: null, history: [], status: "active", banked: 0 };
+  return { version: 3, hazards: initialHazards(), chamberId: null, arenaPosition: null, startedAt: now, x: 1, y: 1, hp: 100, opened: 0, cursed: false, items: [], offer: null, history: [], status: "active", banked: 0 };
 }
 export function timeLeft(run: ExtractionRun, now: number) { return Math.max(0, Math.ceil((run.startedAt + 180_000 - now) / 1000)); }
 export function expire(run: ExtractionRun, now: number): ExtractionRun {
@@ -81,15 +82,19 @@ export function enterChamber(run: ExtractionRun, id: number): ExtractionRun {
 }
 export function leaveChamber(run: ExtractionRun): ExtractionRun {
   if (run.status !== "active" || run.offer || run.chamberId === null || !run.arenaPosition || distance(run, CHAMBERS[run.chamberId].entrance) > 1) return run;
-  return { ...run, ...run.arenaPosition, chamberId: null, arenaPosition: null };
+  return { ...run, ...run.arenaPosition, chamberId: null, arenaPosition: null, ...(run.hazards ? {hazards: {...run.hazards, immuneUntilMs: Math.max(run.hazards.immuneUntilMs, run.hazards.elapsedMs + 1000)}} : {}) };
 }
 export function restoreExtraction(raw: string, now: number): ExtractionRun | null {
   try {
     const value = JSON.parse(raw);
-    if (!value || (value.version !== 1 && value.version !== 2) || !Array.isArray(value.items) || !Array.isArray(value.history) || !Number.isFinite(value.startedAt) || !Number.isInteger(value.opened) || !Number.isFinite(value.hp) || !["active", "extracted", "dead", "timed_out"].includes(value.status)) return null;
+    if (!value || (value.version !== 1 && value.version !== 2 && value.version !== 3) || !Array.isArray(value.items) || !Array.isArray(value.history) || !Number.isFinite(value.startedAt) || !Number.isInteger(value.opened) || !Number.isFinite(value.hp) || !["active", "extracted", "dead", "timed_out"].includes(value.status)) return null;
     if (value.version === 1) { value.version = 2; value.chamberId = null; value.arenaPosition = null; }
     if (value.chamberId !== null && (!Number.isInteger(value.chamberId) || !CHAMBERS[value.chamberId] || !value.arenaPosition || !isWalkable(value.arenaPosition.x, value.arenaPosition.y))) return null;
     if (!(value.chamberId === null ? isWalkable(value.x, value.y) : chamberWalkable(value.chamberId, value.x, value.y))) return null;
+    if (value.version === 3) {
+      if (!validHazards(value.hazards)) return null;
+      if (value.status === "active") value.hazards.immuneUntilMs = Math.max(value.hazards.immuneUntilMs, value.hazards.elapsedMs + 1000);
+    } else delete value.hazards;
     return expire(value as ExtractionRun, now);
   } catch { return null; }
 }

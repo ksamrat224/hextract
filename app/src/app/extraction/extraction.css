@@ -203,3 +203,16 @@
   .extraction-live-actions > :only-child { grid-column: 1 / -1; }
   .extraction-live-actions button { padding: 6px; font-size: 10px; }
 }
+.extraction-intro { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.extraction-shell .extraction-help { flex: none; padding: 6px 10px; font-size: 10px; }
+.extraction-danger { font: inherit; color: var(--extract-gold); }
+.extraction-objective { min-height: 2.8em; }
+.extraction-dialog li { margin-block: 12px; line-height: 1.6; }
+@media (max-height: 500px) {
+  .extraction-intro { margin-top: -2px; }
+  .extraction-shell .extraction-help { min-height: 44px; }
+}
+@media (max-height: 500px) {
+  .extraction-shell { position: relative; }
+  .extraction-shell .extraction-help { position: absolute; top: 8px; right: 180px; }
+}

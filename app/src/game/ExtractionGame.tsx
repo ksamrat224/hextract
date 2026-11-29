@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { ExtractionHelp } from "./ExtractionHelp";
+import { dangerStage, hazardView, stepEnvironment } from "./extraction-hazards";
 import { ExtractionInventory } from "./ExtractionInventory";
 import { ExtractionResult } from "./ExtractionResult";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -7,7 +9,7 @@ import { PhaserBoard } from "./PhaserBoard";
 import { distance, INITIAL_DEMO, type Direction } from "./model";
 import { QUESTS } from "./hunt-rules";
 import { CHAMBERS } from "./extraction-chambers";
-import { EXTRACTION_PORTAL, EXTRACTION_STORAGE, ROOMS, enterChamber, leaveChamber, restoreExtraction, decideOffer, expire, extractRun, moveRun, newRun, openRoom, randomValue, roomCount, timeLeft, type ExtractionRun } from "./extraction-rules";
+import { EXTRACTION_PORTAL, EXTRACTION_STORAGE, ROOMS, enterChamber, leaveChamber, restoreExtraction, decideOffer, extractRun, moveRun, newRun, openRoom, randomValue, roomCount, timeLeft, type ExtractionRun } from "./extraction-rules";
 
 function loadRun(): { run: ExtractionRun | null; storage: boolean } {
   try {
@@ -20,6 +22,8 @@ function loadRun(): { run: ExtractionRun | null; storage: boolean } {
 export function ExtractionGame() {
   const [run, setRun] = useState<ExtractionRun | null>(null);
   const runRef = useRef<ExtractionRun | null>(null);
+  const lastFrame = useRef(0);
+  const lastStored = useRef(0);
   const [loaded, setLoaded] = useState(false);
   const [storage, setStorage] = useState(true);
   const [now, setNow] = useState(0);
@@ -31,9 +35,11 @@ export function ExtractionGame() {
   const dialog = useRef<HTMLDialogElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
 
-  const save = useCallback((next: ExtractionRun) => {
+  const save = useCallback((next: ExtractionRun, persist = true) => {
     runRef.current = next;
     setRun(next);
+    if (!persist) return;
+    lastStored.current = Date.now();
     try { localStorage.setItem(EXTRACTION_STORAGE, JSON.stringify(next)); }
     catch { setStorage(false); }
   }, []);
@@ -46,6 +52,7 @@ export function ExtractionGame() {
   useEffect(() => {
     const saved = loadRun();
     runRef.current = saved.run;
+    lastFrame.current = Date.now();
     const timeout = setTimeout(() => { setRun(saved.run); setStorage(saved.storage); setNow(Date.now()); setLoaded(true); }, 0);
     return () => clearTimeout(timeout);
   }, []);
@@ -54,9 +61,14 @@ export function ExtractionGame() {
       const time = Date.now(); setNow(time);
       const current = runRef.current;
       if (current) {
-        const next = expire(current, time);
-        if (next !== current) { cancelHold(); save(next); }
+        const next = stepEnvironment(current, time, time - lastFrame.current, !document.hidden && !document.querySelector("dialog[open]"));
+        if (next !== current) {
+          const important = next.hp !== current.hp || next.status !== current.status;
+          if (important) cancelHold();
+          save(next, important || time - lastStored.current >= 1000);
+        }
       }
+      lastFrame.current = time;
     }, 100);
     return () => { clearInterval(tick); if (holdTimer.current) clearTimeout(holdTimer.current); };
   }, [save, cancelHold]);
@@ -80,8 +92,10 @@ export function ExtractionGame() {
   const apply = (fn: (current: ExtractionRun) => ExtractionRun) => {
     const current = runRef.current;
     if (!current) return;
-    const timed = expire(current, Date.now());
-    const next = timed.status === "active" ? fn(timed) : timed;
+    const time = Date.now();
+    const next = stepEnvironment(current, time, time - lastFrame.current, !document.hidden && !document.querySelector("dialog[open]"), fn);
+    lastFrame.current = time;
+    if (next.hp !== current.hp || next.status !== current.status) cancelHold();
     if (next !== current) save(next);
   };
   const move = (direction: Direction) => {
@@ -114,7 +128,12 @@ export function ExtractionGame() {
     holdingRef.current = true; setHolding(true);
     holdTimer.current = setTimeout(() => {
       holdTimer.current = null; holdingRef.current = false; setHolding(false);
-      apply(current => extractRun(current, Date.now()));
+      const current = runRef.current;
+      const time = Date.now();
+      if (!current || document.hidden || document.querySelector("dialog[open]")) return;
+      const checked = stepEnvironment(current, time, time - lastFrame.current, true);
+      lastFrame.current = time;
+      save(checked.hp < current.hp ? checked : extractRun(checked, time));
     }, 2000);
   };
   useEffect(() => {
@@ -124,26 +143,32 @@ export function ExtractionGame() {
     };
     const keyup = (event: KeyboardEvent) => { if (event.key.toLowerCase() === "e") cancelHold(); };
     const blur = () => cancelHold();
-    const visibility = () => { if (document.hidden) cancelHold(); };
-    window.addEventListener("keydown", keydown, true); window.addEventListener("keyup", keyup); window.addEventListener("blur", blur); document.addEventListener("visibilitychange", visibility);
-    return () => { window.removeEventListener("keydown", keydown, true); window.removeEventListener("keyup", keyup); window.removeEventListener("blur", blur); document.removeEventListener("visibilitychange", visibility); };
+    const visibility = () => {
+      lastFrame.current = Date.now();
+      if (document.hidden) { cancelHold(); if (runRef.current) save(runRef.current); }
+    };
+    const pagehide = () => { cancelHold(); if (runRef.current) save(runRef.current); };
+    window.addEventListener("keydown", keydown, true); window.addEventListener("keyup", keyup); window.addEventListener("blur", blur); window.addEventListener("pagehide", pagehide); document.addEventListener("visibilitychange", visibility);
+    return () => { window.removeEventListener("keydown", keydown, true); window.removeEventListener("keyup", keyup); window.removeEventListener("blur", blur); window.removeEventListener("pagehide", pagehide); document.removeEventListener("visibilitychange", visibility); };
   });
   const remaining = run ? timeLeft(run, run.status === "active" ? now || run.startedAt : run.endedAt ?? run.startedAt) : 180;
   const board = { ...INITIAL_DEMO, x: run?.x ?? 1, y: run?.y ?? 1, hp: run?.hp ?? 100, opened: run?.opened ?? 0, secondsLeft: remaining, outcome: run?.status === "active" ? "active" as const : "escaped" as const };
+  const hazards = run?.hazards && !chamber ? hazardView(run.hazards) : undefined;
+  const stage = run?.hazards && run.status === "active" ? dangerStage(run, now || run.startedAt) : undefined;
   const challengePhase = challengeAt === null ? 0 : (now - challengeAt) % 2000;
   return <main className="extraction-shell">
     <header className="extraction-header"><div><span className="extraction-kicker">LOOT OR LOSE · LOCAL PRACTICE</span><h1>Extraction Practice</h1></div><Link href="/" className="extraction-back">← Back to hunt</Link></header>
-    <p className="extraction-intro">Free practice · Demo gold has no cash value · No wallet or blockchain receipt</p>
+    <div className="extraction-intro"><span>Free practice · Demo gold has no cash value · No wallet or blockchain receipt</span><ExtractionHelp /></div>
     {!storage && <p role="status" className="extraction-warning">Local storage is unavailable. This run works until you leave or reload this page.</p>}
     <section className="extraction-stats" aria-label="Run status">
       <div><span>Health</span><strong>{run?.hp ?? 100} / 100</strong></div>
-      <div><span>Time remaining</span><strong>{run && run.status !== "active" && run.endedAt === undefined ? "—" : `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2,"0")}`}</strong></div>
+      <div><span>Time remaining{stage && <span className="extraction-danger" aria-label="Danger stage"> · {stage}</span>}</span><strong>{run && run.status !== "active" && run.endedAt === undefined ? "—" : `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2,"0")}`}</strong></div>
       <div><span>Encounters</span><strong>{run ? roomCount(run) : 0} / 3</strong></div>
       <div><span>Carried</span><strong>{run?.items.reduce((n, item) => n + item.value, 0) ?? 0} gold</strong></div>
     </section>
-    <div className="extraction-layout"><section className="extraction-board"><PhaserBoard state={board} onMove={move} onInteract={interact} wagerMode questMode portal={chamber ? undefined : EXTRACTION_PORTAL} chamber={chamber} gatePhase="exploring" gateIndex={nearby?.id ?? 255} /></section>
+    <div className="extraction-layout"><section className="extraction-board"><PhaserBoard state={board} onMove={move} onInteract={interact} wagerMode questMode portal={chamber ? undefined : EXTRACTION_PORTAL} chamber={chamber} extractionHazards={hazards} gatePhase="exploring" gateIndex={nearby?.id ?? 255} /></section>
       <aside className="extraction-panel">
-        {!loaded ? <p>Loading practice…</p> : !run ? <><h2>Ready to explore?</h2><p>Enter a door, explore its chamber and reach its encounter. Complete up to three rooms, carry two relics, then extract at the blue arena portal.</p><button className="extract-primary" onClick={() => { const start = Date.now(); setNow(start); save(newRun(start)); }}>Start run</button></> : run.status !== "active" ? <ExtractionResult run={run} storageAvailable={storage} onReplay={() => { const start = Date.now(); setNow(start); save(newRun(start)); }} /> : <><p className="extraction-location" role="status" aria-label="Current location">{chamber ? `Inside ${ROOMS[chamber.id].name}` : "Dungeon arena"}</p><h2>{atReturn ? "Return doorway" : atEncounter && chamber ? chamber.object : chamber ? ROOMS[chamber.id].name : atPortal ? "Extraction portal" : nearby ? ROOMS[nearby.id].name : "Explore the dungeon"}</h2><p>{atReturn ? "Step through this doorway to return to the arena." : chamber ? (run.opened & (1 << chamber.id) ? "Encounter cleared. Return to the doorway." : atEncounter ? ROOMS[chamber.id].hint : "Walk to the encounter inside this chamber.") : atPortal ? "Hold Extract for two seconds to bank your carried loot." : nearby ? ROOMS[nearby.id].hint : roomCount(run) >= 3 ? "Three rooms completed. Head to the blue portal." : "Enter any numbered door. Return to the blue portal to extract."}</p>{run.cursed && <p className="extraction-warning">Cursed: attempting your next encounter costs 15 HP.</p>}<div className="extraction-live-actions">{atReturn ? <button className="extract-primary" onClick={interact}>Return to arena</button> : atEncounter ? <button className="extract-primary" onClick={interact}>Inspect encounter</button> : nearby && roomCount(run) < 3 ? <button className="extract-primary" onClick={interact}>Enter chamber</button> : null}{atPortal && <button className="extract-primary extraction-hold" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); beginHold(); }} onPointerUp={cancelHold} onPointerCancel={cancelHold} onLostPointerCapture={cancelHold} onKeyDown={e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); beginHold(); } }} onKeyUp={e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); cancelHold(); } }} onBlur={cancelHold}>{holding ? "Extracting… keep holding" : "Hold to extract · E"}</button>}<ExtractionInventory items={run.items} /></div></>}
+        {!loaded ? <p>Loading practice…</p> : !run ? <><h2>Ready to explore?</h2><p>Explore up to three chambers, carry two relics and avoid arena hazards. Hold Extract at the blue portal before time runs out.</p><button className="extract-primary" onClick={() => { const start = Date.now(); setNow(start); save(newRun(start)); }}>Start run</button></> : run.status !== "active" ? <ExtractionResult run={run} storageAvailable={storage} onReplay={() => { const start = Date.now(); setNow(start); save(newRun(start)); }} /> : <><p className="extraction-location" role="status" aria-label="Current location">{chamber ? `Inside ${ROOMS[chamber.id].name}` : "Dungeon arena"}</p><h2>{atReturn ? "Return doorway" : atEncounter && chamber ? chamber.object : chamber ? ROOMS[chamber.id].name : atPortal ? "Extraction portal" : nearby ? ROOMS[nearby.id].name : "Explore the dungeon"}</h2><p className="extraction-objective" role="status">{hazards?.hit ? `${hazards.hit.source} hit: −${hazards.hit.damage} HP.` : stage === "Escape now" && !chamber && !atPortal ? "30 seconds remaining — reach the portal." : atReturn ? "Step through this doorway to return to the arena." : chamber ? (run.opened & (1 << chamber.id) ? "Encounter cleared. Return to the doorway." : atEncounter ? ROOMS[chamber.id].hint : "Walk to the encounter inside this chamber.") : atPortal ? "Hold Extract for two seconds to bank your carried loot." : nearby ? ROOMS[nearby.id].hint : roomCount(run) >= 3 ? "Three rooms completed. Head to the blue portal." : "Enter any numbered door. Return to the blue portal to extract."}</p>{run.cursed && <p className="extraction-warning">Cursed: attempting your next encounter costs 15 HP.</p>}<div className="extraction-live-actions">{atReturn ? <button className="extract-primary" onClick={interact}>Return to arena</button> : atEncounter ? <button className="extract-primary" onClick={interact}>Inspect encounter</button> : nearby && roomCount(run) < 3 ? <button className="extract-primary" onClick={interact}>Enter chamber</button> : null}{atPortal && <button className="extract-primary extraction-hold" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); beginHold(); }} onPointerUp={cancelHold} onPointerCancel={cancelHold} onLostPointerCapture={cancelHold} onKeyDown={e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); beginHold(); } }} onKeyUp={e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); cancelHold(); } }} onBlur={cancelHold}>{holding ? "Extracting… keep holding" : "Hold to extract · E"}</button>}<ExtractionInventory items={run.items} /></div></>}
       </aside></div>
     <dialog ref={dialog} className="extraction-dialog" aria-labelledby="extraction-dialog-title" onKeyDown={event => {
       if (event.key !== "Tab") return;

@@ -4,7 +4,7 @@
 
 The active game is the V5/V6 hunt: stake once, walk to any three distinct guardians, reveal independent rewards from a shared pool, and collect once. V6 practice and the compatible deployed program already exist. Normal devnet creation remains V5 until required manual Phantom verification passes. See [V6 status](docs/HUNTS_V6.md).
 
-MagicBlock delegation, authenticated VRF, sessions, approach-path validation, proof recomputation and exactly-once settlement are implemented. Earlier V1/V2 code has HP, a deadline and exits; it is not the current hunt. Inventory, six room-specific reward tables and an authoritative leaderboard are not implemented.
+MagicBlock delegation, authenticated VRF, sessions, approach-path validation, proof recomputation and exactly-once settlement are implemented. Earlier V1/V2 code has HP, a deadline and exits; it is not the current hunt. The hunt has no extraction inventory or room-specific rewards. The separate local extraction prototype below has those mechanics; an authoritative leaderboard is not implemented.
 
 Current code lives under `app/src/game/` and `programs/loot_or_lose/src/`. Original idea, requirements and setup files are historical documents in `docs/archive/`.
 
@@ -28,7 +28,15 @@ The Daily Route is cosmetic and browser-local. It does not prove movement onchai
 
 ## Extraction practice prototype
 
-A separate free local prototype now implements six explorable chambers entered through arena doors, distinct encounters, health, a two-item inventory, a 180-second countdown and portal extraction. Each chamber has a walkable layout, an encounter object and a doorway returning to the saved arena position. It retains the existing map and hunt. Its scoring is browser-local; real player feedback is pending. See [phase log](docs/EXTRACTION_PRACTICE.md). Moving enemies, floor hazards and competitive or onchain extraction remain future work.
+A separate free local prototype now implements six explorable chambers entered through arena doors, distinct encounters, health, a two-item inventory, a 180-second countdown and portal extraction. Each chamber has a walkable layout, an encounter object and a doorway returning to the saved arena position. It retains the existing map and hunt. Its scoring is browser-local; real player feedback is pending. See [phase log](docs/EXTRACTION_PRACTICE.md). Phase 3 now adds one deterministic arena slime, a telegraphed spike tile, environmental damage protection and timer-based escalation. Human playtesting is still pending; competitive and onchain extraction remain future work.
+
+## Phase 3 — local hazard implementation (November 29, 2026)
+
+New Extraction Practice runs use save format 3 with a slime patrolling `(6,6)`–`(9,6)` (10 HP contact damage) and spikes at `(7,4)` (20 HP). Environmental damage grants one second of immunity; curse and room-challenge damage remain independent. Slime steps accelerate from 900 ms to 650 ms after 90 seconds remain. Spikes use 2,400/1,200/600 ms rest/warning/active phases; the resting phase becomes 1,600 ms after the next cycle boundary at heightened danger. The final 30 seconds show an escape warning.
+
+Hazards freeze inside chambers, open dialogs and hidden tabs; the original deadline continues. Reload preserves progress and gives one second of environmental protection without offline catch-up damage. Versions 1/2 finish under their original hazard-free rules; only a new explicit run enables hazards. The HUD stays compact with How to survive instructions, original vector artwork, reduced-motion-safe cues and run-history damage records.
+
+This completes the Phase 3 implementation, not the human fun/balance acceptance gate. Playtest alternate routes and confirm risk readability and the three-minute pacing before moving to Phase 4. See [Phase 3 log](docs/phase-log.md).
 
 ## Future separate rules version — extraction competition
 
