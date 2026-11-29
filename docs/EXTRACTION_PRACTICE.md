@@ -35,3 +35,9 @@ Extraction titles, stat values and buttons now use the already installed Silkscr
 Encounter dialogs focus the primary action, wrap Tab and Shift+Tab within the popup, and use native Enter and Space activation. Escape dismisses an encounter and restores focus; inventory overflow still needs an explicit choice. E remains the arena/chamber interaction key, and extraction retains its hold control. Screenshot review covers 375×667, 768×900, 1280×720 and 844×390. Nine targeted UI/keyboard checks and the production build passed. No new font, package, game rule change or deployment is part of this pass.
 
 Pixel UI verification: the full browser suite passed **147 tests**; frontend lint and the production build passed. The focused keyboard suite also checks forward/backward focus wrapping and the inventory dialog in landscape. This remains local UI verification, not a manual Phantom run or a deployment.
+
+## Informative run recap
+
+Results now separate the banked score from the final carried inventory, showing each relic's room and value, completed encounters, remaining health and recorded run duration. Death and timeout explain why carried gold was lost. Room history is expandable; new inventory decisions identify the exact relics and values replaced or left behind, and healing records the actual HP restored. Existing saves remain compatible; older results without an end timestamp show “Not recorded” instead of inventing a duration. Storage failures are disclosed in the recap. The result timer freezes at completion, and Play again starts a fresh run explicitly.
+
+Verification: 32 extraction rules, browser and keyboard tests passed, including six new recap checks and layouts at 375×667, 768×900, 1280×720 and 844×390. Existing hunt balances, programs, reward tables and deployment flags are unchanged.

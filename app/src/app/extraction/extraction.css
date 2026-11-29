@@ -123,3 +123,41 @@
   .extraction-header h1 { font-size: 18px; }
   .extraction-stats strong { font-size: 18px; }
 }
+
+/* Result hierarchy: banked score, exact carried-item sum, then optional history. */
+.extraction-result { display: grid; gap: 20px; min-width: 0; }
+.extraction-result header p { margin: 0; }
+.extraction-result header h2 { margin: 8px 0 12px; }
+.extraction-score { padding: 16px; border: 1px solid var(--extract-border); border-radius: 8px; background: #211a14; }
+.extraction-score > span { display: block; font-size: 12px; color: var(--extract-text); }
+.extraction-score > strong { display: block; font: 400 36px/1.5 var(--font-hunt-display), monospace; color: var(--extract-gold); }
+.extraction-score p { margin: 4px 0 0; }
+.extraction-recap-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; margin: 0; }
+.extraction-recap-stats dt { font-size: 12px; color: #c4b5a3; }
+.extraction-recap-stats dd { margin: 4px 0 0; font-size: 15px; font-weight: 700; }
+.extraction-result h3 { margin: 0 0 12px; }
+.extraction-panel .extraction-relic-list { list-style: none; padding: 0; margin: 0; }
+.extraction-relic-list li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #443426; }
+.extraction-relic-list small { display: block; font-size: 12px; color: #c4b5a3; }
+.extraction-relic-list strong { flex: none; color: var(--extract-gold); }
+.extraction-total { display: flex; justify-content: space-between; gap: 12px; }
+.extraction-result .extraction-recap-note { font-size: 12px; color: #c4b5a3; line-height: 1.6; }
+.extraction-history { border-block: 1px solid #443426; padding-block: 4px; }
+.extraction-history summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--extract-gold); font-size: 14px; }
+.extraction-history summary:focus-visible { outline: 3px solid #ffd681; outline-offset: 2px; border-radius: 4px; }
+.extraction-history ol { padding-left: 20px; margin: 8px 0 16px; }
+.extraction-history li + li { margin-top: 12px; }
+.extraction-result footer { padding-top: 4px; }
+.extraction-result footer p { margin: 0; }
+.extraction-result footer .extract-primary { margin-block: 12px; }
+.extraction-panel:has(.extraction-result) { max-height: min(78dvh, 900px); }
+@media (max-width: 600px) and (min-height: 550px) {
+  .extraction-layout:has(.extraction-result) { grid-template-rows: minmax(100px, 1fr) minmax(0, 1.8fr); }
+  .extraction-panel:has(.extraction-result) { max-height: none; }
+  .extraction-result { gap: 16px; padding: 4px; }
+}
+.extraction-result header .extract-primary { margin: 0 0 16px; }
+@media (max-height: 500px) {
+  .extraction-result header h2 { font-size: 15px; margin-block: 4px 8px; }
+  .extraction-result header .extraction-kicker { font-size: 10px; }
+}

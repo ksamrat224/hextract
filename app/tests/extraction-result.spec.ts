@@ -1,0 +1,53 @@
+import { test, expect } from "@playwright/test";
+import { EXTRACTION_STORAGE, newRun, openRoom, decideOffer, extractRun, expire } from "../src/game/extraction-rules";
+
+test("recap records exact replacements and terminal time without changing scores", () => {
+  const run = {...newRun(1000), chamberId:2, x:12,y:2, items:[{room:0,value:23},{room:1,value:86}],opened:3};
+  const offered = openRoom(run,2,"loot",true,21,5000);
+  const replaced = decideOffer(offered,1);
+  expect(replaced.history.at(-1)).toBe("Replaced Trap Vault relic (86 gold) with Healing Vault relic (21 gold).");
+  const settled = extractRun({...replaced,chamberId:null,x:14,y:7},61000);
+  expect(settled.banked).toBe(44);
+  expect(settled.endedAt).toBe(61000);
+  expect(expire(settled,999999)).toBe(settled);
+  expect(expire(newRun(1000),999999).endedAt).toBe(181000);
+  const dead = openRoom({...newRun(1000),chamberId:1,x:12,y:2,hp:10},1,"loot",false,45,6000);
+  expect(dead.endedAt).toBe(6000);
+  expect(dead.banked).toBe(0);
+});
+
+for (const [width,height] of [[375,667],[768,900],[1280,720],[844,390]]) {
+  test(`informative extraction recap at ${width}x${height}`,async ({page}) => {
+    await page.setViewportSize({width,height});
+    const run={...newRun(Date.now()-60000),endedAt:Date.now(),status:"extracted",banked:44,opened:7,items:[{room:0,value:23},{room:2,value:21}],history:["Safe Vault: found 23 demo gold.","Trap Vault: found 86 demo gold.","Healing Vault: found 21 demo gold.","Replaced Trap Vault relic (86 gold) with Healing Vault relic (21 gold)."]};
+    await page.addInitScript(({key,run})=>localStorage.setItem(key,JSON.stringify(run)),{key:EXTRACTION_STORAGE,run});
+    await page.goto("/extraction");
+    const recap=page.getByRole("region",{name:"Run recap"});
+    await expect(recap.getByText("You banked 44 demo gold.")).toBeVisible();
+    await expect(recap.getByText("1:00",{exact:true})).toBeVisible();
+    await expect(recap.getByRole("region",{name:"Loot breakdown"})).toContainText("23 gold");
+    await expect(recap.getByRole("region",{name:"Loot breakdown"})).toContainText("21 gold");
+    const replayBounds=await recap.getByRole("button",{name:"Play again"}).boundingBox();
+    expect(replayBounds!.y+replayBounds!.height).toBeLessThanOrEqual(height);
+    await page.locator("canvas").waitFor();
+    await page.screenshot({path:`/tmp/extraction-result-ready-${width}.png`,fullPage:true});
+    const history=recap.locator("summary");
+    await history.focus(); await page.keyboard.press("Enter");
+    await expect(recap.getByText(/Replaced Trap Vault/)).toBeVisible();
+    await page.screenshot({path:`/tmp/extraction-result-${width}.png`,fullPage:true});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await recap.getByRole("button",{name:"Play again"}).click();
+    await expect(page.getByLabel("Run status")).toContainText("0 / 3");
+  });
+}
+
+test("older failed saves explain lost inventory without inventing duration", async ({page})=>{
+  const run={...newRun(Date.now()-90000),status:"dead",hp:0,items:[{room:0,value:30}],history:["Replaced a carried relic."]};
+  await page.addInitScript(({key,run})=>localStorage.setItem(key,JSON.stringify(run)),{key:EXTRACTION_STORAGE,run});
+  await page.goto("/extraction");
+  const recap=page.getByRole("region",{name:"Run recap"});
+  await expect(recap.getByText("You banked 0 demo gold.")).toBeVisible();
+  await expect(recap.getByText("Not recorded")).toBeVisible();
+  await expect(recap.getByText("30 gold",{exact:true})).toHaveCount(2);
+  await expect(recap).toContainText("no gold was banked");
+});
