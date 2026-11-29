@@ -95,7 +95,7 @@ test("touch hold requires two seconds and release interrupts", async ({page}) =>
   await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await expect(page.getByText("Extraction portal", {exact:true})).toBeVisible();
   await button.focus(); await page.keyboard.down("Enter");
-  await expect(page.getByText("Extraction complete")).toBeVisible({timeout:4000});
+  await expect(page.getByRole("heading", {name:"Extraction complete", level:2})).toBeVisible({timeout:4000});
   await page.keyboard.up("Enter");
   await expect(page.getByText(/banked 35 demo gold/)).toBeVisible();
 });
@@ -119,7 +119,7 @@ test("reload respects elapsed time and retains an unresolved inventory choice", 
   await page.getByRole("button", {name:"Leave item"}).click();
   await expect(page.getByRole("dialog")).not.toBeVisible();
   await page.clock.setFixedTime(now + 61_000);
-  await expect(page.getByText("Time expired")).toBeVisible();
+  await expect(page.getByRole("heading", {name:"Time expired", level:2})).toBeVisible();
   await expect(page.getByText(/banked 0 demo gold/)).toBeVisible();
 });
 

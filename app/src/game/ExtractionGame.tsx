@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { ExtractionInventory } from "./ExtractionInventory";
 import { ExtractionResult } from "./ExtractionResult";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PhaserBoard } from "./PhaserBoard";
@@ -85,7 +86,7 @@ export function ExtractionGame() {
   };
   const move = (direction: Direction) => {
     cancelHold();
-    if (dialogOpen) return;
+    if (dialogOpen || document.querySelector("dialog[open]")) return;
     apply(current => moveRun(current, direction));
   };
   const chamber = run?.chamberId != null ? CHAMBERS[run.chamberId] : undefined;
@@ -94,7 +95,7 @@ export function ExtractionGame() {
   const nearby = !chamber && run ? QUESTS.find(q => distance(run, q) <= 1 && !(run.opened & (1 << q.id))) : undefined;
   const atPortal = !chamber && !!run && distance(run, EXTRACTION_PORTAL) <= 1;
   const interact = () => {
-    if (!run || run.status !== "active" || dialogOpen) return;
+    if (!run || run.status !== "active" || dialogOpen || document.querySelector("dialog[open]")) return;
     if (atReturn) { apply(leaveChamber); return; }
     if (chamber) {
       if (atEncounter) { setRoom(chamber.id); setChallengeAt(null); }
@@ -109,7 +110,7 @@ export function ExtractionGame() {
     setRoom(null); setChallengeAt(null);
   };
   const beginHold = () => {
-    if (holdingRef.current || !atPortal || dialogOpen || runRef.current?.status !== "active") return;
+    if (holdingRef.current || !atPortal || dialogOpen || document.querySelector("dialog[open]") || runRef.current?.status !== "active") return;
     holdingRef.current = true; setHolding(true);
     holdTimer.current = setTimeout(() => {
       holdTimer.current = null; holdingRef.current = false; setHolding(false);
@@ -142,7 +143,7 @@ export function ExtractionGame() {
     </section>
     <div className="extraction-layout"><section className="extraction-board"><PhaserBoard state={board} onMove={move} onInteract={interact} wagerMode questMode portal={chamber ? undefined : EXTRACTION_PORTAL} chamber={chamber} gatePhase="exploring" gateIndex={nearby?.id ?? 255} /></section>
       <aside className="extraction-panel">
-        {!loaded ? <p>Loading practice…</p> : !run ? <><h2>Ready to explore?</h2><p>Enter a door, explore its chamber and reach its encounter. Complete up to three rooms, carry two relics, then extract at the blue arena portal.</p><button className="extract-primary" onClick={() => { const start = Date.now(); setNow(start); save(newRun(start)); }}>Start run</button></> : run.status !== "active" ? <ExtractionResult run={run} storageAvailable={storage} onReplay={() => { const start = Date.now(); setNow(start); save(newRun(start)); }} /> : <><p className="extraction-location" role="status" aria-label="Current location">{chamber ? `Inside ${ROOMS[chamber.id].name}` : "Dungeon arena"}</p><h2>{atReturn ? "Return doorway" : atEncounter && chamber ? chamber.object : chamber ? ROOMS[chamber.id].name : atPortal ? "Extraction portal" : nearby ? ROOMS[nearby.id].name : "Explore the dungeon"}</h2><p>{atReturn ? "Walk back through the doorway to return to your arena position." : chamber ? (run.opened & (1 << chamber.id) ? "Encounter complete. Walk back to the return doorway." : atEncounter ? ROOMS[chamber.id].hint : chamber.description) : atPortal ? "Hold Extract for two seconds to bank your carried loot." : nearby ? ROOMS[nearby.id].hint : "Walk beside a numbered door to enter a chamber. The blue portal in the arena is your extraction point."}</p>{run.cursed && <p className="extraction-warning">Cursed: attempting your next encounter costs 15 HP.</p>}{atReturn ? <button className="extract-primary" onClick={interact}>Return to arena</button> : atEncounter ? <button className="extract-primary" onClick={interact}>Inspect encounter</button> : nearby && roomCount(run) < 3 ? <button className="extract-primary" onClick={interact}>Enter chamber</button> : null}{roomCount(run) >= 3 && !chamber && <p>Three rooms completed. Head to the portal.</p>}{atPortal && <button className="extract-primary extraction-hold" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); beginHold(); }} onPointerUp={cancelHold} onPointerCancel={cancelHold} onLostPointerCapture={cancelHold} onKeyDown={e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); beginHold(); } }} onKeyUp={e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); cancelHold(); } }} onBlur={cancelHold}>{holding ? "Extracting… keep holding" : "Hold to extract · E"}</button>}<h3>Inventory · {run.items.length}/2</h3>{run.items.length ? <ul>{run.items.map((item, i) => <li key={i}>{ROOMS[item.room].name} relic · {item.value} gold</li>)}</ul> : <p>No relics carried yet.</p>}</>}
+        {!loaded ? <p>Loading practice…</p> : !run ? <><h2>Ready to explore?</h2><p>Enter a door, explore its chamber and reach its encounter. Complete up to three rooms, carry two relics, then extract at the blue arena portal.</p><button className="extract-primary" onClick={() => { const start = Date.now(); setNow(start); save(newRun(start)); }}>Start run</button></> : run.status !== "active" ? <ExtractionResult run={run} storageAvailable={storage} onReplay={() => { const start = Date.now(); setNow(start); save(newRun(start)); }} /> : <><p className="extraction-location" role="status" aria-label="Current location">{chamber ? `Inside ${ROOMS[chamber.id].name}` : "Dungeon arena"}</p><h2>{atReturn ? "Return doorway" : atEncounter && chamber ? chamber.object : chamber ? ROOMS[chamber.id].name : atPortal ? "Extraction portal" : nearby ? ROOMS[nearby.id].name : "Explore the dungeon"}</h2><p>{atReturn ? "Step through this doorway to return to the arena." : chamber ? (run.opened & (1 << chamber.id) ? "Encounter cleared. Return to the doorway." : atEncounter ? ROOMS[chamber.id].hint : "Walk to the encounter inside this chamber.") : atPortal ? "Hold Extract for two seconds to bank your carried loot." : nearby ? ROOMS[nearby.id].hint : roomCount(run) >= 3 ? "Three rooms completed. Head to the blue portal." : "Enter any numbered door. Return to the blue portal to extract."}</p>{run.cursed && <p className="extraction-warning">Cursed: attempting your next encounter costs 15 HP.</p>}<div className="extraction-live-actions">{atReturn ? <button className="extract-primary" onClick={interact}>Return to arena</button> : atEncounter ? <button className="extract-primary" onClick={interact}>Inspect encounter</button> : nearby && roomCount(run) < 3 ? <button className="extract-primary" onClick={interact}>Enter chamber</button> : null}{atPortal && <button className="extract-primary extraction-hold" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); beginHold(); }} onPointerUp={cancelHold} onPointerCancel={cancelHold} onLostPointerCapture={cancelHold} onKeyDown={e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); beginHold(); } }} onKeyUp={e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); cancelHold(); } }} onBlur={cancelHold}>{holding ? "Extracting… keep holding" : "Hold to extract · E"}</button>}<ExtractionInventory items={run.items} /></div></>}
       </aside></div>
     <dialog ref={dialog} className="extraction-dialog" aria-labelledby="extraction-dialog-title" onKeyDown={event => {
       if (event.key !== "Tab") return;
