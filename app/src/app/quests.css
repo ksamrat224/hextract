@@ -87,7 +87,7 @@
   max-width: 410px;
   color: var(--foreground);
 }
-.quest-welcome-copy > .q-button {
+:is(.quest-welcome-copy, .quest-play-actions) > .q-button {
   width: min(100%, 280px);
   min-height: 56px;
   padding: 16px 24px;
@@ -99,23 +99,23 @@
   font-weight: 700;
   line-height: 1.25;
 }
-.quest-welcome-copy > .q-button svg {
+:is(.quest-welcome-copy, .quest-play-actions) > .q-button svg {
   flex: none;
 }
-.quest-welcome-copy > .q-button:hover {
+:is(.quest-welcome-copy, .quest-play-actions) > .q-button:hover {
   background: var(--primary-light);
   border-color: var(--primary-light);
 }
-.quest-welcome-copy > .q-button:active {
+:is(.quest-welcome-copy, .quest-play-actions) > .q-button:active {
   background: var(--primary);
 }
 @media (max-width: 700px) {
-  .quest-welcome-copy > .q-button {
+  :is(.quest-welcome-copy, .quest-play-actions) > .q-button {
     width: 100%;
   }
 }
 @media (max-height: 500px) and (min-width: 701px) {
-  .quest-welcome-copy > .q-button {
+  :is(.quest-welcome-copy, .quest-play-actions) > .q-button {
     min-height: 48px;
     padding: 12px 24px;
   }
@@ -1293,4 +1293,37 @@
     font-size: 12px;
     padding: 8px;
   }
+}
+
+/* The extraction entry is styled here so it works on a fresh landing visit. */
+.quest-play-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+.quest-play-actions > .q-button { flex: 0 1 180px; }
+.quest-play-actions > .extraction-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 18px;
+  border: 1px solid #997443;
+  border-radius: 10px;
+  background: #21190fe6;
+  color: #f4cf8b;
+  font: 400 12px/1.6 var(--font-hunt-display), monospace;
+  text-align: center;
+  text-decoration: none;
+}
+.quest-play-actions > .extraction-entry:hover { background: #342719; border-color: #efbd70; }
+.quest-play-actions > .extraction-entry:active { background: #48331c; }
+.quest-play-actions > :focus-visible { outline: 3px solid #ffd681; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .quest-play-actions { flex-direction: column; gap: 10px; }
+  .quest-play-actions > .q-button { flex: auto; }
+  .quest-play-actions > .extraction-entry { min-height: 48px; }
+}
+@media (max-height: 500px) and (min-width: 701px) {
+  .quest-play-actions > .extraction-entry { min-height: 48px; padding: 8px 14px; }
 }

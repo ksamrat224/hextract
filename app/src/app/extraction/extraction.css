@@ -1,0 +1,125 @@
+.extraction-shell { min-height: 100dvh; padding: 20px max(16px, calc((100vw - 1500px)/2)); background: #100c09; color: #f6eee2; font-family: var(--font-hunt-body), sans-serif; }
+.extraction-header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.extraction-header h1 { margin:4px 0; font-size:clamp(22px,2vw,30px); }
+.extraction-header a, .extraction-entry { color:#f0be68; }
+.extraction-kicker { color:#e2ae58; font-size:11px; letter-spacing:.12em; }
+.extraction-intro { color:#c3b5a4; font-size:13px; margin:8px 0 14px; }
+.extraction-warning { color:#ffca78; }
+.extraction-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+.extraction-stats div, .extraction-panel, .extraction-board { background:#1b1510; border:1px solid #443426; border-radius:12px; }
+.extraction-stats div { padding:10px 14px; display:grid; gap:4px; }
+.extraction-stats span { color:#c4b5a3; font-size:12px; }.extraction-stats strong { font-size:18px; }
+.extraction-layout { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; }
+.extraction-board { padding:8px; min-width:0; }.extraction-board .game-canvas { width:100%; height:min(59dvh, 650px); min-height:260px; }
+.extraction-board .touch-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:8px; }.extraction-board .touch-pad { display:flex; align-items:center; gap:4px; }.extraction-board .touch-pad div { display:flex; gap:4px; }
+.extraction-shell button { min-height:44px; border:1px solid #624e35; border-radius:8px; padding:8px 13px; color:#f6eee2; background:#211a14; cursor:pointer; }.extraction-shell button:focus-visible,.extraction-shell a:focus-visible { outline:3px solid #ffd681; outline-offset:2px; }
+.extraction-panel { padding:20px; overflow:auto; }.extraction-panel h2 { font-size:22px; margin:0 0 12px; }.extraction-panel h3 { font-size:15px; margin:20px 0 8px; }.extraction-panel p,.extraction-panel li { line-height:1.5; font-size:14px; }.extraction-panel ul { padding-left:20px; }
+.extraction-shell .extract-primary { width:100%; margin-top:12px; background:#e6ad55; color:#1a1108; border-color:#efbd70; font-weight:700; touch-action:none; }
+.extraction-dialog { margin:auto; width:min(500px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:24px; background:#201911; color:#f6eee2; border:1px solid #634b30; border-radius:14px; }.extraction-dialog::backdrop { background:#000b; }.extraction-dialog h2 { font-size:24px; margin:0 0 12px; }.extraction-dialog p { line-height:1.5; }.extraction-actions { display:grid; gap:10px; margin-top:16px; }.extraction-actions .extract-primary { margin:0; }
+.extract-meter { height:22px; position:relative; margin:20px 0; background:linear-gradient(to right,#453a30 0% 35%,#679971 35% 65%,#453a30 65%); border-radius:6px; }.extract-meter span { position:absolute; top:-4px; width:4px; height:30px; background:#fff; }
+@media(max-width:800px) { .extraction-layout { grid-template-columns:1fr; }.extraction-board .game-canvas { height:min(40dvh,420px); min-height:190px; }.extraction-panel { padding:14px; }.extraction-stats { grid-template-columns:repeat(2,1fr); }.extraction-shell { padding:12px; } }
+@media(max-height:500px) and (min-width:650px) { .extraction-layout { grid-template-columns:minmax(0,1fr) 270px; }.extraction-board .game-canvas { height:45dvh; min-height:150px; }.extraction-stats { grid-template-columns:repeat(4,1fr); } }
+@media (max-width:600px) and (min-height:550px) {
+  .extraction-shell { height:100dvh; min-height:0; display:flex; flex-direction:column; gap:6px; overflow:hidden; }
+  .extraction-header h1 { font-size:20px; margin:0; }
+  .extraction-intro { font-size:11px; line-height:1.3; margin:0; }
+  .extraction-stats { gap:6px; margin:0; }
+  .extraction-stats div { padding:5px 10px; gap:0; }
+  .extraction-stats strong { font-size:15px; }
+  .extraction-layout { flex:1; min-height:0; grid-template-rows:minmax(0, 1fr) auto; gap:6px; }
+  .extraction-board { display:flex; flex-direction:column; min-height:0; padding:5px; }
+  .extraction-board .game-canvas { height:auto; min-height:0; flex:1; }
+  .extraction-board .touch-controls { padding-top:4px; }
+  .extraction-board .touch-pad { flex-direction:row; }
+  .extraction-board .touch-controls button { min-width:44px; height:44px; padding:4px; }
+  .extraction-panel { max-height:145px; padding:10px; }
+  .extraction-panel h2 { font-size:17px; margin-bottom:4px; }
+  .extraction-panel h3 { margin:8px 0 4px; }
+  .extraction-panel p, .extraction-panel li { font-size:12px; line-height:1.35; }
+  .extraction-shell .extract-primary { margin-top:5px; }
+}
+
+/* Pixel display text shares the hunt's existing Silkscreen font. */
+.extraction-shell {
+  --extract-gold: #efbd70;
+  --extract-text: #f6eee2;
+  --extract-border: #997443;
+}
+.extraction-header h1,
+.extraction-panel h2,
+.extraction-panel h3,
+.extraction-dialog h2,
+.extraction-stats strong {
+  font-family: var(--font-hunt-display), monospace;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.extraction-header h1 { font-size: clamp(18px, 2vw, 26px); }
+.extraction-panel h2, .extraction-dialog h2 { font-size: 20px; }
+.extraction-panel h3 { font-size: 12px; color: var(--extract-gold); }
+.extraction-stats strong { font-size: 22px; color: var(--extract-gold); }
+.extraction-stats span { line-height: 1.5; }
+.extraction-shell button,
+.extraction-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid var(--extract-border);
+  border-radius: 8px;
+  background: #211a14;
+  color: var(--extract-text);
+  font: 400 12px/1.6 var(--font-hunt-display), monospace;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.extraction-back { flex: none; color: var(--extract-gold); }
+.extraction-shell .extract-primary {
+  background: linear-gradient(#f3c772, #e4a448);
+  color: #1a1108;
+  border-color: var(--extract-gold);
+  font-weight: 400;
+  box-shadow: 0 3px 0 #714b20;
+  touch-action: manipulation;
+}
+.extraction-shell .extraction-hold { touch-action: none; }
+.extraction-shell button:hover:not(:disabled), .extraction-back:hover {
+  background: #342719;
+  border-color: var(--extract-gold);
+}
+.extraction-shell .extract-primary:hover:not(:disabled) { background: linear-gradient(#ffdc91, #edb35c); }
+.extraction-shell button:active:not(:disabled), .extraction-back:active { background: #48331c; }
+.extraction-shell .extract-primary:active:not(:disabled) { background: #e4a448; box-shadow: none; }
+.extraction-shell button:focus-visible, .extraction-shell a:focus-visible {
+  outline: 3px solid #ffd681;
+  outline-offset: 3px;
+}
+.extraction-shell button:disabled { opacity: .55; cursor: not-allowed; }
+.extraction-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.extraction-actions > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.extraction-dialog { padding: 24px; }
+.extraction-dialog p { color: #e0d5c6; line-height: 1.65; margin-top: 12px; }
+.extraction-dialog .extraction-actions { padding: 4px; margin-inline: -4px; }
+@media (max-width: 600px) and (min-height: 550px) {
+  .extraction-header { align-items: center; gap: 8px; }
+  .extraction-header h1 { font-size: 16px; }
+  .extraction-back { max-width: 122px; padding: 8px; font-size: 10px; }
+  .extraction-stats strong { font-size: 17px; }
+  .extraction-panel h2 { font-size: 15px; }
+  .extraction-panel h3 { font-size: 11px; }
+  .extraction-panel { max-height: 172px; }
+}
+@media (max-width: 500px) {
+  .extraction-dialog { padding: 20px; }
+  .extraction-dialog h2 { font-size: 18px; }
+  .extraction-actions { grid-template-columns: minmax(0, 1fr); }
+  .extraction-actions > :last-child:nth-child(odd) { grid-column: auto; }
+}
+@media (max-height: 500px) {
+  .extraction-header h1 { font-size: 18px; }
+  .extraction-stats strong { font-size: 18px; }
+}

@@ -1,0 +1,37 @@
+# Extraction Practice — phase log
+
+## Prototype
+
+Extraction Practice is a separate free, browser-local experiment. From the welcome page choose **Try Extraction Practice**, then start a run. Walk beside an arena door and choose **Enter chamber**. Each door opens a separate walkable chamber with its own layout and encounter object. Walk to that object and inspect it; after resolving the encounter, walk back to the return doorway to reach the exact arena position you left. You may also leave a chamber before attempting its encounter. Open at most three distinct rooms, carry at most two relics and hold Extract beside the blue portal for two seconds before the three-minute deadline. Extracted demo gold is a local score, not a balance, asset or claim.
+
+The six encounters follow the proposed room ranges in `dungeon-upgrade-phases.md`. The trap and legendary challenges use a moving indicator: press Stop in the middle green zone. A cursed relic deals 15 HP when the next encounter is attempted. The healing room can restore up to 30 HP instead of yielding an item. A third item can replace either carried relic or be left behind. Dying or timing out banks zero.
+
+The run, current chamber, arena return position, revealed items and deadline are stored under a separate versioned local-storage key. Time continues on reload or while away, and completed rooms are not rerolled. Storage can be edited and is not authoritative; when unavailable the game remains playable until the page closes. No wallet, MagicBlock, VRF or onchain settlement is used by this mode. The existing hunt, its credits, Daily Route and recovery remain separate.
+
+## Scope and next gate
+
+The two-slot inventory intentionally makes the third item a choice. Moving enemies, floor hazards, competitive rankings and onchain extraction are deferred until player feedback. Distinct reward rules, timed gameplay and early extraction require a separate versioned program and a fairness/recovery design before any verified Devnet release. Existing V5/V6 hunts and reservations must remain recoverable. The manual Phantom checklist and normal-app V6 activation remain separate pending release checks.
+
+## Playtest observations
+
+No human playtest of the extraction prototype has yet been recorded. Review whether room risks are understandable, the timing challenge works on touch and keyboard, the two-slot choice matters, and three minutes feels appropriate. Do not infer retention or fairness from automated tests.
+
+## Automated verification
+
+- Frontend lint and a production build passed.
+- The full browser suite passed 129 tests, including the existing hunt and recovery checks. After the final layout and focus updates, the extraction suite passed 10 tests covering four viewport sizes, room rules, timeout and reload, inventory recovery, touch interruption, keyboard extraction, Escape/focus restoration and unavailable storage.
+- Desktop and 375×667 mobile layouts were visually checked. Automated tests do not substitute for a human playtest, wallet verification, or an authoritative competitive score.
+
+## Chamber correction
+
+The initial prototype used dialogs at quest markers, rather than explorable rooms. The correction adds six separate chamber layouts, collision-aware movement, encounter objects and physical return doors. Loot can be resolved only beside the selected chamber's encounter, and extraction is restricted to the arena portal. Entering alone does not consume a room opening or grant loot. Completed encounters cannot repeat. Older version-1 practice saves migrate to the arena without changing their existing loot or deadline.
+
+Chamber verification: frontend lint and production build passed; the full browser suite passed **138 tests**, including all six enter → walk → encounter → return paths, chamber collision/interaction guards, version-1 save migration and reload inside a completed chamber. Desktop and phone chamber screenshots were reviewed; the phone document remains within 375×667. No program, IDL, reward-economy or deployment flag changes are included.
+
+## Pixel UI and keyboard controls
+
+Extraction titles, stat values and buttons now use the already installed Silkscreen font. Descriptions retain Manrope. The landing entry and Back to hunt are styled navigation links; both activate with Tab and Enter. Popup actions have matching 44px targets, a gold primary style, an outlined secondary style and visible focus. Desktop actions use two columns and phone actions stack.
+
+Encounter dialogs focus the primary action, wrap Tab and Shift+Tab within the popup, and use native Enter and Space activation. Escape dismisses an encounter and restores focus; inventory overflow still needs an explicit choice. E remains the arena/chamber interaction key, and extraction retains its hold control. Screenshot review covers 375×667, 768×900, 1280×720 and 844×390. Nine targeted UI/keyboard checks and the production build passed. No new font, package, game rule change or deployment is part of this pass.
+
+Pixel UI verification: the full browser suite passed **147 tests**; frontend lint and the production build passed. The focused keyboard suite also checks forward/backward focus wrapping and the inventory dialog in landscape. This remains local UI verification, not a manual Phantom run or a deployment.

@@ -52,6 +52,7 @@ export default function Home() {
             <p>
               Stake once. Hunt three of six guardians. Reveal your hidden loot.
             </p>
+            <div className="quest-play-actions">
             <button className="q-button" onClick={() => setPlaying(true)}>
               Play
               <svg
@@ -68,6 +69,8 @@ export default function Home() {
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </button>
+            <Link href="/extraction" className="extraction-entry">Try Extraction Practice</Link>
+            </div>
             <span className="q-demo">DEMO CREDITS · NO CASH VALUE</span>
             <Link href="/recovery">Recover an earlier V3 run ↗</Link>
           </div>

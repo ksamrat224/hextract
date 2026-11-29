@@ -26,6 +26,10 @@ The Daily Route is cosmetic and browser-local. It does not prove movement onchai
 - Program sources, IDL/client chain interfaces, reward calculations, SVG artwork and environment flags have no changes in this release. No deployment or new live transaction was needed.
 - These results are automated/local UI evidence. Manual Phantom verification and normal V6 activation remain pending. Replay-value feedback after multiple hunts is still needed.
 
+## Extraction practice prototype
+
+A separate free local prototype now implements six explorable chambers entered through arena doors, distinct encounters, health, a two-item inventory, a 180-second countdown and portal extraction. Each chamber has a walkable layout, an encounter object and a doorway returning to the saved arena position. It retains the existing map and hunt. Its scoring is browser-local; real player feedback is pending. See [phase log](docs/EXTRACTION_PRACTICE.md). Moving enemies, floor hazards and competitive or onchain extraction remain future work.
+
 ## Future separate rules version — extraction competition
 
 The original proposal below is retained as a future design, not instructions to implement on top of V5/V6. Its early extraction, loss on death/timeout and room-specific payouts conflict with existing hunt settlement. A future version needs separate versioned state/instructions and a recovery strategy preserving all existing pending requests and reservations.
