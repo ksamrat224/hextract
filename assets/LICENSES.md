@@ -20,3 +20,7 @@ Both fonts are self-hosted through Next.js font optimization. The dashboard adop
 ## Extraction hazards
 
 The slime, next-step marker, spike tile and damage outline are original programmatic Phaser graphics authored for this repository. No third-party visual or sound asset is added. Existing door, player, floor and wall SVGs remain unchanged.
+
+## Hextract logo
+
+`app/public/brand/hextract.png` is an unchanged copy of the Hextract branding image supplied by the project owner at `pictures/hextract.png`. It is used in the landing screen, dungeon header and browser icons. No third-party license or authorship is asserted. The existing hero art is unchanged.

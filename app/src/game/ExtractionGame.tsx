@@ -157,7 +157,7 @@ export function ExtractionGame() {
   const stage = run?.hazards && run.status === "active" ? dangerStage(run, now || run.startedAt) : undefined;
   const challengePhase = challengeAt === null ? 0 : (now - challengeAt) % 2000;
   return <main className="extraction-shell">
-    <header className="extraction-header"><div><span className="extraction-kicker">LOOT OR LOSE · LOCAL PRACTICE</span><h1>Extraction Practice</h1></div><Link href="/" className="extraction-back">← Back to hunt</Link></header>
+    <header className="extraction-header"><div><span className="extraction-kicker">HEXTRACT · LOCAL PRACTICE</span><h1>Extraction Practice</h1></div><Link href="/" className="extraction-back">← Back to hunt</Link></header>
     <div className="extraction-intro"><span>Free practice · Demo gold has no cash value · No wallet or blockchain receipt</span><ExtractionHelp /></div>
     {!storage && <p role="status" className="extraction-warning">Local storage is unavailable. This run works until you leave or reload this page.</p>}
     <section className="extraction-stats" aria-label="Run status">

@@ -1,10 +1,10 @@
 > Current gameplay: new practice hunts use [V6 rewards](docs/HUNTS_V6.md), averaging 95.55% before rounding. Existing V5 hunts and deployed devnet retain [V5 rules](docs/HUNTS_V5.md). The compatible V6 upgrade and automated live checks passed; V6 creation stays disabled in the normal app pending manual Phantom verification. V3/V4 recovery is preserved.
 
-# Loot or Lose — V3 demo-credit dungeon
+# Hextract — V3 demo-credit dungeon
 
 ## What it is
 
-**Loot or Lose** is a fast, top-down dungeon game built around a simple question: once you have won a reward, do you extract it now or risk it at the next gate for a larger return?
+**Hextract** is a fast, top-down dungeon game built around a simple question: once you have won a reward, do you extract it now or risk it at the next gate for a larger return?
 
 V3 is the core version of the project. It turns the dungeon into a three-gate, **demo-credit** risk loop backed by Solana devnet and MagicBlock. The player chooses a stake, explores safely, voluntarily requests a verifiably random gate result, and decides when to lock in a return. It is designed to make high-frequency game actions feel closer to a conventional game while preserving an independently verifiable final receipt on Solana.
 

@@ -1,4 +1,4 @@
-# Loot or Lose — Current roadmap
+# Hextract — Current roadmap
 
 Updated Nov 26, 2026. Current loop: stake once → explore six guardians → open three distinct quests → collect once. All credits are fictional and have no cash value.
 

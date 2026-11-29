@@ -1,4 +1,4 @@
-# Loot or Lose — MagicBlock architecture baseline
+# Hextract — MagicBlock architecture baseline
 
 ## Decision
 

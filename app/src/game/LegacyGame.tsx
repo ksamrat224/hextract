@@ -66,7 +66,7 @@ export default function Home() {
     <main className="shell">
       <header className="topbar">
         <Link className="wordmark" href="/">
-          <span aria-hidden="true">◆</span> LOOT <em>OR</em> LOSE
+          <span aria-hidden="true">◆</span> HEXTRACT
         </Link>
         <div className="badges">
           <span>DEVNET TARGET</span>
@@ -285,7 +285,7 @@ export default function Home() {
         )}
       </div>
       <footer className="footer">
-        <span>LOOT OR LOSE / MVP</span>
+        <span>HEXTRACT / MVP</span>
         <span>
           Demo credits have no cash value. No real deposits or cash prizes.
         </span>

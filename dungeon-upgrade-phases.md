@@ -1,4 +1,4 @@
-# Loot or Lose — Current Hunt Gameplay Roadmap
+# Hextract — Current Hunt Gameplay Roadmap
 
 ## Current baseline (November 26, 2026)
 
@@ -55,7 +55,7 @@ The original Phase 5/6 ER and VRF proof work must reuse and audit the existing i
 
 # Preserved original extraction proposal
 
-# Loot or Lose — Six-Door Dungeon Gameplay Upgrade
+# Hextract — Six-Door Dungeon Gameplay Upgrade
 
 **Purpose:** Implementation instructions for Codex, beginning from the existing six-door Phaser map and an existing Anchor project. **Do not rebuild the map or reinitialize Anchor.**
 

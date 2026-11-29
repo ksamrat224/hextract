@@ -17,14 +17,14 @@ export default function Home() {
         <header className="quest-brand">
           <span>
             <Image
-              src="/brand/brand-logo.png"
+              src="/brand/hextract.png"
               alt=""
               width={36}
               height={36}
               priority
             />
             <b>
-              LOOT <em>OR</em> LOSE
+              HEXTRACT
             </b>
           </span>
           <span className="q-brand-note">SIX QUESTS. THREE REVEALS.</span>

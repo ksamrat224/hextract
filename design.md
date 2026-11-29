@@ -1,4 +1,4 @@
-# Loot or Lose — UI Design Spec
+# Hextract — UI Design Spec
 
 A dark, warm "torch-lit dungeon" game dashboard. Gold is the only strong accent. Pixel font for numbers/titles, clean sans for everything else. Rounded, softly shadowed panels over a warm near-black background.
 
@@ -38,7 +38,7 @@ A dark, warm "torch-lit dungeon" game dashboard. Gold is the only strong accent.
 
 ## 4. Layout (desktop, max-width 1600px, padding 24px, gap 20px)
 ```text
-┌ Header: [gold L badge] LOOT OR LOSE / subtitle        [pill nav: Journal Quests Rules Details Session | 🔇] ┐
+┌ Header: [Hextract logo] HEXTRACT / subtitle        [pill nav: Journal Quests Rules Details Session | 🔇] ┐
 ├ Stats row: 4 panels — Balance (gold) | Stake | Loot found | Quests opened (+3 progress pips)              ┤
 ├ Main grid: [ Game area 1fr ]                                  [ Side panel 360px ]                          ┤
 │   Map panel 16:10 → wall frame → floor with 2 wall pillars,    Practice/Devnet segmented switch            │

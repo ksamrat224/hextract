@@ -1,6 +1,6 @@
-# Loot or Lose
+# Hextract
 
-**Live demo:** [loot-or-loose-app.vercel.app](https://loot-or-loose-app.vercel.app/). The Vercel project builds from `app/`. Practice creates V6 hunts; normal Devnet creation remains V5 until manual Phantom verification is complete.
+**Live demo:** [Play Hextract](https://loot-or-loose-app.vercel.app/). The Vercel project builds from `app/`. Practice creates V6 hunts; normal Devnet creation remains V5 until manual Phantom verification is complete.
 
 **Current UI: V6 rewards in new practice hunts; verified V5 rewards on devnet.** Stake once, explore six guardians, open three different quests and collect their combined random loot. New practice hunts average **95.55%** before cent rounding; existing V5 hunts retain **86.5%**. The compatible V6 program is deployed and live automated checks passed; `NEXT_PUBLIC_HUNT_V6_ENABLED=false` keeps normal devnet creation on V5 until guided Phantom verification passes. See [V6 release evidence](docs/DEVNET_V6_VERIFICATION.md). See [V6 economy and practice review](docs/HUNTS_V6.md), [V5 architecture](docs/HUNTS_V5.md), and [Nov 26 live session evidence and Phantom checklist](docs/DEVNET_SESSION_VERIFICATION.md). Earlier V3/V4 recovery remains at `/recovery` and `/recovery/quests`.
 
@@ -112,3 +112,9 @@ The session-aware [upgrade transaction](https://explorer.solana.com/tx/5JUKKSqgK
 | Dependency security review | Pending; Solana/MagicBlock dependency advisories remain unresolved |
 
 Known limitations: free-game V2 tokens are program-scoped; V3 additionally binds its session signer to one wager. Signers are kept in memory and lost on reload. Live CLI recovery resumed an interrupted wager without a duplicate stake; real ER/oracle outage and fresh-wallet browser recovery still require manual live testing. Mocked-wallet recovery is not live service evidence. Pending VRF requests have no automatic outage refund. No collectible minting or security audit is included. Fictional gold and demo credits are not assets.
+
+## Project naming
+
+The product is **Hextract** (formerly Loot or Lose). The current live-demo URL keeps its existing hostname until a deployment/domain rename is configured.
+
+The deployed Anchor crate, program module, IDL and build artifacts retain the technical identifier `loot_or_lose`. Existing browser-storage prefixes and the live-test wallet derivation domain also remain unchanged so saved runs, pending transactions and recoverable test wallets stay compatible. These are compatibility identifiers, not the product name; this rebrand requires no program deployment or account migration.
