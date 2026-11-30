@@ -1,0 +1,95 @@
+/** Real RPC browser acceptance. Wallet Standard automation is not manual Phantom evidence. */
+import { chromium, expect } from "@playwright/test";
+import { PublicKey } from "@solana/web3.js";
+import { argumentsFor, assertDevnet, existingSigner, testSigner, walletFor, ReleaseJournal, validateLiveEvent } from "./extraction-live-support";
+import { installExtractionWallet } from "./extraction-browser-wallet";
+import { readCompetition, readCompetitionScores } from "../src/lib/extraction-chain";
+import { MAP } from "../src/game/model";
+import { CHAMBERS } from "../src/game/extraction-chambers";
+import { QUESTS } from "../src/game/hunt-rules";
+const pause = (ms: number) => new Promise(r => setTimeout(r, ms));
+async function main() {
+  assertDevnet(); const args = argumentsFor();
+  if (!args.has("send")) throw Error("Explicit --send required for real browser transactions");
+  const event = new PublicKey(args.get("event")), organizer = new PublicKey(args.get("organizer"));
+  const key = testSigner(existingSigner(), args.get("tag")), wallet = walletFor(key), journal = new ReleaseJournal(args.get("evidence-dir"));
+  await journal.reconcile(); const rules = await validateLiveEvent(wallet, event, organizer, journal);
+  const url = new URL(args.get("url", "http://localhost:3240/extraction/competition"));
+  if (!["localhost", "127.0.0.1"].includes(url.hostname)) throw Error("Automated signer only permits localhost");
+  if (await readCompetition(wallet, event)) throw Error("Existing browser entry: recover it explicitly, never replay the scenario");
+  const browser = await chromium.launch({ headless: true }); const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  page.setDefaultTimeout(30000);
+  const controls = await installExtractionWallet(page, key, journal);
+  const main = page.locator("main.extraction-competition"), menu = page.getByRole("dialog", { name: "Onchain run menu" });
+  async function idle() { await expect(main).toHaveAttribute("aria-busy", "false"); await journal.reconcile(); }
+  async function openMenu() { if (!await menu.isVisible()) await page.getByRole("button", { name: "Run menu", exact: true }).click(); }
+  async function closeMenu() { if (await menu.isVisible()) await page.getByRole("button", { name: "Close run menu" }).click(); }
+  async function recover() { await openMenu(); await menu.getByRole("button", { name: "Recover / refresh entry" }).click(); await idle(); }
+  const snapshot = async () => { const s = await readCompetition(wallet, event); if (!s) throw Error("Missing entry"); return s; };
+  async function click(name: string, scope = page.getByRole("main")) { await scope.getByRole("button", { name, exact: true }).click(); await idle(); }
+  try {
+    await page.goto(url.toString()); await openMenu();
+    await menu.getByRole("button", { name: /Select Wallet/ }).click();
+    await page.getByRole("button", { name: /Extraction Test Wallet/ }).click();
+    // Wallet changes remount the candidate and close its native modal.
+    await expect(main).toHaveAttribute("aria-busy", "false");
+    await closeMenu(); await expect(page.getByRole("button", { name: "Prepare entry", exact: true })).toBeEnabled();
+    controls.rejectNext("createExtraction"); await click("Prepare entry");
+    if (await readCompetition(wallet, event)) throw Error("Rejected preparation created an entry");
+    journal.note({ check: "preparation-rejection", passed: true, player: key.publicKey.toBase58() });
+    await recover(); await closeMenu(); await click("Prepare entry");
+    await openMenu(); controls.rejectNext("authorizeExtraction"); await click("Authorize gameplay session", menu);
+    await expect(menu.getByRole("alert")).toContainText("rejected");
+    const funded = journal.data.transactions.filter(t => t.label === "browser:session-token").length;
+    await recover(); await click("Authorize gameplay session", menu);
+    if (funded !== journal.data.transactions.filter(t => t.label === "browser:session-token").length) throw Error("Rejected binding funded a duplicate session");
+    journal.note({ check: "binding-rejection-reuses-key", passed: true });
+    // Reload while prepared; exercise stage rejection without consuming timed gameplay.
+    await page.reload(); await openMenu();
+    if (await menu.getByRole("button", { name: /Select Wallet/ }).count()) { await menu.getByRole("button", { name: /Select Wallet/ }).click(); await page.getByRole("button", { name: /Extraction Test Wallet/ }).click(); await openMenu(); }
+    await recover(); controls.rejectNext("revokeExtraction"); await click("End gameplay session", menu);
+    await expect(menu.getByRole("alert")).toContainText("rejected"); await recover(); await click("End gameplay session", menu);
+    await click("Close session token", menu); await click("Authorize gameplay session", menu); await closeMenu();
+    while (Date.now() / 1000 < rules.startsAt.toNumber() + 1) await pause(500);
+    await click("Start registered run");
+    async function moveTo(tx: number, ty: number) {
+      for (let guard = 0; guard < 150; guard++) {
+        const s = await snapshot(), { x, y, chamber } = s.state;
+        if (s.phase !== "active") throw Error(`Run ended during browser route: ${s.phase}`);
+        if (x === tx && y === ty) return;
+        const map = chamber === 255 ? MAP : CHAMBERS[chamber].map;
+        const queue: [number, number, number[]][] = [[x, y, []]], seen = new Set([`${x},${y}`]); let path: number[] | undefined;
+        for (let i = 0; i < queue.length; i++) { const [cx, cy, p] = queue[i]; if (cx === tx && cy === ty) { path = p; break; } for (const [d, dx, dy] of [[0, 0, -1], [1, 1, 0], [2, 0, 1], [3, -1, 0]]) { const nx = cx + dx, ny = cy + dy, k = `${nx},${ny}`; if (map[ny]?.[nx] !== "." || seen.has(k)) continue; seen.add(k); queue.push([nx, ny, [...p, d]]); } }
+        if (!path?.length) throw Error("No route");
+        await page.keyboard.press(["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"][path[0]]);
+        await expect.poll(async () => main.getAttribute("data-run-nonce")).not.toBe(s.state.nonce.toString()); await idle();
+      }
+      throw Error("Movement bound exceeded");
+    }
+    for (const id of [0, 2, 4]) {
+      const q = QUESTS[id]; await moveTo(q.x - 1, q.y); await click("Enter chamber"); await moveTo(11, 2);
+      await click("Inspect encounter");
+      if (id === 0) controls.dropNextResponse("extractionAction");
+      await click("Open room", page.getByRole("dialog", { name: new RegExp("Vault") }));
+      if (id === 0) { await page.keyboard.press("Escape"); await recover(); await closeMenu(); }
+      const s = await snapshot();
+      if (!(s.state.opened & (1 << id))) throw Error("Room not confirmed");
+      if (s.state.offer.room !== 255) { await click("Choose inventory"); await page.getByRole("button", { name: /^Replace / }).first().click(); await idle(); }
+      await moveTo(2, 7); await click("Return to arena");
+    }
+    await moveTo(13, 8); await click("Begin extraction"); await pause(3000); await click("Finish extraction");
+    const terminal = await snapshot();
+    if (terminal.phase !== "extracted" || terminal.state.opened.toString(2).replaceAll("0", "").length !== 3) throw Error("Expected three-room successful extraction");
+    controls.dropNextResponse("finalizeExtraction"); await click("Commit result to Solana"); await recover();
+    for (let i = 0; i < 60 && (await snapshot()).delegated; i++) { await pause(1000); await recover(); }
+    await closeMenu(); await click("Confirm base receipt");
+    const scores = await readCompetitionScores(wallet, event, rules);
+    journal.note({ check: "fresh-wallet-browser", passed: true, player: key.publicKey.toBase58(), event: event.toBase58(), state: await snapshot(), scores, limitation: "Automated Wallet Standard; manual Phantom still pending" });
+    await openMenu(); if (await menu.getByRole("button", { name: "End gameplay session", exact: true }).count()) await click("End gameplay session", menu);
+    if (await menu.getByRole("button", { name: "Close session token", exact: true }).count()) await click("Close session token", menu);
+  } catch (e) {
+    journal.note({ check: "fresh-wallet-browser", passed: false, player: key.publicKey.toBase58(), event: event.toBase58(), error: String(e), recovery: "Resume this same entry using --scenario=recover" });
+    await page.screenshot({ path: `${journal.directory}/browser-failure.png` }); throw e;
+  } finally { await browser.close(); }
+}
+main().catch(e => { console.error(String(e)); process.exitCode = 1; });

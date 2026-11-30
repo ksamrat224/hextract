@@ -1,4 +1,4 @@
-import { BN } from "@coral-xyz/anchor";
+import { BN, utils } from "@coral-xyz/anchor";
 import { Buffer } from "buffer";
 import {
   PublicKey,
@@ -19,6 +19,7 @@ import {
   submitSession,
   type GameSession,
 } from "./chain";
+import { assertExtractionSchedule, extractionStorageKey } from "./extraction-recovery";
 import { ROOMS, type Item } from "../game/extraction-rules";
 
 export const COMPETITION_RULES = 1;
@@ -145,7 +146,9 @@ export const competitionPhase = (
 export function configuredCompetition() {
   if (!competitionEnabled)
     throw new Error("Onchain extraction is not released on this app.");
-  const event = new PublicKey(process.env.NEXT_PUBLIC_EXTRACTION_EVENT!);
+  if (!process.env.NEXT_PUBLIC_EXTRACTION_EVENT || !process.env.NEXT_PUBLIC_EXTRACTION_ORGANIZER)
+    throw new Error("Set the extraction event and organizer before preparing an entry.");
+  const event = new PublicKey(process.env.NEXT_PUBLIC_EXTRACTION_EVENT);
   const organizer = new PublicKey(
     process.env.NEXT_PUBLIC_EXTRACTION_ORGANIZER!
   );
@@ -274,7 +277,13 @@ export async function prepareCompetition(
   event: PublicKey,
   guard: () => void = () => {}
 ) {
-  configuredCompetition();
+  const config = configuredCompetition();
+  if (!config.event.equals(event)) throw new Error("Wrong configured event");
+  const rules = await competitionEvent(wallet, event, config.organizer);
+  const slot = await base.getSlot("confirmed");
+  const time = await base.getBlockTime(slot);
+  if (time === null) throw new Error("Chain time unavailable; retry preparation later");
+  assertExtractionSchedule(rules.startsAt.toNumber(), rules.endsAt.toNumber(), time);
   return submit(
     base,
     wallet,
@@ -290,7 +299,9 @@ export async function competitionAction(
   session?: GameSession,
   guard: () => void = () => {}
 ) {
-  configuredCompetition();
+  const config = configuredCompetition();
+  if (!snapshot.state.event.equals(config.event) || !snapshot.state.organizer.equals(config.organizer))
+    throw new Error("Wrong configured competition");
   const route = await resolveEr(snapshot.address);
   if (!route.connection)
     throw new Error(
@@ -324,7 +335,9 @@ export async function competitionSession(
   session: GameSession | null,
   guard: () => void = () => {}
 ) {
-  configuredCompetition();
+  const config = configuredCompetition();
+  if (!snapshot.state.event.equals(config.event) || !snapshot.state.organizer.equals(config.organizer))
+    throw new Error("Wrong configured competition");
   const route = await resolveEr(snapshot.address);
   const connection = route.connection || base;
   const methods = program(connection, wallet).methods;
@@ -350,16 +363,41 @@ export async function collectCompetition(
   snapshot: CompetitionSnapshot,
   guard: () => void = () => {}
 ) {
-  configuredCompetition();
+  const config = configuredCompetition();
+  if (!snapshot.state.event.equals(config.event) || !snapshot.state.organizer.equals(config.organizer))
+    throw new Error("Wrong configured competition");
   if (!["extracted", "dead", "timedOut"].includes(snapshot.phase))
     throw new Error("Run has no final outcome");
   const route = await resolveEr(snapshot.address);
   if (route.connection) {
     // Scheduling is not settlement. Return after this approval and require recovery
     // to observe original ownership before allowing the separate base receipt step.
+    const key = extractionStorageKey(snapshot.state.event, wallet.publicKey, "commit", PROGRAM_ID);
+    if (typeof window !== "undefined") {
+      const stored = window.localStorage.getItem(key);
+      if (stored) {
+        const saved = JSON.parse(stored) as { signature: string; endpoint: string };
+        // Resolve the endpoint from the run, never from browser storage.
+        const result = await route.connection.getSignatureStatuses([saved.signature], { searchTransactionHistory: true });
+        if (!result.value[0]?.err)
+          throw new Error("Commit already submitted. Recover until base ownership is restored; do not commit again.");
+        window.localStorage.removeItem(key);
+      }
+    }
+    const committingWallet: AnchorWallet = {
+      ...wallet,
+      signTransaction: async (transaction) => {
+        const signed = await wallet.signTransaction(transaction);
+        if (typeof window !== "undefined") {
+          if (!(signed instanceof Transaction) || !signed.signature) throw new Error("Expected signed commit transaction");
+          window.localStorage.setItem(key, JSON.stringify({ signature: utils.bytes.bs58.encode(signed.signature), endpoint: route.endpoint }));
+        }
+        return signed;
+      },
+    };
     return submit(
       route.connection,
-      wallet,
+      committingWallet,
       await program(route.connection, wallet)
         .methods.finalizeExtraction(snapshot.state.event)
         .accountsPartial({ run: snapshot.address, authority: wallet.publicKey })
@@ -368,6 +406,7 @@ export async function collectCompetition(
       guard
     );
   }
+  if (typeof window !== "undefined") window.localStorage.removeItem(extractionStorageKey(snapshot.state.event, wallet.publicKey, "commit", PROGRAM_ID));
   const receipt = await readAccount<CompetitionReceipt>(
     base,
     wallet,

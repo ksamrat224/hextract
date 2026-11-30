@@ -569,7 +569,7 @@ test("rejected session approval remains recoverable and stores no private signer
   ).toBeEnabled();
   const stored = await page.evaluate(() =>
     Object.keys(localStorage)
-      .filter((key) => key.startsWith("hextract:competition:session:"))
+      .filter((key) => key.startsWith("hextract:competition:v1:devnet:") && key.endsWith(":session"))
       .map((key) => JSON.parse(localStorage.getItem(key)!))
   );
   expect(stored).toHaveLength(1);
@@ -721,7 +721,7 @@ test("a resumed run can check its outcome without creating or funding another se
   expect(f.uploads()).toBe(0);
   const metadata = await page.evaluate(() =>
     Object.keys(localStorage).filter((key) =>
-      key.startsWith("hextract:competition:session:")
+      key.startsWith("hextract:competition:v1:devnet:") && key.endsWith(":session")
     )
   );
   expect(metadata).toEqual([]);

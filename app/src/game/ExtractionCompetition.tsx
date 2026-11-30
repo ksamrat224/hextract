@@ -9,6 +9,7 @@ import {
 import { useAnchorWallet } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
 import { Buffer } from "buffer";
+import { extractionStage, extractionStorageKey } from "../lib/extraction-recovery";
 import { PROGRAM_ID } from "../lib/chain";
 import {
   base,
@@ -71,6 +72,7 @@ function CompetitionRuntime() {
   const { visible: walletSelectorVisible } = useWalletModal();
   const hadWalletSelector = useRef(false);
   const wallet = useAnchorWallet();
+  const [commitPending, setCommitPending] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [registration, setRegistration] = useState("unregistered");
   const [menuTab, setMenuTab] = useState<"session" | "results">("session");
@@ -134,7 +136,7 @@ function CompetitionRuntime() {
   }, []);
   const sessionKey =
     config && identity
-      ? `hextract:competition:session:${config.event.toBase58()}:${identity}`
+      ? extractionStorageKey(config.event, wallet!.publicKey, "session", PROGRAM_ID)
       : null;
   const guard = () => {
     if (context.current !== identity)
@@ -200,13 +202,17 @@ function CompetitionRuntime() {
         setMetadata(recoveredSession);
         try {
           localStorage.setItem(
-            `hextract:competition:session:${config.event.toBase58()}:${address}`,
+            extractionStorageKey(config.event, wallet.publicKey, "session", PROGRAM_ID),
             JSON.stringify(recoveredSession)
           );
         } catch {
           /* Runtime authorization still permits wallet revocation. */
         }
       }
+      const commitKey = extractionStorageKey(config.event, wallet.publicKey, "commit", PROGRAM_ID);
+      const savedCommit = localStorage.getItem(commitKey);
+      if (savedCommit && current && !current.delegated) localStorage.removeItem(commitKey);
+      setCommitPending(!!savedCommit && !!current?.delegated);
       setRegistration(entry);
       setEvent(e);
       setSnapshot(current);
@@ -231,7 +237,7 @@ function CompetitionRuntime() {
       leaderboard.current?.close();
       if (sessionKey) {
         try {
-          const raw = localStorage.getItem(sessionKey);
+          const raw = localStorage.getItem(sessionKey) ?? (config ? localStorage.getItem(`hextract:competition:session:${config.event}:${identity}`) : null);
           if (raw) {
             const m = JSON.parse(raw);
             new PublicKey(m.token);
@@ -331,6 +337,11 @@ function CompetitionRuntime() {
           "End the previous runtime session and close its token before creating a new key. Recover any uncertain transaction first."
         );
       let draft = built.current;
+      if (draft && draft.session.expiresAt <= Math.floor(Date.now() / 1000)) {
+        const token = await base.getAccountInfo(draft.session.token, "confirmed");
+        guard();
+        if (token) throw new Error("Expired session still has a token. End the session and close its token before renewal.");
+      }
       if (!draft || draft.session.expiresAt <= Math.floor(Date.now() / 1000)) {
         draft = await buildGameSession(wallet);
         guard();
@@ -474,7 +485,8 @@ function CompetitionRuntime() {
         }
       : undefined;
   const openEncounter = () => encounter.current?.showModal();
-  const status = snapshot?.receipt
+  const stage = extractionStage({ registered: registration === "registered", snapshot, canSign, uncertain, commitPending });
+  const status = stage === "commitPending" ? "Commit accepted · awaiting Solana" : stage === "delegation" ? "Entry prepared · awaiting ER delegation" : snapshot?.receipt
     ? "Base receipt confirmed"
     : terminal
     ? snapshot.delegated
@@ -509,6 +521,7 @@ function CompetitionRuntime() {
       }, "Entry prepared. Recover until its ER route is available.");
       return;
     }
+    if (stage === "commitPending" || stage === "delegation") { void recover(); return; }
     if (terminal) {
       if (snapshot.receipt) {
         openMenu("results");
@@ -555,6 +568,8 @@ function CompetitionRuntime() {
       ? registration === "registered"
         ? "Prepare entry"
         : "View registration"
+      : stage === "commitPending" || stage === "delegation"
+      ? "Check propagation"
       : terminal
       ? snapshot.receipt
         ? "View confirmed result"
@@ -579,7 +594,7 @@ function CompetitionRuntime() {
         : "Begin extraction"
       : "Explore";
   return (
-    <main className="extraction-shell extraction-competition">
+    <main className="extraction-shell extraction-competition" aria-busy={busy} data-run-nonce={state?.nonce.toString()}>
       <header className="extraction-header">
         <div>
           <span className="extraction-kicker">HEXTRACT · DEVNET</span>
