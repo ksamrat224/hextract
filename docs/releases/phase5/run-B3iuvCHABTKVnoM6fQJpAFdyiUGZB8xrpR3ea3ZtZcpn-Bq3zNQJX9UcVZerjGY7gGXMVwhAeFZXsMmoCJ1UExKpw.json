@@ -1,0 +1,20 @@
+{
+  "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+  "player": "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+  "tag": "phase5-browser-refresh",
+  "scenario": "fresh-wallet-browser",
+  "status": "awaiting-er-propagation",
+  "rules": 1,
+  "run": "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+  "preparationSignature": "5Ao4Wk3WMMKbU7LTK3ZjgqbzSTcxjNkAo97Vw5J5e15iaQwqBusPJzWPqmz4ey5LBvNjoQBQEVdoE4ywP96AEuJY",
+  "delegationSlot": 527924096,
+  "baseOwner": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh",
+  "routedEr": "https://devnet-as.magicblock.app/",
+  "erAccountVisibleAtLastCheck": false,
+  "sweepSignature": "29MgbJuDZgJzQKdM9jzT4N9rzfrpKEqxaxZqkksxpP1ws6dNiUvAWrQoR7o3xuD11duVUg9LvGK3w5dXN3YWn79m",
+  "recovery": "Existing run remains delegated on base but absent on routed Asia ER. Do not create another run for this wallet or begin a timed run. The account clone requires service-side reconciliation or a separately reviewed compatible fix; base top-up did not alter the delegation snapshot.",
+  "baseLamportsAfterTopUp": 2133600,
+  "rentTopUpSignature": "ddpzrTFH5Fc4Ym685YEBF3L96xKtz3cDk8cLHDCERBcy6cPuBq38MMMzZAzx7Xo6E2p87ayJW3hn8NhxhB1CeBY",
+  "rentTopUpSlot": 527933020,
+  "erRootSyncError": "InsufficientFundsForRent account_index 1; subsequent MagicRoot patch still uses original lamports=1081500"
+}

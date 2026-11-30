@@ -5935,6 +5935,96 @@
       "feeLamports": 5000,
       "at": "2026-11-30T07:32:07.614Z",
       "slot": 527872237
+    },
+    {
+      "signature": "dq2qNAUfwxQuXXbaJVq7fAdX888fZn57hFB2xU27M9ikmmNgsdiccauEbVb3iDZf16Ktnp3PrnW9XZ3jNmjxhVN",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 514997253,
+      "label": "fund",
+      "accounts": [
+        "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "11111111111111111111111111111111"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 15005000,
+      "feeLamports": 5000,
+      "at": "2026-11-30T10:57:39.161Z",
+      "slot": 527923468
+    },
+    {
+      "signature": "5q7GhMnz5Z6ttjGysNosacJA1GdUC7JLMycJa9q14r2L7NEdreZpn3NjPJi2UKhzZmXC2mhsfUqV3v2iuyvggUjA",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 514997330,
+      "label": "register",
+      "accounts": [
+        "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+        "7C8Y1zDV3dpe6Et4SWmLt2khkaGxLHyFoKndx5QHNuNd",
+        "11111111111111111111111111111111",
+        "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 525150,
+      "feeLamports": 5000,
+      "at": "2026-11-30T10:57:57.432Z",
+      "slot": 527923545
+    },
+    {
+      "signature": "5Ao4Wk3WMMKbU7LTK3ZjgqbzSTcxjNkAo97Vw5J5e15iaQwqBusPJzWPqmz4ey5LBvNjoQBQEVdoE4ywP96AEuJY",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 514997876,
+      "label": "browser:createExtraction,delegateExtraction",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "6pJLGN3JfFQDLEbw6EYZiQLFZUotMhmDfwUGZY7UbfB5",
+        "7C8Y1zDV3dpe6Et4SWmLt2khkaGxLHyFoKndx5QHNuNd",
+        "aFhrYbJWWXqNFkpyg1UpAzLV3jTrD4UdWvbR8UcgKJs",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "gncteAaGjT97L9WfTwVKKkrNSk56FQRHkAzZNqVVPVS",
+        "11111111111111111111111111111111",
+        "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 4531700,
+      "feeLamports": 5000,
+      "at": "2026-11-30T11:00:09.758Z",
+      "slot": 527924096
+    },
+    {
+      "signature": "29MgbJuDZgJzQKdM9jzT4N9rzfrpKEqxaxZqkksxpP1ws6dNiUvAWrQoR7o3xuD11duVUg9LvGK3w5dXN3YWn79m",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 514999741,
+      "label": "sweep",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+        "11111111111111111111111111111111"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 5000,
+      "returnedLamports": 10463300,
+      "feeLamports": 5000,
+      "at": "2026-11-30T11:07:43.970Z",
+      "slot": 527925976
+    },
+    {
+      "signature": "ddpzrTFH5Fc4Ym685YEBF3L96xKtz3cDk8cLHDCERBcy6cPuBq38MMMzZAzx7Xo6E2p87ayJW3hn8NhxhB1CeBY",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515006717,
+      "label": "repair-delegated-rent",
+      "accounts": [
+        "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "11111111111111111111111111111111"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 1057100,
+      "feeLamports": 5000,
+      "at": "2026-11-30T11:36:02.790Z",
+      "slot": 527933020
     }
   ]
 }

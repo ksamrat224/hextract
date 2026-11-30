@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-11-30T07:33:18.316Z",
+  "capturedAt": "2026-11-30T11:37:31.723Z",
   "cluster": "devnet",
   "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
   "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
-  "budgetLimitLamports": 250000000,
-  "conservativeReservedLamports": 232202720,
-  "returnedLiquidLamports": 73996080,
-  "actualConfirmedBaseFeesLamports": 325000,
+  "budgetLimitLamports": 280000000,
+  "conservativeReservedLamports": 253326670,
+  "returnedLiquidLamports": 84459380,
+  "actualConfirmedBaseFeesLamports": 350000,
   "baseFeeUnavailableSignatures": [],
   "erFees": "ER RPC transaction metadata is not included in the base fee total; journal feeLamports is the preflight estimate.",
   "pending": [],
@@ -63,6 +63,14 @@
       }
     },
     {
+      "player": "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+      "tag": "phase5-browser-refresh",
+      "scenario": "fresh-wallet-browser",
+      "status": "awaiting-er-propagation",
+      "phase": null,
+      "receipt": null
+    },
+    {
       "player": "DRW2J9rHriDcz2rmuruD4VZBYybFmdf56A8GRBnsXL6m",
       "tag": "phase5-other-rooms",
       "scenario": "other-rooms",
@@ -111,6 +119,10 @@
     "FbBHn52afrtr8GXQy8BrfYHwNU21zmCPunpqgfbMe2Nz": {
       "automatedApprovals": 10,
       "rejected": 3
+    },
+    "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw": {
+      "automatedApprovals": 2,
+      "rejected": 1
     }
   },
   "manualPhantom": "pending; automated Wallet Standard counts are not Phantom popup counts"

@@ -3,7 +3,8 @@ import { chromium, expect } from "@playwright/test";
 import { PublicKey } from "@solana/web3.js";
 import { argumentsFor, assertDevnet, existingSigner, testSigner, walletFor, ReleaseJournal, validateLiveEvent } from "./extraction-live-support";
 import { installExtractionWallet } from "./extraction-browser-wallet";
-import { readCompetition, readCompetitionScores } from "../src/lib/extraction-chain";
+import { readCompetition, readCompetitionScores, competitionRunAddress } from "../src/lib/extraction-chain";
+import { base } from "../src/lib/chain";
 import { MAP } from "../src/game/model";
 import { CHAMBERS } from "../src/game/extraction-chambers";
 import { QUESTS } from "../src/game/hunt-rules";
@@ -17,7 +18,19 @@ async function main() {
   await journal.reconcile(); const rules = await validateLiveEvent(wallet, event, organizer, journal);
   const url = new URL(args.get("url", "http://localhost:3240/extraction/competition"));
   if (!["localhost", "127.0.0.1"].includes(url.hostname)) throw Error("Automated signer only permits localhost");
-  const existing = await readCompetition(wallet, event);
+  const runAddress = competitionRunAddress(event, wallet.publicKey);
+  let existing = await readCompetition(wallet, event);
+  const baseRun = await base.getAccountInfo(runAddress, "confirmed");
+  if (!existing && baseRun) {
+    for (let i = 0; i < 60 && !existing; i++) {
+      await pause(1000);
+      existing = await readCompetition(wallet, event);
+    }
+    if (!existing) {
+      journal.note({ check: "delegated-entry-propagation", passed: false, player: wallet.publicKey.toBase58(), run: runAddress.toBase58(), baseOwner: baseRun.owner.toBase58(), recovery: "Wait for the router-selected ER to expose this existing run; do not prepare again" });
+      throw Error("Existing delegated entry is not visible on its routed ER; recover the same entry later");
+    }
+  }
   if (existing && (!args.has("resume-prepared") || existing.phase !== "prepared")) throw Error("Existing entry: only explicit --resume-prepared is allowed before gameplay starts");
   const browser = await chromium.launch({ headless: true }); const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   page.setDefaultTimeout(30000);
@@ -47,6 +60,11 @@ async function main() {
     if (await readCompetition(wallet, event)) throw Error("Rejected preparation created an entry");
     journal.note({ check: "preparation-rejection", passed: true, player: key.publicKey.toBase58() });
     await recover(); await closeMenu(); await click("Prepare entry");
+    for (let i = 0; i < 60 && !(await readCompetition(wallet, event)); i++) {
+      await pause(1000);
+      await recover();
+    }
+    if (!(await readCompetition(wallet, event))) throw Error("Prepared entry is not visible on its routed ER; recover this entry later");
     await openMenu(); controls.rejectNext("authorizeExtraction"); await click("Authorize gameplay session", menu);
     await expect(menu.getByRole("alert")).toContainText("rejected");
     const funded = journal.data.transactions.filter(t => t.label === "browser:session-token").length;
