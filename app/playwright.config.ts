@@ -13,7 +13,7 @@ export default defineConfig({
   webServer: [
     {
       command:
-        "NEXT_TEST_DIST=.next-quest-tests NEXT_PUBLIC_WAGER_V3_ENABLED=true NEXT_PUBLIC_QUEST_V4_ENABLED=true NEXT_PUBLIC_HUNT_V5_ENABLED=true NEXT_PUBLIC_HUNT_V6_ENABLED=false NEXT_PUBLIC_HUNT_SESSION_CONTROL_ENABLED=true npm run dev -- --hostname localhost --port 3102",
+        "NEXT_TEST_DIST=.next-quest-tests NEXT_PUBLIC_WAGER_V3_ENABLED=true NEXT_PUBLIC_QUEST_V4_ENABLED=true NEXT_PUBLIC_HUNT_V5_ENABLED=true NEXT_PUBLIC_HUNT_V6_ENABLED=false NEXT_PUBLIC_HUNT_SESSION_CONTROL_ENABLED=true NEXT_PUBLIC_EXTRACTION_COMPETITION_ENABLED=true NEXT_PUBLIC_EXTRACTION_EVENT=De3ZWpVeczXNLQfxvxd5MVMmivokNpqW1jQ3j77y2A8b NEXT_PUBLIC_EXTRACTION_ORGANIZER=FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr npm run dev -- --hostname localhost --port 3102",
       url: "http://localhost:3102",
       reuseExistingServer: !process.env.CI,
       timeout: 120000,

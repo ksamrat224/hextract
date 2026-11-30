@@ -1,0 +1,325 @@
+{
+  "cluster": "devnet",
+  "rules": 1,
+  "event": "FthiXyAH8FifJDVX89EfaVtNn1hwPVqbGLjhbmW4Huw1",
+  "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "player": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "run": "rx2aGcLsaNVxqksPysJgiv97vY7qtDWGAyoYh5mfV2S",
+  "startedAt": "2026-11-30T06:30:05.847Z",
+  "transactions": [
+    {
+      "label": "create-test-event",
+      "signature": "3TQ96ShGsbiTmgds7s1sjRh1EYhq2hJp6brs8Ae5gyXj6pBgkWHZmpK1dzH957DSZ2LBfQdieffPM4UktuCueZcv",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "status": "confirmed",
+      "at": "2026-11-30T06:30:06.246Z",
+      "confirmationMs": 1059
+    },
+    {
+      "label": "register-existing-test-authority",
+      "signature": "3pw7tEkK6TEVBSJfyjcfPmikgny1uH3SNmHXzYuQbis7et3X9JvHndjhMniXg2ETPNb4Si9yJ85BSymVDsAmBiNG",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "status": "confirmed",
+      "at": "2026-11-30T06:30:07.223Z",
+      "confirmationMs": 976
+    },
+    {
+      "label": "combined-create-and-delegate",
+      "signature": "3F3bhHajC2Hfk343z9KdkKKeYP6i4dLukRKuyz1AQo99VZtWtedRWty4mSNWaWzvrno4tQ1JKFRh7QhWWDmeXYCt",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "status": "confirmed",
+      "at": "2026-11-30T06:30:08.250Z",
+      "confirmationMs": 945
+    },
+    {
+      "label": "create-session",
+      "signature": "3vj1GgVGShLpjV5nX1pLYMJNawJ5mfwrSuu8n1MurJLmSF2vgWQQNjAHP4H1uroyzX96U766yKRQ1ZRJ9Pry9zcw",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "status": "confirmed",
+      "at": "2026-11-30T06:30:10.084Z",
+      "confirmationMs": 923
+    },
+    {
+      "label": "close-previous-unbound-session-token",
+      "signature": "3iy9LwxkbuvBxoXX6htG2gSVZysUKgWLYNwcjH7EmZ9BBLK7N6RP3d8zQfZMgbDHE9K129edbRfUgFdpodUzDMkb",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "status": "confirmed",
+      "at": "2026-11-30T06:31:12.852Z",
+      "confirmationMs": 1254
+    },
+    {
+      "label": "create-session",
+      "signature": "5VhcWXLG9M7ba1TsdiH7ZatdmKNus8pcT649kN4a8Ci8DmqzMYxKSm6He2jYJHqjLgSmuRj5gJbgmnSDG4aMbmiV",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "status": "confirmed",
+      "at": "2026-11-30T06:31:13.971Z",
+      "confirmationMs": 1109
+    },
+    {
+      "label": "authorize-session-on-er",
+      "signature": "2PBTqzoL1g1G9VowFdLue3PCHGZc4tGXniABJrpaLVs1meAU1pNG6Fmy38jhn24LQuKnAnRVnu2epRUtyUCkScq2",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:31:15.778Z",
+      "confirmationMs": 1358
+    },
+    {
+      "label": "start",
+      "signature": "4gYqigtwM1ZoWs2YRXcDEqAe5RiGy2vBVVCMLfdsAxezGALbE8Nmn9tKr1thahtkLbCxJRGFMzf3LKkaZ8xDBKEQ",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:31:16.951Z",
+      "confirmationMs": 1110
+    },
+    {
+      "label": "revoke-previous-run-session",
+      "signature": "34VuxWcgQASFdWAdzyEULrrESW7XECG6hFaZmQdswReae8xkfQvmHKsGBpNhyLmEXZjahWDdEruZVoabrh8J3amd",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:03.233Z",
+      "confirmationMs": 1311
+    },
+    {
+      "label": "close-previous-unbound-session-token",
+      "signature": "aLELPcbtP4ZMraczFQwpjDiohCfcw7469Z9erBUk1443CkicKBNSh6YeeaLctm87GjJ3it8BVFyytV8umCGKHmp",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:04.136Z",
+      "confirmationMs": 1194
+    },
+    {
+      "label": "create-session",
+      "signature": "5BANsiXyRANtKdRa6QjX1XGNzHFTv7EC9xy2M5qrwRafPLpRjdC4a3S5m4ucZtMEtH7A5bGTqnEhiBGtpPfbb2fR",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:05.205Z",
+      "confirmationMs": 967
+    },
+    {
+      "label": "authorize-session-on-er",
+      "signature": "Rif4eGmRvgYTVGmj8GhKuigvivhUnF5skgUyykoPPsugssk8ivuoR6oM62uJGMujS8T6RFj8p4S2F36mq39h2qB",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:06.688Z",
+      "confirmationMs": 1157
+    },
+    {
+      "label": "move-255-1-1",
+      "signature": "jequinNLz2AfjaFzY87WjFWZkP9z8zedLX28zDsHAbSRpAh5fbiWmh8i7rkNh6RkDvdkaFtgtwwz4PZe2D4mYZP",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:09.545Z",
+      "confirmationMs": 1137
+    },
+    {
+      "label": "enter-safe-room",
+      "signature": "4aR52Vq8zuX6tuah12BS6VDukaoCpEhiarnKqxQNDM1YTQj418gSdNRuHdfWTqYDQrs7T2n3qZZjr9PQ1pWvdLoW",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:10.948Z",
+      "confirmationMs": 1136
+    },
+    {
+      "label": "move-0-2-7",
+      "signature": "5WR6iQsgS2GWt2UnnkkLUWBDx4qTQ439vLvwRwoVKgNtKvBx53Y7xZMRnFZTNgMeZL6Pv28zhjfMedwMfHzA7jcQ",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:13.470Z",
+      "confirmationMs": 1133
+    },
+    {
+      "label": "move-0-2-3",
+      "signature": "2myAppF6Ez4fDnYZp2CZ2ZyoBRuCLkxD7fbc6TsgbAoSzp75HHbBHvTZ4XZxmBUTAnYYK8ubGJSGQk5hVzVD6aKA",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:15.996Z",
+      "confirmationMs": 1081
+    },
+    {
+      "label": "move-0-5-2",
+      "signature": "58vBn3ALH9hjXp4JnMq2dNoRuUUNtbSfSJsVbUZSpuRrGgz4rQw3CUxtTftVKDdjRWjE88ERj4tzaPXGhVZkrYBM",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:18.483Z",
+      "confirmationMs": 1063
+    },
+    {
+      "label": "move-0-9-2",
+      "signature": "2uby9smP4rFKj8iWaZ6K2igspkK9LrSrqVtsowWzNuuCEJAbokpGyRQzyvEXP5NpjXQPexoWhSFjY3fGFKQGFRWS",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:20.938Z",
+      "confirmationMs": 1078
+    },
+    {
+      "label": "open-safe-room",
+      "signature": "3iE66NjLWDBND93hebWg8Dez53MP2BSn9drber8eWzy38nkA4ySXMS6cCquHjUe3Lmo9MUvZWYF2EunEeYxjPKkN",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:22.296Z",
+      "confirmationMs": 1095
+    },
+    {
+      "label": "move-0-11-2",
+      "signature": "4PH1AcBm5y5n7SVfZXr6qaDj4pcUKm1t1nQAMKuRRCt3PAkGNnhepzx3rdNrbC3ekzi1SAaahCchzgqVW9Hh5X1s",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:25.167Z",
+      "confirmationMs": 1150
+    },
+    {
+      "label": "move-0-11-6",
+      "signature": "3MyeMcY5yeHuLU8Zk4AHioWkJt3SqZjbZ9b62VKMCKFVA4vacnfEpTfR4zMWFL4hR9cmzk9e7qMpC24VTvQA6P5P",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:27.800Z",
+      "confirmationMs": 1260
+    },
+    {
+      "label": "move-0-8-7",
+      "signature": "5oenXfAHEjSLC6fmv1r6VupVzoNbxTpyVvHK1BSMnF2m9gtoyv5Lf7vezitbrqppUcQarLJ6QfXRkLV1uFUVeb2T",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:30.362Z",
+      "confirmationMs": 1100
+    },
+    {
+      "label": "move-0-4-7",
+      "signature": "2UymYhTLCHJ9TLam3HhTrU8kM88RTULUVcpaKJi5G2LaQWsqveKxorXNn4ZiUAwdHcrit8DZ1iHBvUYNRM1LZfxD",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:33.008Z",
+      "confirmationMs": 1197
+    },
+    {
+      "label": "leave-safe-room",
+      "signature": "5agwjhCA9ds3ZhoE4hUup9f9pxdJHbKDpNRGjRRs1uAYUNUQyWGQBmJMnGyHUX4j8KY7dxQDEBFGYwJrzmQeF65L",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:34.388Z",
+      "confirmationMs": 1072
+    },
+    {
+      "label": "move-255-3-2",
+      "signature": "5muxCbs4LPvKF2QfCC7MGQb1Rm95uRY1epGcQB5KB8sNc6r3mAC7pduAraoMysw1pTzKVSAVmBHBj1FhoXbJudPC",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:36.877Z",
+      "confirmationMs": 1145
+    },
+    {
+      "label": "move-255-7-2",
+      "signature": "3jYyxb1PVxiz2nK2gKbdf3uMdgx6QAz2UKbF5ouka2PgbKVKR28oLm8c1pN7AeGWo6VP6YUf3jpg7QqQhoWzHvgE",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:39.442Z",
+      "confirmationMs": 1111
+    },
+    {
+      "label": "move-255-11-2",
+      "signature": "3LiTAHdaexaBfbFPpd48LkBCgM3Aoufadn7o8uMi7PaDYbK7cjYaoguGA4QSzfdGZXomgSxijMTP6dFRrtbLU6eE",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:41.988Z",
+      "confirmationMs": 1149
+    },
+    {
+      "label": "move-255-13-4",
+      "signature": "4PGEPEbpStqWzxzt1kyyC59Fy6NN73W6T4yZFcpx6mYbAwYMLqe6gEV8AA7mUEdkrBzk2zU9wdncMim4uucA3Yd",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:44.462Z",
+      "confirmationMs": 1144
+    },
+    {
+      "label": "begin-extraction",
+      "signature": "2uaYxzpzYNicED9qPUv1kDaW1tJ4rGQaJHZuD4jHEbLGNPVTfxfNxDYGifgqMPiRmcWccuVzep4QNW1EAy8Wcrgf",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:45.937Z",
+      "confirmationMs": 1443
+    },
+    {
+      "label": "finish-extraction",
+      "signature": "3XYYWz1oGd6y9JbvqUdshVVvwRXZLCDAaG9Fev7mhAFNM5rPE6bE3AuA177CYUmkxXxF81uxj3RzqEzvHtJXVhkD",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:50.851Z",
+      "confirmationMs": 1554
+    },
+    {
+      "label": "revoke-run-session",
+      "signature": "2UfCAjpRk17RGv5vwS2Jy7grdstupzoprzDiBy6HKrChQe84r5NCkBULbDVm6s6wG5FjbeCnqNEtGmSga2dHphu2",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:52.337Z",
+      "confirmationMs": 1164
+    },
+    {
+      "label": "close-base-session-token",
+      "signature": "5mYGAj5GAozGytoyHpA7FCQw7tncbHiJpBeCurjJGqsyUfDsMwPF5jVPtVHUUZx3MduzDenSwmApEUUJnnEVrBV1",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:53.114Z",
+      "confirmationMs": 926
+    },
+    {
+      "label": "commit-and-undelegate",
+      "signature": "4KrANXCTd5x8UCKdux8z6kSgkT4xhtDa9Z2ZNjkio38DB6hoDUWWeVhznVo6CYszgweyccvjmd1pckUSisx1qEZT",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:54.423Z",
+      "confirmationMs": 1157
+    },
+    {
+      "label": "base-receipt",
+      "signature": "2FZQGJMi9qabQM2q5jzZyh84sKKYRmmtNALCARbJLXmChCQhXCmiBysH12Z6rDgrWfiRP12BdMjiUSYVcoCi2QPx",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "status": "confirmed",
+      "at": "2026-11-30T06:32:57.167Z",
+      "confirmationMs": 1740
+    }
+  ],
+  "status": "settled",
+  "limitations": "Existing authority automation, not fresh-wallet or manual Phantom evidence",
+  "erBinary": {
+    "endpoint": "https://devnet-as.magicblock.app/",
+    "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+    "programData": null,
+    "slot": null,
+    "format": "er-inline-elf",
+    "bytes": 1031984,
+    "sha256": "f90c7a74c03b35362c60caf9dcf6fdb6a87858270b15a1d1b842b5302d5acfba"
+  },
+  "session": {
+    "signer": "98zKcFke2g92J1ogZWi4HQYUmeTyQsbSnDYCNg87S8SX",
+    "token": "2zQZwxZfB8WTH8x6XzAmEj7c8VKn1oUDb3VS43UpMbNe",
+    "expiresAt": 1796020565
+  },
+  "previousError": "TypeError: Blob.encode[data] requires (length 3) Buffer as src",
+  "previousSession": {
+    "signer": "47oV16Bu6y36DZPe6Jz57A2wyJeTDzjUka5BVQ8zuhaG",
+    "token": "EoujFQRRcM6k2LRWj6GrdePYzH2P4gBzsFmdRTGQzLti",
+    "expiresAt": 1796020513
+  },
+  "opened": 1,
+  "final": {
+    "phase": "extracted",
+    "hp": 100,
+    "banked": 39,
+    "nonce": "22"
+  },
+  "idempotentClientCollection": null,
+  "scores": [
+    {
+      "address": "9SGXsL1Q6kFgDxNMgHUW9r31YHr3th1Q821Lu9zUZ4fL",
+      "run": "rx2aGcLsaNVxqksPysJgiv97vY7qtDWGAyoYh5mfV2S",
+      "authority": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+      "phase": "extracted",
+      "banked": 39,
+      "elapsedMs": 93000
+    }
+  ],
+  "previousReadError": "SolanaJSONRPCError: failed to get accounts owned by program BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj: INVALID_PARAMS_WITH_MESSAGE",
+  "finishedAt": "2026-11-30T06:33:56.937Z"
+}

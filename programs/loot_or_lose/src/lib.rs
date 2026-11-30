@@ -3,6 +3,8 @@ use ephemeral_rollups_sdk::anchor::{commit, delegate, ephemeral};
 use ephemeral_rollups_sdk::cpi::DelegateConfig;
 use ephemeral_rollups_sdk::ephem::MagicIntentBundleBuilder;
 use session_keys::{session_auth_or, Session, SessionError, SessionTokenV2};
+pub mod extraction;
+pub use extraction::*;
 pub mod hunt;
 pub use hunt::*;
 pub mod quest;
@@ -81,6 +83,51 @@ fn expire_if_needed(run: &mut RunState) -> Result<bool> {
 #[program]
 pub mod loot_or_lose {
     use super::*;
+
+    pub fn create_extraction_event(
+        ctx: Context<CreateExtractionEvent>,
+        index: u64,
+        seed: [u8; 32],
+        starts_at: i64,
+        ends_at: i64,
+    ) -> Result<()> {
+        extraction::create_extraction_event_handler(ctx, index, seed, starts_at, ends_at)
+    }
+    pub fn register_extraction(ctx: Context<RegisterExtraction>, player: Pubkey) -> Result<()> {
+        extraction::register_extraction_handler(ctx, player)
+    }
+    pub fn create_extraction(ctx: Context<CreateExtraction>) -> Result<()> {
+        extraction::create_extraction_handler(ctx)
+    }
+    pub fn delegate_extraction(ctx: Context<DelegateExtraction>, event: Pubkey) -> Result<()> {
+        extraction::delegate_extraction_handler(ctx, event)
+    }
+    pub fn authorize_extraction(
+        ctx: Context<WalletExtraction>,
+        event: Pubkey,
+        signer: Pubkey,
+        expires: i64,
+    ) -> Result<()> {
+        extraction::authorize_extraction_handler(ctx, event, signer, expires)
+    }
+    pub fn revoke_extraction(ctx: Context<WalletExtraction>, event: Pubkey) -> Result<()> {
+        extraction::revoke_extraction_handler(ctx, event)
+    }
+    #[session_auth_or(ctx.accounts.run.authority == ctx.accounts.signer.key(), SessionError::InvalidToken)]
+    pub fn extraction_action(
+        ctx: Context<UpdateExtraction>,
+        event: Pubkey,
+        nonce: u64,
+        action: ExtractionCommand,
+    ) -> Result<()> {
+        extraction::extraction_action_handler(ctx, event, nonce, action)
+    }
+    pub fn finalize_extraction(ctx: Context<FinalizeExtraction>, event: Pubkey) -> Result<()> {
+        extraction::finalize_extraction_handler(ctx, event)
+    }
+    pub fn settle_extraction(ctx: Context<SettleExtraction>, event: Pubkey) -> Result<()> {
+        extraction::settle_extraction_handler(ctx, event)
+    }
 
     pub fn initialize_house(ctx: Context<InitializeHouse>) -> Result<()> {
         wager::initialize_house_handler(ctx)
@@ -589,4 +636,33 @@ pub enum GameError {
     Request,
     #[msg("Unsupported wager rules")]
     Rules,
+
+    #[msg("Invalid or closed extraction event")]
+    ExtractionEvent,
+    #[msg("Unsupported extraction rules")]
+    ExtractionRules,
+    #[msg("Wrong extraction phase")]
+    ExtractionPhase,
+    #[msg("Stale extraction action nonce")]
+    ExtractionNonce,
+    #[msg("Invalid extraction path")]
+    ExtractionPath,
+    #[msg("At most four tile steps per chain second")]
+    ExtractionSpeed,
+    #[msg("Stand beside the unopened room or chamber object")]
+    ExtractionRoom,
+    #[msg("Invalid inventory choice")]
+    ExtractionInventory,
+    #[msg("Begin the timing challenge before stopping it")]
+    ExtractionChallenge,
+    #[msg("Stand beside the portal and wait two chain seconds")]
+    ExtractionPortal,
+    #[msg("Invalid extraction session")]
+    ExtractionSession,
+    #[msg("Invalid extraction score")]
+    ExtractionScore,
+    #[msg("Invalid event seed")]
+    ExtractionSeed,
+    #[msg("Chain time moved backwards")]
+    ExtractionClock,
 }

@@ -237,3 +237,38 @@
 .extraction-record-list summary strong { color: var(--extract-gold); }
 .extraction-official { border-top: 1px solid #443426; padding-top: 20px; margin-top: 24px; }
 @media(max-width:500px) { .extraction-record-list summary { grid-template-columns: 1fr 1fr; gap: 8px 12px; } }
+/* The onchain candidate is isolated from local saves and the released hunt. */
+.competition-unavailable { max-width: 680px; margin: 24px auto; display: grid; gap: 20px; }
+.competition-actions { display: grid; gap: 12px; }
+.competition-actions p, .competition-note { font-size: 12px; line-height: 1.5; }
+.extraction-competition .extraction-panel { overflow-y: auto; }
+.extraction-competition [role="alert"] { overflow-wrap: anywhere; color: #ffd681; }
+.extraction-competition a:focus-visible { outline: 3px solid #ffd681; outline-offset: 3px; }
+@media (max-height:500px) { .extraction-competition .extraction-header h1 { font-size: 14px; } }
+.extraction-competition .extraction-intro > button {
+  flex: none; min-width: 124px; padding: 6px 10px; font-size: 10px;
+  white-space: nowrap; overflow-wrap: normal;
+}
+@media (max-width: 800px) and (min-height: 501px) {
+  .extraction-competition .extraction-layout {
+    grid-template-rows: minmax(264px, 1.4fr) minmax(0, 1fr);
+  }
+  .extraction-competition .extraction-header .extraction-back {
+    font-size: 10px; padding: 6px 10px; max-width: 140px;
+  }
+}
+@media (max-height: 500px) {
+  .extraction-competition .extraction-intro > button {
+    position: absolute; top: 8px; right: 185px;
+  }
+}
+.competition-menu .competition-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.competition-objective { display:flex; flex-direction:column; justify-content:center; gap:8px; }
+.competition-objective h2, .competition-objective p { margin:0; }
+.competition-primary-actions { display:grid; gap:8px; }
+.competition-primary-actions > .extract-primary { margin:0; }
+.competition-primary-actions:has(> :nth-child(2)) { grid-template-columns: minmax(0,1fr) auto; }
+.competition-menu .hunt-wallet-card {
+  --line: var(--extract-border); --background: #1b1510;
+  --muted: #c4b5a3; --hunt-success: #83d7c5;
+}

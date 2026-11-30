@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Link from "next/link";
+import { competitionEnabled } from "../lib/extraction-chain";
 import { EXTRACTION_REVISION, utcDay, type RunMode } from "./extraction-challenge";
 import { compareRecords, rankedRecords, recordGroup, type RecordBook, type RunRecord } from "./extraction-records";
 import { ROOMS } from "./extraction-rules";
@@ -38,6 +40,6 @@ export function ExtractionRecords({book,day,persistent,initialMode}:{book:Record
       <p>{utcDay(r.endedAt)} · {r.resumed?"Resumed run":"Fresh run"}{!sample.some(item=>item.runId===r.runId)?" · Archived best":""}</p>
       <RecordDetails record={r}/>
     </details></li>)}</ol> : <p role="status">{view==="ranking"?"No successful extractions for this selection. Finish a run to set your first local score.":"No completed runs for this selection yet."}</p>}
-    <section className="extraction-official"><h3>Official competition — unavailable</h3><p>Extraction scores are not independently validated. There are no official submissions, prizes or wallet entry claims in this mode.</p></section>
+    <section className="extraction-official"><h3>{competitionEnabled ? "Registered devnet prototype" : "Official competition — unavailable"}</h3><p>These local scores cannot be submitted as verified results. Onchain extraction uses a separate registered entry and committed program receipts. No prizes or mainnet entry.</p><Link className="extraction-back" href="/extraction/competition">{competitionEnabled ? "Open onchain extraction" : "Onchain release status"}</Link></section>
   </section>;
 }

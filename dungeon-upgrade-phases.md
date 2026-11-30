@@ -1,10 +1,10 @@
 # Hextract — Current Hunt Gameplay Roadmap
 
-## Current baseline (November 26, 2026)
+## Current baseline (November 30, 2026)
 
 The active game is the V5/V6 hunt: stake once, walk to any three distinct guardians, reveal independent rewards from a shared pool, and collect once. V6 practice and the compatible deployed program already exist. Normal devnet creation remains V5 until required manual Phantom verification passes. See [V6 status](docs/HUNTS_V6.md).
 
-MagicBlock delegation, authenticated VRF, sessions, approach-path validation, proof recomputation and exactly-once settlement are implemented. Earlier V1/V2 code has HP, a deadline and exits; it is not the current hunt. The hunt has no extraction inventory or room-specific rewards. The separate local extraction prototype below has those mechanics; an authoritative leaderboard is not implemented.
+MagicBlock delegation, authenticated VRF, sessions, approach-path validation, proof recomputation and exactly-once settlement are implemented. Earlier V1/V2 code has HP, a deadline and exits; it is not the current hunt. The hunt has no extraction inventory or room-specific rewards. The separate local extraction prototype below has those mechanics; a gated onchain extraction and receipt-derived leaderboard candidate now exists, but the compatible program is now deployed and an existing-authority ER smoke lifecycle passed; fresh-wallet and manual release acceptance remain pending.
 
 Current code lives under `app/src/game/` and `programs/loot_or_lose/src/`. Original idea, requirements and setup files are historical documents in `docs/archive/`.
 
@@ -48,7 +48,13 @@ Browser-save format 4 adds an ID, mode, rules revision, pinned daily snapshot an
 
 Daily loot uses public SHA-256 seed derivation and unbiased rejection sampling, **not VRF or authoritative fairness**. These editable browser-local scores are personal records, not an online leaderboard. No wallet, transaction, program, reward-range or deployment change is included. See [implementation details](docs/EXTRACTION_PRACTICE.md) and [verification log](docs/phase-log.md).
 
-**Acceptance remaining:** review Daily replay value after several real runs. Phase 4B (verified competition, score authority and backend) and Phase 5 (onchain extraction) are not implemented or authorized by this local release. The manual Phantom checklist and normal V6 creation gate remain unchanged.
+**Acceptance remaining:** review Daily replay value after several real runs. Phase 4B and its authority prerequisite are tracked separately below; Phase 4A itself does not authorize deployment or verified competition. The manual Phantom checklist and normal V6 creation gate remain unchanged.
+
+## Phase 4B — MagicBlock authority candidate (November 30, 2026)
+
+The user selected **MagicBlock/onchain extraction first**, rather than a server-authoritative backend. An isolated extraction competition rules-1 candidate now adds event registration, one run per wallet/event, seeded room values, validated actions/sessions, terminal commit/undelegation and immutable base receipts. The shared leaderboard reads and recomputes those receipts; browser-local records have no official submission path. Local practice and hunt rules stay unchanged.
+
+This pulls the authority prerequisite from the preserved Phase 5 proposal forward. It is **not a completed or released competition**. The new route is gated off by default. It uses disclosed chain-second timing and continuous arena reconciliation, not identical practice timing/pause behavior. The compatible devnet upgrade and an existing-authority ER → base receipt smoke run passed on November 30. Fresh-wallet, broader failure/recovery and manual verification remain required before activation. See [architecture, rules and live checklist](docs/EXTRACTION_ONCHAIN.md).
 
 ## Future separate rules version — extraction competition
 

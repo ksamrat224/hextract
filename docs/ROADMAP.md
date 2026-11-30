@@ -6,6 +6,10 @@ Updated Nov 30, 2026. Current loop: stake once → explore six guardians → ope
 
 A separate, local-only extraction mode adds six separate walkable chambers with distinct encounters and return doors, health, a two-item inventory, a three-minute timer and a hold-to-extract portal. It uses fictional demo gold and leaves existing hunt balances and Devnet recovery separate. Phase 3 adds a patrolling slime, telegraphed spikes, damage cooldowns and countdown escalation for new local runs. Old saves remain hazard-free. Phase 3 received qualitative player approval to continue. Phase 4A adds optional UTC Daily Challenges and browser-local records through Run menu, without adding a board overlay. Daily replay-value review, verified competition and a future onchain rules version remain open. See [prototype phase log](EXTRACTION_PRACTICE.md).
 
+## Onchain extraction candidate
+
+Phase 4B now has an isolated, disabled-by-default MagicBlock competition candidate: organizer registration, program-validated extraction actions, sessions, committed receipts and a receipt-derived shared leaderboard. It is deployed on devnet and an existing-authority ER-to-base smoke lifecycle passed; fresh-wallet, broader live recovery and manual Phantom checks remain pending. Chain-second timing and hazard policies differ explicitly from local practice. See [architecture and release gates](EXTRACTION_ONCHAIN.md). The compatible program upgrade preserves hunt interfaces and reservations; normal feature flags remain unchanged.
+
 ## Implemented
 
 - V6 practice rewards (95.55% theoretical return before cent rounding), with original V5 saves and proofs retained.

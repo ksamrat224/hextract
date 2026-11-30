@@ -1,0 +1,13 @@
+{
+  "cluster": "devnet",
+  "rules": 1,
+  "event": "FthiXyAH8FifJDVX89EfaVtNn1hwPVqbGLjhbmW4Huw1",
+  "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "player": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "run": "rx2aGcLsaNVxqksPysJgiv97vY7qtDWGAyoYh5mfV2S",
+  "startedAt": "2026-11-30T06:29:35.207Z",
+  "transactions": [],
+  "status": "needs-recovery",
+  "limitations": "Existing authority automation, not fresh-wallet or manual Phantom evidence",
+  "error": "Error: Preflight simulation failed: {\"InstructionError\":[0,{\"Custom\":6021}]}"
+}

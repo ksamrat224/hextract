@@ -191,6 +191,77 @@
       ]
     },
     {
+      "name": "authorize_extraction",
+      "discriminator": [
+        143,
+        145,
+        227,
+        193,
+        78,
+        189,
+        156,
+        199
+      ],
+      "accounts": [
+        {
+          "name": "run",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  120,
+                  116,
+                  114,
+                  97,
+                  99,
+                  116,
+                  45,
+                  114,
+                  117,
+                  110,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "event"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "run"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "event",
+          "type": "pubkey"
+        },
+        {
+          "name": "signer",
+          "type": "pubkey"
+        },
+        {
+          "name": "expires",
+          "type": "i64"
+        }
+      ]
+    },
+    {
       "name": "authorize_hunt_session",
       "discriminator": [
         193,
@@ -571,6 +642,193 @@
         {
           "name": "index",
           "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "create_extraction",
+      "discriminator": [
+        232,
+        197,
+        117,
+        248,
+        2,
+        86,
+        211,
+        230
+      ],
+      "accounts": [
+        {
+          "name": "event",
+          "relations": [
+            "entry"
+          ]
+        },
+        {
+          "name": "entry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  120,
+                  116,
+                  114,
+                  97,
+                  99,
+                  116,
+                  45,
+                  101,
+                  110,
+                  116,
+                  114,
+                  121,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "event"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "run",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  120,
+                  116,
+                  114,
+                  97,
+                  99,
+                  116,
+                  45,
+                  114,
+                  117,
+                  110,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "event"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_extraction_event",
+      "discriminator": [
+        45,
+        33,
+        230,
+        181,
+        200,
+        204,
+        222,
+        16
+      ],
+      "accounts": [
+        {
+          "name": "event",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  120,
+                  116,
+                  114,
+                  97,
+                  99,
+                  116,
+                  45,
+                  101,
+                  118,
+                  101,
+                  110,
+                  116,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "organizer"
+              },
+              {
+                "kind": "arg",
+                "path": "index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "organizer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u64"
+        },
+        {
+          "name": "seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "starts_at",
+          "type": "i64"
+        },
+        {
+          "name": "ends_at",
+          "type": "i64"
         }
       ]
     },
@@ -1315,6 +1573,210 @@
         {
           "name": "stake",
           "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "delegate_extraction",
+      "discriminator": [
+        0,
+        70,
+        9,
+        174,
+        155,
+        19,
+        5,
+        51
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "buffer_run",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "run"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                158,
+                67,
+                21,
+                92,
+                213,
+                220,
+                197,
+                226,
+                45,
+                186,
+                206,
+                124,
+                212,
+                30,
+                88,
+                19,
+                187,
+                204,
+                110,
+                130,
+                97,
+                8,
+                134,
+                210,
+                8,
+                107,
+                12,
+                229,
+                213,
+                46,
+                244,
+                116
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_run",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "run"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_run",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "run"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "run",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  120,
+                  116,
+                  114,
+                  97,
+                  99,
+                  116,
+                  45,
+                  114,
+                  117,
+                  110,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "event"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_program",
+          "address": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "event",
+          "type": "pubkey"
         }
       ]
     },
@@ -2230,6 +2692,156 @@
       ]
     },
     {
+      "name": "extraction_action",
+      "discriminator": [
+        191,
+        210,
+        35,
+        202,
+        249,
+        40,
+        54,
+        7
+      ],
+      "accounts": [
+        {
+          "name": "run",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  120,
+                  116,
+                  114,
+                  97,
+                  99,
+                  116,
+                  45,
+                  114,
+                  117,
+                  110,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "event"
+              },
+              {
+                "kind": "account",
+                "path": "run.authority",
+                "account": "ExtractionCompetitionRun"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        },
+        {
+          "name": "signer",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "event",
+          "type": "pubkey"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "name": "action",
+          "type": {
+            "defined": {
+              "name": "ExtractionCommand"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "finalize_extraction",
+      "discriminator": [
+        207,
+        194,
+        254,
+        181,
+        49,
+        42,
+        114,
+        100
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "run"
+          ]
+        },
+        {
+          "name": "run",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  120,
+                  116,
+                  114,
+                  97,
+                  99,
+                  116,
+                  45,
+                  114,
+                  117,
+                  110,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "event"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "magic_context",
+          "writable": true,
+          "address": "MagicContext1111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "event",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
       "name": "finalize_hunt_attempt",
       "discriminator": [
         9,
@@ -3047,6 +3659,79 @@
       ]
     },
     {
+      "name": "register_extraction",
+      "discriminator": [
+        90,
+        165,
+        237,
+        255,
+        22,
+        155,
+        26,
+        159
+      ],
+      "accounts": [
+        {
+          "name": "event"
+        },
+        {
+          "name": "entry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  120,
+                  116,
+                  114,
+                  97,
+                  99,
+                  116,
+                  45,
+                  101,
+                  110,
+                  116,
+                  114,
+                  121,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "event"
+              },
+              {
+                "kind": "arg",
+                "path": "player"
+              }
+            ]
+          }
+        },
+        {
+          "name": "organizer",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "event"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "player",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
       "name": "request_extraction",
       "discriminator": [
         170,
@@ -3348,6 +4033,69 @@
         {
           "name": "quest_id",
           "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "revoke_extraction",
+      "discriminator": [
+        1,
+        100,
+        101,
+        162,
+        121,
+        246,
+        133,
+        43
+      ],
+      "accounts": [
+        {
+          "name": "run",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  120,
+                  116,
+                  114,
+                  97,
+                  99,
+                  116,
+                  45,
+                  114,
+                  117,
+                  110,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "event"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "run"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "event",
+          "type": "pubkey"
         }
       ]
     },
@@ -3747,6 +4495,108 @@
         {
           "name": "approach_path",
           "type": "bytes"
+        }
+      ]
+    },
+    {
+      "name": "settle_extraction",
+      "discriminator": [
+        24,
+        131,
+        181,
+        22,
+        152,
+        185,
+        8,
+        197
+      ],
+      "accounts": [
+        {
+          "name": "run",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  120,
+                  116,
+                  114,
+                  97,
+                  99,
+                  116,
+                  45,
+                  114,
+                  117,
+                  110,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "event"
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  120,
+                  116,
+                  114,
+                  97,
+                  99,
+                  116,
+                  45,
+                  114,
+                  101,
+                  99,
+                  101,
+                  105,
+                  112,
+                  116,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "run"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "run"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "event",
+          "type": "pubkey"
         }
       ]
     },
@@ -4242,6 +5092,58 @@
       ]
     },
     {
+      "name": "ExtractionCompetitionRun",
+      "discriminator": [
+        33,
+        133,
+        113,
+        28,
+        77,
+        137,
+        165,
+        7
+      ]
+    },
+    {
+      "name": "ExtractionEntry",
+      "discriminator": [
+        133,
+        140,
+        137,
+        36,
+        185,
+        178,
+        148,
+        28
+      ]
+    },
+    {
+      "name": "ExtractionEvent",
+      "discriminator": [
+        155,
+        135,
+        107,
+        140,
+        122,
+        125,
+        131,
+        151
+      ]
+    },
+    {
+      "name": "ExtractionReceipt",
+      "discriminator": [
+        90,
+        38,
+        231,
+        134,
+        143,
+        222,
+        237,
+        2
+      ]
+    },
+    {
       "name": "HuntAttempt",
       "discriminator": [
         47,
@@ -4503,6 +5405,76 @@
       "code": 6020,
       "name": "Rules",
       "msg": "Unsupported wager rules"
+    },
+    {
+      "code": 6021,
+      "name": "ExtractionEvent",
+      "msg": "Invalid or closed extraction event"
+    },
+    {
+      "code": 6022,
+      "name": "ExtractionRules",
+      "msg": "Unsupported extraction rules"
+    },
+    {
+      "code": 6023,
+      "name": "ExtractionPhase",
+      "msg": "Wrong extraction phase"
+    },
+    {
+      "code": 6024,
+      "name": "ExtractionNonce",
+      "msg": "Stale extraction action nonce"
+    },
+    {
+      "code": 6025,
+      "name": "ExtractionPath",
+      "msg": "Invalid extraction path"
+    },
+    {
+      "code": 6026,
+      "name": "ExtractionSpeed",
+      "msg": "At most four tile steps per chain second"
+    },
+    {
+      "code": 6027,
+      "name": "ExtractionRoom",
+      "msg": "Stand beside the unopened room or chamber object"
+    },
+    {
+      "code": 6028,
+      "name": "ExtractionInventory",
+      "msg": "Invalid inventory choice"
+    },
+    {
+      "code": 6029,
+      "name": "ExtractionChallenge",
+      "msg": "Begin the timing challenge before stopping it"
+    },
+    {
+      "code": 6030,
+      "name": "ExtractionPortal",
+      "msg": "Stand beside the portal and wait two chain seconds"
+    },
+    {
+      "code": 6031,
+      "name": "ExtractionSession",
+      "msg": "Invalid extraction session"
+    },
+    {
+      "code": 6032,
+      "name": "ExtractionScore",
+      "msg": "Invalid extraction score"
+    },
+    {
+      "code": 6033,
+      "name": "ExtractionSeed",
+      "msg": "Invalid event seed"
+    },
+    {
+      "code": 6034,
+      "name": "ExtractionClock",
+      "msg": "Chain time moved backwards"
     }
   ],
   "types": [
@@ -4550,6 +5522,398 @@
           {
             "name": "active_index",
             "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ExtractionCommand",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Start"
+          },
+          {
+            "name": "Move",
+            "fields": [
+              {
+                "name": "path",
+                "type": "bytes"
+              }
+            ]
+          },
+          {
+            "name": "Enter",
+            "fields": [
+              {
+                "name": "room",
+                "type": "u8"
+              }
+            ]
+          },
+          {
+            "name": "Leave"
+          },
+          {
+            "name": "BeginChallenge"
+          },
+          {
+            "name": "Open",
+            "fields": [
+              {
+                "name": "heal",
+                "type": "bool"
+              }
+            ]
+          },
+          {
+            "name": "ChooseItem",
+            "fields": [
+              {
+                "name": "slot",
+                "type": "u8"
+              }
+            ]
+          },
+          {
+            "name": "BeginExtract"
+          },
+          {
+            "name": "CancelExtract"
+          },
+          {
+            "name": "FinishExtract"
+          },
+          {
+            "name": "Observe"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ExtractionCompetitionRun",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "event",
+            "type": "pubkey"
+          },
+          {
+            "name": "organizer",
+            "type": "pubkey"
+          },
+          {
+            "name": "seed",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "rules",
+            "type": "u8"
+          },
+          {
+            "name": "event_starts",
+            "type": "i64"
+          },
+          {
+            "name": "event_ends",
+            "type": "i64"
+          },
+          {
+            "name": "phase",
+            "type": {
+              "defined": {
+                "name": "ExtractionPhase"
+              }
+            }
+          },
+          {
+            "name": "x",
+            "type": "u8"
+          },
+          {
+            "name": "y",
+            "type": "u8"
+          },
+          {
+            "name": "chamber",
+            "type": "u8"
+          },
+          {
+            "name": "arena_x",
+            "type": "u8"
+          },
+          {
+            "name": "arena_y",
+            "type": "u8"
+          },
+          {
+            "name": "hp",
+            "type": "u8"
+          },
+          {
+            "name": "opened",
+            "type": "u8"
+          },
+          {
+            "name": "cursed",
+            "type": "bool"
+          },
+          {
+            "name": "items",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "ExtractionLoot"
+                  }
+                },
+                2
+              ]
+            }
+          },
+          {
+            "name": "offer",
+            "type": {
+              "defined": {
+                "name": "ExtractionLoot"
+              }
+            }
+          },
+          {
+            "name": "rewards",
+            "type": {
+              "array": [
+                "u16",
+                6
+              ]
+            }
+          },
+          {
+            "name": "started_at",
+            "type": "i64"
+          },
+          {
+            "name": "ended_at",
+            "type": "i64"
+          },
+          {
+            "name": "last_tick",
+            "type": "i64"
+          },
+          {
+            "name": "hazard_ms",
+            "type": "u32"
+          },
+          {
+            "name": "immune_until_ms",
+            "type": "u32"
+          },
+          {
+            "name": "last_move_second",
+            "type": "i64"
+          },
+          {
+            "name": "moves_this_second",
+            "type": "u8"
+          },
+          {
+            "name": "challenge_room",
+            "type": "u8"
+          },
+          {
+            "name": "challenge_started",
+            "type": "i64"
+          },
+          {
+            "name": "extract_started",
+            "type": "i64"
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "session_signer",
+            "type": "pubkey"
+          },
+          {
+            "name": "session_expires",
+            "type": "i64"
+          },
+          {
+            "name": "banked",
+            "type": "u16"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ExtractionEntry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "event",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "consumed",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ExtractionEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "organizer",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u64"
+          },
+          {
+            "name": "seed",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "starts_at",
+            "type": "i64"
+          },
+          {
+            "name": "ends_at",
+            "type": "i64"
+          },
+          {
+            "name": "rules",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ExtractionLoot",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room",
+            "type": "u8"
+          },
+          {
+            "name": "value",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ExtractionPhase",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Prepared"
+          },
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Extracted"
+          },
+          {
+            "name": "Dead"
+          },
+          {
+            "name": "TimedOut"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ExtractionReceipt",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "event",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "run",
+            "type": "pubkey"
+          },
+          {
+            "name": "rules",
+            "type": "u8"
+          },
+          {
+            "name": "phase",
+            "type": {
+              "defined": {
+                "name": "ExtractionPhase"
+              }
+            }
+          },
+          {
+            "name": "banked",
+            "type": "u16"
+          },
+          {
+            "name": "elapsed_ms",
+            "type": "u32"
+          },
+          {
+            "name": "ended_at",
+            "type": "i64"
+          },
+          {
+            "name": "opened",
+            "type": "u8"
           },
           {
             "name": "bump",
