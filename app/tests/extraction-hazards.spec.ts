@@ -107,16 +107,17 @@ test("real hazard damage is paused in inventory while deadline continues",async(
 
 test("new runs disclose hazards; legacy runs do not silently acquire them",async({page})=>{
   await page.goto("/extraction");
-  await page.getByRole("button",{name:"How to survive"}).click();
-  const help=page.getByRole("dialog",{name:"How to survive"});
+  await page.getByRole("button",{name:"Run menu",exact:true}).click();
+  await page.getByRole("tab",{name:"How to survive"}).click();
+  const help=page.getByRole("dialog",{name:"Run menu",exact:true});
   await expect(help).toContainText("Slime · 10 HP");
-  await expect(help.getByRole("button",{name:"Got it"})).toBeFocused();
+  await expect(help.getByRole("tab",{name:"How to survive"})).toBeFocused();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button",{name:"How to survive"})).toBeFocused();
+  await expect(page.getByRole("button",{name:"Run menu",exact:true})).toBeFocused();
   await page.getByRole("button",{name:"Start run",exact:true}).click();
   await expect(page.getByLabel("Danger stage")).toHaveText(/Normal danger/);
   const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)!),EXTRACTION_STORAGE);
-  expect(saved.version).toBe(3);expect(saved.hazards).toBeDefined();
+  expect(saved.version).toBe(4);expect(saved.hazards).toBeDefined();
   await page.addInitScript(({key,run})=>localStorage.setItem(key,JSON.stringify({...run,version:2,hazards:undefined})),{key:EXTRACTION_STORAGE,run:saved});
   await page.reload();
   await expect(page.getByRole("button",{name:"Inventory · 0/2"})).toBeVisible();

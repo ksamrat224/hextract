@@ -1,3 +1,4 @@
+import { EXTRACTION_REVISION, runId, validDaily, type RunMode, type DailyChallenge } from "./extraction-challenge";
 import { initialHazards, validHazards, type HazardState } from "./extraction-hazards";
 import { CHAMBERS, CHAMBER_SPAWN, chamberWalkable } from "./extraction-chambers";
 import { distance, isWalkable, type Direction } from "./model";
@@ -15,13 +16,15 @@ export const ROOMS = [
 ] as const;
 export type Item = { room: number; value: number };
 export type ExtractionRun = {
-  version: 2 | 3; hazards?: HazardState; chamberId: number | null; arenaPosition: { x: number; y: number } | null; startedAt: number; x: number; y: number; hp: number;
+  version: 2 | 3 | 4; runId?: string; mode?: RunMode; rulesRevision?: string; challenge?: DailyChallenge; resumed?: boolean; hazards?: HazardState; chamberId: number | null; arenaPosition: { x: number; y: number } | null; startedAt: number; x: number; y: number; hp: number;
   opened: number; cursed: boolean; items: Item[]; offer: Item | null;
   history: string[]; status: "active" | "extracted" | "dead" | "timed_out";
   banked: number; endedAt?: number;
 };
-export function newRun(now: number): ExtractionRun {
-  return { version: 3, hazards: initialHazards(), chamberId: null, arenaPosition: null, startedAt: now, x: 1, y: 1, hp: 100, opened: 0, cursed: false, items: [], offer: null, history: [], status: "active", banked: 0 };
+export function newRun(now: number, options: { mode?: RunMode; challenge?: DailyChallenge; runId?: string } = {}): ExtractionRun {
+  const mode = options.mode ?? "practice";
+  if (mode === "daily" && !validDaily(options.challenge)) throw new Error("Prepare a daily challenge before starting.");
+  return { version: 4, runId: options.runId ?? runId(), mode, rulesRevision: EXTRACTION_REVISION, ...(mode === "daily" ? {challenge: options.challenge} : {}), hazards: initialHazards(), chamberId: null, arenaPosition: null, startedAt: now, x: 1, y: 1, hp: 100, opened: 0, cursed: false, items: [], offer: null, history: [], status: "active", banked: 0 };
 }
 export function timeLeft(run: ExtractionRun, now: number) { return Math.max(0, Math.ceil((run.startedAt + 180_000 - now) / 1000)); }
 export function expire(run: ExtractionRun, now: number): ExtractionRun {
@@ -36,6 +39,7 @@ export function moveRun(run: ExtractionRun, direction: Direction): ExtractionRun
 export function roomCount(run: ExtractionRun) { return QUESTS.filter(q => !!(run.opened & (1 << q.id))).length; }
 export function openRoom(run: ExtractionRun, id: number, choice: "loot" | "heal", success: boolean, value: number, now = Date.now()): ExtractionRun {
   const room = ROOMS[id], chamber = CHAMBERS[id];
+  if (run.version === 4 && run.mode === "daily") value = run.challenge?.rewards[id] ?? NaN;
   if (!room || !chamber || run.chamberId !== id || run.status !== "active" || run.offer || roomCount(run) >= 3 || (run.opened & (1 << id)) || distance(run, chamber.encounter) > 1 || !Number.isInteger(value) || value < room.min || value > room.max) return run;
   let hp = Math.max(0, run.hp - (run.cursed ? 15 : 0));
   const history = [...run.history];
@@ -87,11 +91,15 @@ export function leaveChamber(run: ExtractionRun): ExtractionRun {
 export function restoreExtraction(raw: string, now: number): ExtractionRun | null {
   try {
     const value = JSON.parse(raw);
-    if (!value || (value.version !== 1 && value.version !== 2 && value.version !== 3) || !Array.isArray(value.items) || !Array.isArray(value.history) || !Number.isFinite(value.startedAt) || !Number.isInteger(value.opened) || !Number.isFinite(value.hp) || !["active", "extracted", "dead", "timed_out"].includes(value.status)) return null;
+    if (!value || (value.version !== 1 && value.version !== 2 && value.version !== 3 && value.version !== 4) || !Array.isArray(value.items) || !Array.isArray(value.history) || !Number.isFinite(value.startedAt) || !Number.isInteger(value.opened) || !Number.isFinite(value.hp) || !["active", "extracted", "dead", "timed_out"].includes(value.status)) return null;
     if (value.version === 1) { value.version = 2; value.chamberId = null; value.arenaPosition = null; }
     if (value.chamberId !== null && (!Number.isInteger(value.chamberId) || !CHAMBERS[value.chamberId] || !value.arenaPosition || !isWalkable(value.arenaPosition.x, value.arenaPosition.y))) return null;
     if (!(value.chamberId === null ? isWalkable(value.x, value.y) : chamberWalkable(value.chamberId, value.x, value.y))) return null;
-    if (value.version === 3) {
+    if (value.version === 4) {
+      if (!/^[a-f0-9]{32}$/.test(value.runId) || value.rulesRevision !== EXTRACTION_REVISION || !["practice", "daily"].includes(value.mode) || (value.mode === "daily" ? !validDaily(value.challenge) : value.challenge !== undefined)) return null;
+      if (value.status === "active") value.resumed = true;
+    }
+    if (value.version >= 3) {
       if (!validHazards(value.hazards)) return null;
       if (value.status === "active") value.hazards.immuneUntilMs = Math.max(value.hazards.immuneUntilMs, value.hazards.elapsedMs + 1000);
     } else delete value.hazards;

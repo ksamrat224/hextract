@@ -28,7 +28,7 @@ The Daily Route is cosmetic and browser-local. It does not prove movement onchai
 
 ## Extraction practice prototype
 
-A separate free local prototype now implements six explorable chambers entered through arena doors, distinct encounters, health, a two-item inventory, a 180-second countdown and portal extraction. Each chamber has a walkable layout, an encounter object and a doorway returning to the saved arena position. It retains the existing map and hunt. Its scoring is browser-local; real player feedback is pending. See [phase log](docs/EXTRACTION_PRACTICE.md). Phase 3 now adds one deterministic arena slime, a telegraphed spike tile, environmental damage protection and timer-based escalation. Human playtesting is still pending; competitive and onchain extraction remain future work.
+A separate free local prototype now implements six explorable chambers entered through arena doors, distinct encounters, health, a two-item inventory, a 180-second countdown and portal extraction. Each chamber has a walkable layout, an encounter object and a doorway returning to the saved arena position. It retains the existing map and hunt. Its scoring is browser-local; real player feedback is pending. See [phase log](docs/EXTRACTION_PRACTICE.md). Phase 3 now adds one deterministic arena slime, a telegraphed spike tile, environmental damage protection and timer-based escalation. The player confirmed playing Phase 3 and being ready to continue on November 30; this is qualitative approval, not a formal balance study. Competitive and onchain extraction remain future work.
 
 ## Phase 3 — local hazard implementation (November 29, 2026)
 
@@ -37,6 +37,18 @@ New Extraction Practice runs use save format 3 with a slime patrolling `(6,6)`�
 Hazards freeze inside chambers, open dialogs and hidden tabs; the original deadline continues. Reload preserves progress and gives one second of environmental protection without offline catch-up damage. Versions 1/2 finish under their original hazard-free rules; only a new explicit run enables hazards. The HUD stays compact with How to survive instructions, original vector artwork, reduced-motion-safe cues and run-history damage records.
 
 This completes the Phase 3 implementation, not the human fun/balance acceptance gate. Playtest alternate routes and confirm risk readability and the three-minute pacing before moving to Phase 4. See [Phase 3 log](docs/phase-log.md).
+
+## Phase 4A — Daily Extraction Challenge and local records (November 30, 2026)
+
+Implemented as a local practice extension. **Run menu → Play mode** selects Practice (default) or Daily Challenge; selection never starts or replaces a run. Daily publishes its UTC date and seed before Start, prepares six deterministic rewards before the timer starts, and pins that snapshot for the run. Opening order does not change a room's loot. Encounters, timing, hazards, inventory and extraction still determine the final score. Unlimited retries are permitted.
+
+**Run menu → Records** shows successful rankings, all-outcome history, retained-sample statistics and personal bests. Sort order is banked gold descending, exact elapsed milliseconds ascending, then stable run ID. Death and timeout bank zero and appear only in history. Run details links directly to Records. The board remains free of added overlays.
+
+Browser-save format 4 adds an ID, mode, rules revision, pinned daily snapshot and resumed marker; it is unrelated to onchain account versions. Formats 1–3 recover under their original rules and are excluded from new records. Records use separate storage, keep the latest 100 runs per mode, archive Practice bests per revision and Daily bests for the latest 30 dates. Storage failure permits session-only play. Reload retains daily loot and timing and labels the record resumed.
+
+Daily loot uses public SHA-256 seed derivation and unbiased rejection sampling, **not VRF or authoritative fairness**. These editable browser-local scores are personal records, not an online leaderboard. No wallet, transaction, program, reward-range or deployment change is included. See [implementation details](docs/EXTRACTION_PRACTICE.md) and [verification log](docs/phase-log.md).
+
+**Acceptance remaining:** review Daily replay value after several real runs. Phase 4B (verified competition, score authority and backend) and Phase 5 (onchain extraction) are not implemented or authorized by this local release. The manual Phantom checklist and normal V6 creation gate remain unchanged.
 
 ## Future separate rules version — extraction competition
 

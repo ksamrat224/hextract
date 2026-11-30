@@ -1,8 +1,9 @@
 import { useRef } from "react";
 import { ROOMS, roomCount, type ExtractionRun } from "./extraction-rules";
 
-export function ExtractionResult({ run, onReplay, storageAvailable }: { run: ExtractionRun; onReplay: () => void; storageAvailable: boolean }) {
+export function ExtractionResult({ run, onReplay, storageAvailable, preparing=false, error="", personalBest=false, recordsPersistent=true, onRecords }: { run: ExtractionRun; onReplay: () => void; storageAvailable: boolean; preparing?: boolean; error?: string; personalBest?: boolean; recordsPersistent?: boolean; onRecords?: ()=>void }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const handoff = useRef(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const extracted = run.status === "extracted";
   const carried = run.items.reduce((sum, item) => sum + item.value, 0);
@@ -11,19 +12,22 @@ export function ExtractionResult({ run, onReplay, storageAvailable }: { run: Ext
   const explanation = extracted ? "Only the relics carried to the portal count toward your score." : run.status === "dead" ? "Your health reached zero. Carried relics were lost; no gold was banked." : "The three-minute limit expired. Carried relics were lost; no gold was banked.";
   return <>
     <section className="extraction-result-summary" aria-label="Run recap">
-      <p className="extraction-kicker">Run finished · local practice</p>
+      <p className="extraction-kicker">{personalBest ? recordsPersistent ? "Personal best · local" : "Session best · local" : "Run finished · local practice"}</p>
       <h2>{title}</h2>
       <div className="extraction-score"><span>Demo gold banked</span><strong>{run.banked}</strong><p>You banked {run.banked} demo gold.</p></div>
       <p className="extraction-result-brief">{roomCount(run)} / 3 rooms · {run.hp} HP remaining</p>
       <div className="extraction-result-actions">
-        <button className="extract-primary" onClick={onReplay}>Play again</button>
+        <button className="extract-primary" disabled={preparing} aria-busy={preparing} onClick={onReplay}>{preparing ? "Preparing…" : "Play again"}</button>
         <button ref={trigger} onClick={() => dialog.current?.showModal()}>View run details</button>
       </div>
-      <p className="extraction-recap-note">Demo gold · no cash value</p>
+      <p className="extraction-recap-note" role={error?"alert":undefined}>{error || (!recordsPersistent ? "Session records · no cash value" : "Demo gold · no cash value")}</p>
     </section>
-    <dialog ref={dialog} className="extraction-dialog extraction-recap-dialog" aria-labelledby="extraction-recap-title" onClose={() => trigger.current?.focus()}>
+    <dialog ref={dialog} className="extraction-dialog extraction-recap-dialog" aria-labelledby="extraction-recap-title" onClose={() => { if(handoff.current){handoff.current=false;onRecords?.();}else trigger.current?.focus(); }}>
       <header className="extraction-recap-header"><h2 id="extraction-recap-title">Run details</h2><button autoFocus aria-label="Close run details" onClick={() => dialog.current?.close()}>×</button></header>
       <div className="extraction-recap-body">
+        {onRecords && <button onClick={()=>{handoff.current=true;dialog.current?.close();}}>View records</button>}
+        {run.resumed && <p>Resumed run · local records remain unverified.</p>}
+        {run.version < 4 && <p>This older run is preserved but is not added to the new records.</p>}
         <h3>{title}</h3><p>{explanation}</p>
         <dl className="extraction-recap-stats">
           <div><dt>Gold banked</dt><dd>{run.banked} gold</dd></div>

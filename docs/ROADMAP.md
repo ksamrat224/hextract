@@ -1,10 +1,10 @@
 # Hextract — Current roadmap
 
-Updated Nov 26, 2026. Current loop: stake once → explore six guardians → open three distinct quests → collect once. All credits are fictional and have no cash value.
+Updated Nov 30, 2026. Current loop: stake once → explore six guardians → open three distinct quests → collect once. All credits are fictional and have no cash value.
 
 ## Extraction practice prototype
 
-A separate, local-only extraction mode adds six separate walkable chambers with distinct encounters and return doors, health, a two-item inventory, a three-minute timer and a hold-to-extract portal. It uses fictional demo gold and leaves existing hunt balances and Devnet recovery separate. Phase 3 adds a patrolling slime, telegraphed spikes, damage cooldowns and countdown escalation for new local runs. Old saves remain hazard-free. Player feedback, verified competition and a future onchain rules version remain open. See [prototype phase log](EXTRACTION_PRACTICE.md).
+A separate, local-only extraction mode adds six separate walkable chambers with distinct encounters and return doors, health, a two-item inventory, a three-minute timer and a hold-to-extract portal. It uses fictional demo gold and leaves existing hunt balances and Devnet recovery separate. Phase 3 adds a patrolling slime, telegraphed spikes, damage cooldowns and countdown escalation for new local runs. Old saves remain hazard-free. Phase 3 received qualitative player approval to continue. Phase 4A adds optional UTC Daily Challenges and browser-local records through Run menu, without adding a board overlay. Daily replay-value review, verified competition and a future onchain rules version remain open. See [prototype phase log](EXTRACTION_PRACTICE.md).
 
 ## Implemented
 

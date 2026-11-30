@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
-import { ExtractionHelp } from "./ExtractionHelp";
+import { ExtractionMenu, type ExtractionMenuHandle } from "./ExtractionMenu";
+import { prepareDaily, utcDay } from "./extraction-challenge";
+import { useExtractionRecords } from "./use-extraction-records";
 import { dangerStage, hazardView, stepEnvironment } from "./extraction-hazards";
 import { ExtractionInventory } from "./ExtractionInventory";
 import { ExtractionResult } from "./ExtractionResult";
@@ -22,6 +24,13 @@ function loadRun(): { run: ExtractionRun | null; storage: boolean } {
 export function ExtractionGame() {
   const [run, setRun] = useState<ExtractionRun | null>(null);
   const runRef = useRef<ExtractionRun | null>(null);
+  const records = useExtractionRecords(run);
+  const menu = useRef<ExtractionMenuHandle>(null);
+  const starting = useRef(false);
+  const preparation = useRef(0);
+  const mounted = useRef(true);
+  const [preparing,setPreparing] = useState(false);
+  const [startError,setStartError] = useState("");
   const lastFrame = useRef(0);
   const lastStored = useRef(0);
   const [loaded, setLoaded] = useState(false);
@@ -50,12 +59,13 @@ export function ExtractionGame() {
     setHolding(false);
   }, []);
   useEffect(() => {
+    mounted.current=true;
     const saved = loadRun();
     runRef.current = saved.run;
     lastFrame.current = Date.now();
-    const timeout = setTimeout(() => { setRun(saved.run); setStorage(saved.storage); setNow(Date.now()); setLoaded(true); }, 0);
-    return () => clearTimeout(timeout);
-  }, []);
+    const timeout = setTimeout(() => { setStorage(saved.storage); if(saved.run) save(saved.run); else setRun(null); setNow(Date.now()); setLoaded(true); }, 0);
+    return () => { clearTimeout(timeout); mounted.current=false; };
+  }, [save]);
   useEffect(() => {
     const tick = setInterval(() => {
       const time = Date.now(); setNow(time);
@@ -89,6 +99,25 @@ export function ExtractionGame() {
     const id = setTimeout(() => { setRoom(null); setChallengeAt(null); }, 0);
     return () => clearTimeout(id);
   }, [run]);
+  const startRun = async () => {
+    if (starting.current || !records.loaded || runRef.current?.status === "active") return;
+    if (runRef.current) records.recordRun(runRef.current);
+    starting.current=true;
+    const token=++preparation.current;
+    const mode=records.book.selectedMode;
+    const day=utcDay(Date.now());
+    setStartError("");setPreparing(true);
+    try {
+      const challenge=mode==="daily" ? await prepareDaily(day) : undefined;
+      if(!mounted.current || token!==preparation.current) return;
+      const start=Date.now();
+      lastFrame.current=start;setNow(start);save(newRun(start,{mode,challenge}));
+    } catch {
+      if(mounted.current && token===preparation.current) setStartError("Could not prepare this run. Retry or choose Practice in Run menu.");
+    } finally {
+      if(mounted.current && token===preparation.current){starting.current=false;setPreparing(false);}
+    }
+  };
   const apply = (fn: (current: ExtractionRun) => ExtractionRun) => {
     const current = runRef.current;
     if (!current) return;
@@ -120,7 +149,7 @@ export function ExtractionGame() {
   const resolve = (choice: "loot" | "heal", success = true) => {
     if (room === null) return;
     const id = room;
-    apply(current => openRoom(current, id, choice, success, randomValue(id)));
+    apply(current => openRoom(current, id, choice, success, current.mode === "daily" ? current.challenge!.rewards[id] : randomValue(id)));
     setRoom(null); setChallengeAt(null);
   };
   const beginHold = () => {
@@ -158,7 +187,7 @@ export function ExtractionGame() {
   const challengePhase = challengeAt === null ? 0 : (now - challengeAt) % 2000;
   return <main className="extraction-shell">
     <header className="extraction-header"><div><span className="extraction-kicker">HEXTRACT · LOCAL PRACTICE</span><h1>Extraction Practice</h1></div><Link href="/" className="extraction-back">← Back to hunt</Link></header>
-    <div className="extraction-intro"><span>Free practice · Demo gold has no cash value · No wallet or blockchain receipt</span><ExtractionHelp /></div>
+    <div className="extraction-intro"><span><b>{run?.mode === "daily" ? `Daily · ${run.challenge!.day}` : run?.status === "active" && run.version < 4 ? "Legacy practice" : !run && records.book.selectedMode === "daily" ? `Daily · ${utcDay(now)}` : "Practice"}</b> · Demo gold · no cash value</span><ExtractionMenu ref={menu} book={records.book} active={run?.status === "active"} preparing={preparing} persistent={records.persistent} now={now} contextMode={run?.mode} contextDay={run?.challenge?.day} chooseMode={records.chooseMode} /></div>
     {!storage && <p role="status" className="extraction-warning">Local storage is unavailable. This run works until you leave or reload this page.</p>}
     <section className="extraction-stats" aria-label="Run status">
       <div><span>Health</span><strong>{run?.hp ?? 100} / 100</strong></div>
@@ -168,7 +197,7 @@ export function ExtractionGame() {
     </section>
     <div className="extraction-layout"><section className="extraction-board"><PhaserBoard state={board} onMove={move} onInteract={interact} wagerMode questMode portal={chamber ? undefined : EXTRACTION_PORTAL} chamber={chamber} extractionHazards={hazards} gatePhase="exploring" gateIndex={nearby?.id ?? 255} /></section>
       <aside className="extraction-panel">
-        {!loaded ? <p>Loading practice…</p> : !run ? <><h2>Ready to explore?</h2><p>Explore up to three chambers, carry two relics and avoid arena hazards. Hold Extract at the blue portal before time runs out.</p><button className="extract-primary" onClick={() => { const start = Date.now(); setNow(start); save(newRun(start)); }}>Start run</button></> : run.status !== "active" ? <ExtractionResult run={run} storageAvailable={storage} onReplay={() => { const start = Date.now(); setNow(start); save(newRun(start)); }} /> : <><p className="extraction-location" role="status" aria-label="Current location">{chamber ? `Inside ${ROOMS[chamber.id].name}` : "Dungeon arena"}</p><h2>{atReturn ? "Return doorway" : atEncounter && chamber ? chamber.object : chamber ? ROOMS[chamber.id].name : atPortal ? "Extraction portal" : nearby ? ROOMS[nearby.id].name : "Explore the dungeon"}</h2><p className="extraction-objective" role="status">{hazards?.hit ? `${hazards.hit.source} hit: −${hazards.hit.damage} HP.` : stage === "Escape now" && !chamber && !atPortal ? "30 seconds remaining — reach the portal." : atReturn ? "Step through this doorway to return to the arena." : chamber ? (run.opened & (1 << chamber.id) ? "Encounter cleared. Return to the doorway." : atEncounter ? ROOMS[chamber.id].hint : "Walk to the encounter inside this chamber.") : atPortal ? "Hold Extract for two seconds to bank your carried loot." : nearby ? ROOMS[nearby.id].hint : roomCount(run) >= 3 ? "Three rooms completed. Head to the blue portal." : "Enter any numbered door. Return to the blue portal to extract."}</p>{run.cursed && <p className="extraction-warning">Cursed: attempting your next encounter costs 15 HP.</p>}<div className="extraction-live-actions">{atReturn ? <button className="extract-primary" onClick={interact}>Return to arena</button> : atEncounter ? <button className="extract-primary" onClick={interact}>Inspect encounter</button> : nearby && roomCount(run) < 3 ? <button className="extract-primary" onClick={interact}>Enter chamber</button> : null}{atPortal && <button className="extract-primary extraction-hold" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); beginHold(); }} onPointerUp={cancelHold} onPointerCancel={cancelHold} onLostPointerCapture={cancelHold} onKeyDown={e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); beginHold(); } }} onKeyUp={e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); cancelHold(); } }} onBlur={cancelHold}>{holding ? "Extracting… keep holding" : "Hold to extract · E"}</button>}<ExtractionInventory items={run.items} /></div></>}
+        {!loaded || !records.loaded ? <p>Loading practice…</p> : !run ? <><h2>Ready to explore?</h2><p>Explore up to three chambers, carry two relics and avoid arena hazards. Hold Extract at the blue portal before time runs out.</p><button className="extract-primary" disabled={preparing} aria-busy={preparing} onClick={startRun}>{preparing ? "Preparing challenge…" : "Start run"}</button>{startError && <p role="alert">{startError}</p>}</> : run.status !== "active" ? <ExtractionResult run={run} storageAvailable={storage} onReplay={startRun} preparing={preparing} error={startError} personalBest={records.book.bests.some(best=>best.runId===run.runId)} recordsPersistent={records.persistent} onRecords={()=>menu.current?.open("records")} /> : <><p className="extraction-location" role="status" aria-label="Current location">{chamber ? `Inside ${ROOMS[chamber.id].name}` : "Dungeon arena"}</p><h2>{atReturn ? "Return doorway" : atEncounter && chamber ? chamber.object : chamber ? ROOMS[chamber.id].name : atPortal ? "Extraction portal" : nearby ? ROOMS[nearby.id].name : "Explore the dungeon"}</h2><p className="extraction-objective" role="status">{hazards?.hit ? `${hazards.hit.source} hit: −${hazards.hit.damage} HP.` : stage === "Escape now" && !chamber && !atPortal ? "30 seconds remaining — reach the portal." : atReturn ? "Step through this doorway to return to the arena." : chamber ? (run.opened & (1 << chamber.id) ? "Encounter cleared. Return to the doorway." : atEncounter ? ROOMS[chamber.id].hint : "Walk to the encounter inside this chamber.") : atPortal ? "Hold Extract for two seconds to bank your carried loot." : nearby ? ROOMS[nearby.id].hint : roomCount(run) >= 3 ? "Three rooms completed. Head to the blue portal." : "Enter any numbered door. Return to the blue portal to extract."}</p>{run.cursed && <p className="extraction-warning">Cursed: attempting your next encounter costs 15 HP.</p>}<div className="extraction-live-actions">{atReturn ? <button className="extract-primary" onClick={interact}>Return to arena</button> : atEncounter ? <button className="extract-primary" onClick={interact}>Inspect encounter</button> : nearby && roomCount(run) < 3 ? <button className="extract-primary" onClick={interact}>Enter chamber</button> : null}{atPortal && <button className="extract-primary extraction-hold" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); beginHold(); }} onPointerUp={cancelHold} onPointerCancel={cancelHold} onLostPointerCapture={cancelHold} onKeyDown={e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); beginHold(); } }} onKeyUp={e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); cancelHold(); } }} onBlur={cancelHold}>{holding ? "Extracting… keep holding" : "Hold to extract · E"}</button>}<ExtractionInventory items={run.items} /></div></>}
       </aside></div>
     <dialog ref={dialog} className="extraction-dialog" aria-labelledby="extraction-dialog-title" onKeyDown={event => {
       if (event.key !== "Tab") return;
