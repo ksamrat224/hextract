@@ -13,27 +13,36 @@ async function main() {
   if (!args.has("send")) throw Error("Explicit --send required for real browser transactions");
   const event = new PublicKey(args.get("event")), organizer = new PublicKey(args.get("organizer"));
   const key = testSigner(existingSigner(), args.get("tag")), wallet = walletFor(key), journal = new ReleaseJournal(args.get("evidence-dir"));
+  journal.acquire();
   await journal.reconcile(); const rules = await validateLiveEvent(wallet, event, organizer, journal);
   const url = new URL(args.get("url", "http://localhost:3240/extraction/competition"));
   if (!["localhost", "127.0.0.1"].includes(url.hostname)) throw Error("Automated signer only permits localhost");
-  if (await readCompetition(wallet, event)) throw Error("Existing browser entry: recover it explicitly, never replay the scenario");
+  const existing = await readCompetition(wallet, event);
+  if (existing && (!args.has("resume-prepared") || existing.phase !== "prepared")) throw Error("Existing entry: only explicit --resume-prepared is allowed before gameplay starts");
   const browser = await chromium.launch({ headless: true }); const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   page.setDefaultTimeout(30000);
   const controls = await installExtractionWallet(page, key, journal);
   const main = page.locator("main.extraction-competition"), menu = page.getByRole("dialog", { name: "Onchain run menu" });
-  async function idle() { await expect(main).toHaveAttribute("aria-busy", "false"); await journal.reconcile(); }
+  async function idle() { await expect(main).toHaveAttribute("aria-busy", "false"); }
   async function openMenu() { if (!await menu.isVisible()) await page.getByRole("button", { name: "Run menu", exact: true }).click(); }
   async function closeMenu() { if (await menu.isVisible()) await page.getByRole("button", { name: "Close run menu" }).click(); }
   async function recover() { await openMenu(); await menu.getByRole("button", { name: "Recover / refresh entry" }).click(); await idle(); }
   const snapshot = async () => { const s = await readCompetition(wallet, event); if (!s) throw Error("Missing entry"); return s; };
   async function click(name: string, scope = page.getByRole("main")) { await scope.getByRole("button", { name, exact: true }).click(); await idle(); }
   try {
-    await page.goto(url.toString()); await openMenu();
-    await menu.getByRole("button", { name: /Select Wallet/ }).click();
-    await page.getByRole("button", { name: /Extraction Test Wallet/ }).click();
-    // Wallet changes remount the candidate and close its native modal.
-    await expect(main).toHaveAttribute("aria-busy", "false");
-    await closeMenu(); await expect(page.getByRole("button", { name: "Prepare entry", exact: true })).toBeEnabled();
+    async function connect() {
+      await openMenu();
+      const select = menu.getByRole("button", { name: /Select Wallet/ });
+      if (await select.count()) { await select.click(); await page.getByRole("button", { name: /Extraction Test Wallet/ }).click(); }
+      const button = page.getByRole("button", { name: /Connect$/ });
+      if (await button.count()) await button.click();
+      await openMenu();
+      await expect(menu.getByText("Wallet connected", { exact: true })).toBeVisible({ timeout: 30000 });
+      await recover();
+    }
+    await page.goto(url.toString()); await connect(); await closeMenu();
+    if (!existing) {
+    await expect(page.getByRole("button", { name: "Prepare entry", exact: true })).toBeEnabled();
     controls.rejectNext("createExtraction"); await click("Prepare entry");
     if (await readCompetition(wallet, event)) throw Error("Rejected preparation created an entry");
     journal.note({ check: "preparation-rejection", passed: true, player: key.publicKey.toBase58() });
@@ -44,9 +53,9 @@ async function main() {
     await recover(); await click("Authorize gameplay session", menu);
     if (funded !== journal.data.transactions.filter(t => t.label === "browser:session-token").length) throw Error("Rejected binding funded a duplicate session");
     journal.note({ check: "binding-rejection-reuses-key", passed: true });
-    // Reload while prepared; exercise stage rejection without consuming timed gameplay.
-    await page.reload(); await openMenu();
-    if (await menu.getByRole("button", { name: /Select Wallet/ }).count()) { await menu.getByRole("button", { name: /Select Wallet/ }).click(); await page.getByRole("button", { name: /Extraction Test Wallet/ }).click(); await openMenu(); }
+    }
+    // Reload while prepared; resume the identical entry without restarting its timer.
+    await page.reload(); await connect();
     await recover(); controls.rejectNext("revokeExtraction"); await click("End gameplay session", menu);
     await expect(menu.getByRole("alert")).toContainText("rejected"); await recover(); await click("End gameplay session", menu);
     await click("Close session token", menu); await click("Authorize gameplay session", menu); await closeMenu();
@@ -54,15 +63,18 @@ async function main() {
     await click("Start registered run");
     async function moveTo(tx: number, ty: number) {
       for (let guard = 0; guard < 150; guard++) {
-        const s = await snapshot(), { x, y, chamber } = s.state;
-        if (s.phase !== "active") throw Error(`Run ended during browser route: ${s.phase}`);
+        const x = Number(await main.getAttribute("data-run-x")), y = Number(await main.getAttribute("data-run-y"));
+        const chamber = Number(await main.getAttribute("data-run-chamber")), phase = await main.getAttribute("data-run-phase");
+        const nonce = await main.getAttribute("data-run-nonce");
+        if (phase !== "active") throw Error(`Run ended during browser route: ${phase}`);
         if (x === tx && y === ty) return;
         const map = chamber === 255 ? MAP : CHAMBERS[chamber].map;
         const queue: [number, number, number[]][] = [[x, y, []]], seen = new Set([`${x},${y}`]); let path: number[] | undefined;
         for (let i = 0; i < queue.length; i++) { const [cx, cy, p] = queue[i]; if (cx === tx && cy === ty) { path = p; break; } for (const [d, dx, dy] of [[0, 0, -1], [1, 1, 0], [2, 0, 1], [3, -1, 0]]) { const nx = cx + dx, ny = cy + dy, k = `${nx},${ny}`; if (map[ny]?.[nx] !== "." || seen.has(k)) continue; seen.add(k); queue.push([nx, ny, [...p, d]]); } }
         if (!path?.length) throw Error("No route");
-        await page.keyboard.press(["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"][path[0]]);
-        await expect.poll(async () => main.getAttribute("data-run-nonce")).not.toBe(s.state.nonce.toString()); await idle();
+        const arrow = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"][path[0]];
+        await page.keyboard.down(arrow); await page.waitForTimeout(150); await page.keyboard.up(arrow);
+        await expect.poll(async () => main.getAttribute("data-run-nonce"), { timeout: 15000 }).not.toBe(nonce); await idle();
       }
       throw Error("Movement bound exceeded");
     }
@@ -89,7 +101,7 @@ async function main() {
     if (await menu.getByRole("button", { name: "Close session token", exact: true }).count()) await click("Close session token", menu);
   } catch (e) {
     journal.note({ check: "fresh-wallet-browser", passed: false, player: key.publicKey.toBase58(), event: event.toBase58(), error: String(e), recovery: "Resume this same entry using --scenario=recover" });
-    await page.screenshot({ path: `${journal.directory}/browser-failure.png` }); throw e;
+    await page.screenshot({ path: `${journal.directory}/browser-failure-${Date.now()}.png` }); throw e;
   } finally { await browser.close(); }
 }
 main().catch(e => { console.error(String(e)); process.exitCode = 1; });

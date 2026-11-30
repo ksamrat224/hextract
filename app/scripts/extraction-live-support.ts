@@ -1,10 +1,10 @@
 /** Public-only release journal shared by organizer, CLI and browser checks. */
 import { BN, utils } from "@coral-xyz/anchor";
-import { Connection, Keypair, PublicKey, Transaction, VersionedTransaction } from "@solana/web3.js";
+import { Connection, Keypair, PublicKey, Transaction, VersionedTransaction, SystemProgram, SystemInstruction } from "@solana/web3.js";
 import type { AnchorWallet } from "@solana/wallet-adapter-react";
 import { createHmac } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync, openSync, closeSync, unlinkSync } from "node:fs";
 import { resolve } from "node:path";
 import { base, DEPLOYED_ID, PROGRAM_ID, resolveEr } from "../src/lib/chain";
 import { competitionEvent, competitionRunAddress } from "../src/lib/extraction-chain";
@@ -52,7 +52,7 @@ export function walletFor(key: Keypair): AnchorWallet {
 export type Submission = {
   signature: string; endpoint: string; lastValidBlockHeight: number;
   label: string; status: "pending" | "confirmed" | "failed" | "expired";
-  reservedLamports: number; feeLamports?: number; slot?: number; at: string;
+  accounts?: string[]; reservedLamports: number; returnedLamports?: number; feeLamports?: number; slot?: number; at: string;
 };
 export function assertWithinBudget(spent: number, next: number) {
   if (![spent, next].every(n => Number.isSafeInteger(n) && n >= 0) || spent + next > MAX_SPEND)
@@ -67,6 +67,19 @@ export class ReleaseJournal {
     this.file = resolve(this.directory, "transactions.json");
     this.data = existsSync(this.file) ? JSON.parse(readFileSync(this.file, "utf8")) : { version: 1, program: PROGRAM_ID.toBase58(), cluster: "devnet", transactions: [] };
     if (this.data.version !== 1 || this.data.program !== PROGRAM_ID.toBase58() || this.data.cluster !== "devnet") throw Error("Wrong release journal");
+  }
+  /** One live writer per evidence directory; stale locks require explicit operator review. */
+  acquire() {
+    const path = resolve(this.directory, ".live-writer.lock");
+    let fd: number;
+    try { fd = openSync(path, "wx", 0o600); }
+    catch { throw Error("Release journal is locked. Reconcile the previous process before removing its .live-writer.lock."); }
+    writeFileSync(fd, JSON.stringify({ pid: process.pid, at: new Date().toISOString() }));
+    closeSync(fd);
+    let released = false;
+    const release = () => { if (!released) { released = true; unlinkSync(path); } };
+    process.once("exit", release);
+    return () => { process.removeListener("exit", release); release(); };
   }
   save() { writeFileSync(this.file, JSON.stringify(this.data, null, 2) + "\n"); }
   note(value: Record<string, unknown>) { appendFileSync(resolve(this.directory, "observations.jsonl"), JSON.stringify({ at: new Date().toISOString(), ...value }) + "\n"); }
@@ -99,21 +112,36 @@ export class ReleaseJournal {
     if (after === undefined) throw Error("Cannot estimate transaction cost");
     const fee = (await connection.getFeeForMessage(tx.compileMessage())).value;
     if (fee === null) throw Error("Cannot estimate fee");
-    const reservedLamports = Math.max(fee, before - after);
+    let reservedLamports = Math.max(fee, before - after);
+    let returnedLamports: number | undefined;
+    if (label === "sweep") {
+      if (tx.instructions.length !== 1 || !tx.instructions[0].programId.equals(SystemProgram.programId)) throw Error("Sweep must be one system transfer");
+      const transfer = SystemInstruction.decodeTransfer(tx.instructions[0]);
+      if (!transfer.fromPubkey.equals(tx.feePayer) || !transfer.toPubkey.equals(existingSigner().publicKey)) throw Error("Sweep recipient or payer mismatch");
+      returnedLamports = Number(transfer.lamports);
+      if (!Number.isSafeInteger(returnedLamports) || returnedLamports < 0) throw Error("Invalid sweep amount");
+      reservedLamports = fee;
+    }
     assertWithinBudget(this.reserved, reservedLamports);
     const block = await connection.getLatestBlockhash();
     // Conservative expiry bound: newer block cannot expire before the signed block.
-    this.data.transactions.push({ signature, endpoint: connection.rpcEndpoint, lastValidBlockHeight: block.lastValidBlockHeight, label, status: "pending", reservedLamports, feeLamports: fee, at: new Date().toISOString() });
+    this.data.transactions.push({ signature, endpoint: connection.rpcEndpoint, lastValidBlockHeight: block.lastValidBlockHeight, label, accounts: tx.compileMessage().accountKeys.map(key => key.toBase58()), status: "pending", reservedLamports, returnedLamports, feeLamports: fee, at: new Date().toISOString() });
     this.save();
     console.log("REVIEWED_DEVNET_TRANSACTION", label, signature, "reserved lamports", reservedLamports, "total", this.reserved);
     return signature;
   }
-  installTransport(label: () => string) {
+  installTransport(label: () => string, dropResponseOn?: string) {
+    let dropped = false;
     const original = Connection.prototype.sendRawTransaction;
     const record = this.recordSigned.bind(this);
     Connection.prototype.sendRawTransaction = async function (raw, options) {
       await record(this, Uint8Array.from(raw), label());
-      return original.call(this, raw, options);
+      const result = await original.call(this, raw, options);
+      if (dropResponseOn && !dropped && label().includes(dropResponseOn)) {
+        dropped = true;
+        throw Error("Controlled client response drop after actual devnet submission: " + result);
+      }
+      return result;
     };
     return () => { Connection.prototype.sendRawTransaction = original; };
   }

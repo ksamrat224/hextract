@@ -1,0 +1,175 @@
+{
+  "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+  "player": "DRW2J9rHriDcz2rmuruD4VZBYybFmdf56A8GRBnsXL6m",
+  "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "scenario": "other-rooms",
+  "rules": 1,
+  "tag": "phase5-other-rooms",
+  "erBinary": {
+    "endpoint": "https://devnet-as.magicblock.app/",
+    "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+    "programData": null,
+    "slot": null,
+    "format": "er-inline-elf",
+    "bytes": 1031984,
+    "sha256": "f90c7a74c03b35362c60caf9dcf6fdb6a87858270b15a1d1b842b5302d5acfba"
+  },
+  "session": {
+    "token": "2UeQyYqr4fk6d5dW3muvnG2ZBH4biQWqhLagJR59xXaL",
+    "signer": "27gud4SuRvaDZXVU2c9vF3FSyysZ8DyN7yV4YUMoBCWb",
+    "expiresAt": 1796023258
+  },
+  "scores": [
+    {
+      "address": "GuGtyoaYGS7D4JQTRxY16oiPz9f5SXz7nxsHSjZnibSk",
+      "run": "AhhgPK3JDXe2FvNLpkdvjdwgH6eXQHhurgMLWNBkVTFH",
+      "authority": "DRW2J9rHriDcz2rmuruD4VZBYybFmdf56A8GRBnsXL6m",
+      "phase": "extracted",
+      "banked": 186,
+      "elapsedMs": 123000
+    },
+    {
+      "address": "DxcFLPjTzxhkwdLn51z2v4BQKLURLwDUQ5WyCTXukTGP",
+      "run": "95YGMyFxFYmAoFq8m4u1HYu8zMmppCLFvrAEJwChgizU",
+      "authority": "DdnHGm3K3bR8E8TmdjYeYNvoQPRK4Hi4E1LQeceWGw3R",
+      "phase": "extracted",
+      "banked": 44,
+      "elapsedMs": 123000
+    },
+    {
+      "address": "HNAbsdwBJjk5XcxPd8M8brJwWsSyj4Jwj3hQAEEqDeh8",
+      "run": "5ME4h4cpf61vuqejNNoPz6VcsWHgXUj5kR9MfnyiAMrX",
+      "authority": "BoYm9z6KgY8Hnm61y3vv5BG3uaoJB5J4BeFwtoWgJj2g",
+      "phase": "dead",
+      "banked": 0,
+      "elapsedMs": 29000
+    },
+    {
+      "address": "2EAiLGXwtYyhZGs2Rurvw12zQQ7u5rETsdMGBRCRZYt1",
+      "run": "8P5675YUEzcxXBH15JUqqEg7AmcboFaoaptvQNgUuD4m",
+      "authority": "6XjDEpZuv5hsivP9WL72YWQTkx8sJYXthKzFTWvoq9xn",
+      "phase": "timedOut",
+      "banked": 0,
+      "elapsedMs": 180000
+    },
+    {
+      "address": "9CVvK1Mu7F5W8S2r7a5377hKSLyDUZFcNyLu4TDau9VU",
+      "run": "HJ3ftTUbB5HqLumZo8284yVDxSQfjDYPTVA5PVyyTeUP",
+      "authority": "B3r4wbZyb3DcjPCfYdzs8phSGN7jxFHyMYVXFv22y1jX",
+      "phase": "timedOut",
+      "banked": 0,
+      "elapsedMs": 180000
+    }
+  ],
+  "final": {
+    "address": "AhhgPK3JDXe2FvNLpkdvjdwgH6eXQHhurgMLWNBkVTFH",
+    "state": {
+      "authority": "DRW2J9rHriDcz2rmuruD4VZBYybFmdf56A8GRBnsXL6m",
+      "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+      "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+      "seed": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "rules": 1,
+      "eventStarts": "6b0d1c34",
+      "eventEnds": "6b1504da",
+      "phase": {
+        "extracted": {}
+      },
+      "x": 13,
+      "y": 8,
+      "chamber": 255,
+      "arenaX": 11,
+      "arenaY": 7,
+      "hp": 50,
+      "opened": 42,
+      "cursed": false,
+      "items": [
+        {
+          "room": 1,
+          "value": 81
+        },
+        {
+          "room": 3,
+          "value": 105
+        }
+      ],
+      "offer": {
+        "room": 255,
+        "value": 0
+      },
+      "rewards": [
+        39,
+        81,
+        19,
+        105,
+        25,
+        212
+      ],
+      "startedAt": "6b0d22ee",
+      "endedAt": "6b0d2369",
+      "lastTick": "6b0d2369",
+      "hazardMs": 38000,
+      "immuneUntilMs": 30000,
+      "lastMoveSecond": "6b0d2363",
+      "movesThisSecond": 3,
+      "challengeRoom": 255,
+      "challengeStarted": "00",
+      "extractStarted": "00",
+      "nonce": "31",
+      "sessionSigner": "11111111111111111111111111111111",
+      "sessionExpires": "00",
+      "banked": 186,
+      "bump": 255
+    },
+    "phase": "extracted",
+    "delegated": false,
+    "receipt": {
+      "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+      "authority": "DRW2J9rHriDcz2rmuruD4VZBYybFmdf56A8GRBnsXL6m",
+      "run": "AhhgPK3JDXe2FvNLpkdvjdwgH6eXQHhurgMLWNBkVTFH",
+      "rules": 1,
+      "phase": {
+        "extracted": {}
+      },
+      "banked": 186,
+      "elapsedMs": 123000,
+      "endedAt": "6b0d2369",
+      "opened": 42,
+      "bump": 254
+    }
+  },
+  "status": "settled",
+  "idempotentCollection": null
+}

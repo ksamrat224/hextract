@@ -1,0 +1,170 @@
+{
+  "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+  "player": "FbBHn52afrtr8GXQy8BrfYHwNU21zmCPunpqgfbMe2Nz",
+  "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "scenario": "recover",
+  "rules": 1,
+  "tag": "phase5-browser-fast",
+  "status": "settled",
+  "scores": [
+    {
+      "address": "GuGtyoaYGS7D4JQTRxY16oiPz9f5SXz7nxsHSjZnibSk",
+      "run": "AhhgPK3JDXe2FvNLpkdvjdwgH6eXQHhurgMLWNBkVTFH",
+      "authority": "DRW2J9rHriDcz2rmuruD4VZBYybFmdf56A8GRBnsXL6m",
+      "phase": "extracted",
+      "banked": 186,
+      "elapsedMs": 123000
+    },
+    {
+      "address": "DxcFLPjTzxhkwdLn51z2v4BQKLURLwDUQ5WyCTXukTGP",
+      "run": "95YGMyFxFYmAoFq8m4u1HYu8zMmppCLFvrAEJwChgizU",
+      "authority": "DdnHGm3K3bR8E8TmdjYeYNvoQPRK4Hi4E1LQeceWGw3R",
+      "phase": "extracted",
+      "banked": 44,
+      "elapsedMs": 123000
+    },
+    {
+      "address": "HNAbsdwBJjk5XcxPd8M8brJwWsSyj4Jwj3hQAEEqDeh8",
+      "run": "5ME4h4cpf61vuqejNNoPz6VcsWHgXUj5kR9MfnyiAMrX",
+      "authority": "BoYm9z6KgY8Hnm61y3vv5BG3uaoJB5J4BeFwtoWgJj2g",
+      "phase": "dead",
+      "banked": 0,
+      "elapsedMs": 29000
+    },
+    {
+      "address": "FetdLx9QXoedYBnyXX5AsR8apnuFpodUqZsLjgutgiNt",
+      "run": "7XVEnvUP1SABFTeHJyMj99dNG2yxgq3doGB4WAB4cNmY",
+      "authority": "FbBHn52afrtr8GXQy8BrfYHwNU21zmCPunpqgfbMe2Nz",
+      "phase": "timedOut",
+      "banked": 0,
+      "elapsedMs": 180000
+    },
+    {
+      "address": "2EAiLGXwtYyhZGs2Rurvw12zQQ7u5rETsdMGBRCRZYt1",
+      "run": "8P5675YUEzcxXBH15JUqqEg7AmcboFaoaptvQNgUuD4m",
+      "authority": "6XjDEpZuv5hsivP9WL72YWQTkx8sJYXthKzFTWvoq9xn",
+      "phase": "timedOut",
+      "banked": 0,
+      "elapsedMs": 180000
+    },
+    {
+      "address": "9CVvK1Mu7F5W8S2r7a5377hKSLyDUZFcNyLu4TDau9VU",
+      "run": "HJ3ftTUbB5HqLumZo8284yVDxSQfjDYPTVA5PVyyTeUP",
+      "authority": "B3r4wbZyb3DcjPCfYdzs8phSGN7jxFHyMYVXFv22y1jX",
+      "phase": "timedOut",
+      "banked": 0,
+      "elapsedMs": 180000
+    }
+  ],
+  "final": {
+    "address": "7XVEnvUP1SABFTeHJyMj99dNG2yxgq3doGB4WAB4cNmY",
+    "state": {
+      "authority": "FbBHn52afrtr8GXQy8BrfYHwNU21zmCPunpqgfbMe2Nz",
+      "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+      "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+      "seed": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "rules": 1,
+      "eventStarts": "6b0d1c34",
+      "eventEnds": "6b1504da",
+      "phase": {
+        "timedOut": {}
+      },
+      "x": 2,
+      "y": 5,
+      "chamber": 4,
+      "arenaX": 11,
+      "arenaY": 2,
+      "hp": 50,
+      "opened": 5,
+      "cursed": false,
+      "items": [
+        {
+          "room": 0,
+          "value": 39
+        },
+        {
+          "room": 2,
+          "value": 19
+        }
+      ],
+      "offer": {
+        "room": 255,
+        "value": 0
+      },
+      "rewards": [
+        39,
+        81,
+        19,
+        105,
+        25,
+        212
+      ],
+      "startedAt": "6b0d2538",
+      "endedAt": "6b0d25ec",
+      "lastTick": "6b0d25ec",
+      "hazardMs": 50000,
+      "immuneUntilMs": 38000,
+      "lastMoveSecond": "6b0d25ea",
+      "movesThisSecond": 1,
+      "challengeRoom": 255,
+      "challengeStarted": "00",
+      "extractStarted": "00",
+      "nonce": "5c",
+      "sessionSigner": "11111111111111111111111111111111",
+      "sessionExpires": "00",
+      "banked": 0,
+      "bump": 252
+    },
+    "phase": "timedOut",
+    "delegated": false,
+    "receipt": {
+      "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+      "authority": "FbBHn52afrtr8GXQy8BrfYHwNU21zmCPunpqgfbMe2Nz",
+      "run": "7XVEnvUP1SABFTeHJyMj99dNG2yxgq3doGB4WAB4cNmY",
+      "rules": 1,
+      "phase": {
+        "timedOut": {}
+      },
+      "banked": 0,
+      "elapsedMs": 180000,
+      "endedAt": "6b0d25ec",
+      "opened": 5,
+      "bump": 255
+    }
+  },
+  "idempotentCollection": null,
+  "resolvedError": "Error: Failed entry has banked gold or ranks"
+}

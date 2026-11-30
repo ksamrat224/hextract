@@ -24,3 +24,6 @@ app/.next-quest-tests/
 
 app/.next-live-hunts/
 .vercel
+
+# Temporary release journal ownership
+**/.live-writer.lock

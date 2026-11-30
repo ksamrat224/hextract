@@ -1,6 +1,6 @@
 # Phase 4B — MagicBlock extraction candidate
 
-Status: **deployed to devnet; existing-authority ER smoke lifecycle verified; normal app remains disabled**. Fresh-wallet and manual Phantom acceptance remain pending. The user chose MagicBlock/onchain authority before a backend. No database or score-submission API is needed for this candidate: Solana receipt accounts are the source of shared results. Phase 4A browser records remain separate and editable.
+Status: **deployed to devnet; Phase 5 candidate is NO-GO for normal activation**. Separate three-room ER/base receipt runs passed, but two fresh-wallet browser runs timed out before completing three rooms under current controls; manual Phantom acceptance remains pending. See [Phase 5 evidence and checklist](EXTRACTION_PHASE5.md). The user chose MagicBlock/onchain authority before a backend. No database or score-submission API is needed for this candidate: Solana receipt accounts are the source of shared results. Phase 4A browser records remain separate and editable.
 
 ## Architecture and trust
 

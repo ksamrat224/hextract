@@ -1,0 +1,129 @@
+{
+  "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+  "player": "B3r4wbZyb3DcjPCfYdzs8phSGN7jxFHyMYVXFv22y1jX",
+  "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "scenario": "recover",
+  "rules": 1,
+  "tag": "phase5-browser-b",
+  "scores": [
+    {
+      "address": "9CVvK1Mu7F5W8S2r7a5377hKSLyDUZFcNyLu4TDau9VU",
+      "run": "HJ3ftTUbB5HqLumZo8284yVDxSQfjDYPTVA5PVyyTeUP",
+      "authority": "B3r4wbZyb3DcjPCfYdzs8phSGN7jxFHyMYVXFv22y1jX",
+      "phase": "timedOut",
+      "banked": 0,
+      "elapsedMs": 180000
+    }
+  ],
+  "final": {
+    "address": "HJ3ftTUbB5HqLumZo8284yVDxSQfjDYPTVA5PVyyTeUP",
+    "state": {
+      "authority": "B3r4wbZyb3DcjPCfYdzs8phSGN7jxFHyMYVXFv22y1jX",
+      "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+      "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+      "seed": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "rules": 1,
+      "eventStarts": "6b0d1c34",
+      "eventEnds": "6b1504da",
+      "phase": {
+        "timedOut": {}
+      },
+      "x": 7,
+      "y": 7,
+      "chamber": 255,
+      "arenaX": 7,
+      "arenaY": 7,
+      "hp": 70,
+      "opened": 5,
+      "cursed": false,
+      "items": [
+        {
+          "room": 0,
+          "value": 39
+        },
+        {
+          "room": 2,
+          "value": 19
+        }
+      ],
+      "offer": {
+        "room": 255,
+        "value": 0
+      },
+      "rewards": [
+        39,
+        81,
+        19,
+        105,
+        25,
+        212
+      ],
+      "startedAt": "6b0d1f7d",
+      "endedAt": "6b0d2031",
+      "lastTick": "6b0d2031",
+      "hazardMs": 34000,
+      "immuneUntilMs": 34000,
+      "lastMoveSecond": "6b0d202d",
+      "movesThisSecond": 1,
+      "challengeRoom": 255,
+      "challengeStarted": "00",
+      "extractStarted": "00",
+      "nonce": "50",
+      "sessionSigner": "11111111111111111111111111111111",
+      "sessionExpires": "00",
+      "banked": 0,
+      "bump": 251
+    },
+    "phase": "timedOut",
+    "delegated": false,
+    "receipt": {
+      "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+      "authority": "B3r4wbZyb3DcjPCfYdzs8phSGN7jxFHyMYVXFv22y1jX",
+      "run": "HJ3ftTUbB5HqLumZo8284yVDxSQfjDYPTVA5PVyyTeUP",
+      "rules": 1,
+      "phase": {
+        "timedOut": {}
+      },
+      "banked": 0,
+      "elapsedMs": 180000,
+      "endedAt": "6b0d2031",
+      "opened": 5,
+      "bump": 255
+    }
+  },
+  "status": "settled",
+  "idempotentCollection": null
+}

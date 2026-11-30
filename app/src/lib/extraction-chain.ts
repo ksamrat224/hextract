@@ -210,7 +210,8 @@ export async function competitionEvent(
 }
 export async function readCompetition(
   wallet: AnchorWallet,
-  event: PublicKey
+  event: PublicKey,
+  includeReceipt = true
 ): Promise<CompetitionSnapshot | null> {
   const address = competitionRunAddress(event, wallet.publicKey),
     route = await resolveEr(address);
@@ -227,12 +228,14 @@ export async function readCompetition(
     state.rules !== 1
   )
     throw new Error("Wrong extraction run");
-  const receipt = await readAccount<CompetitionReceipt>(
-    base,
-    wallet,
-    competitionReceiptAddress(address),
-    "extractionReceipt"
-  );
+  const receipt = includeReceipt
+    ? await readAccount<CompetitionReceipt>(
+        base,
+        wallet,
+        competitionReceiptAddress(address),
+        "extractionReceipt"
+      )
+    : null;
   return {
     address,
     state,

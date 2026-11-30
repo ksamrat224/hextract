@@ -1,0 +1,24 @@
+{
+  "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+  "player": "2S2mEyLFfg9NXZ4uP4yyy9HzTXomnFzAv4Vb1qJpJ5JP",
+  "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "scenario": "session-expiry",
+  "rules": 1,
+  "tag": "phase5-expiry",
+  "erBinary": {
+    "endpoint": "https://devnet-as.magicblock.app/",
+    "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+    "programData": null,
+    "slot": null,
+    "format": "er-inline-elf",
+    "bytes": 1031984,
+    "sha256": "f90c7a74c03b35362c60caf9dcf6fdb6a87858270b15a1d1b842b5302d5acfba"
+  },
+  "session": {
+    "token": "2h7iXPtG1hhRTjWAVfporRmkYxRAARbCQVog7Ded9TgM",
+    "signer": "D8P5BBrgjkSAgp4CryRuispBz2CTSw9Q3WrqeXitXo5o",
+    "expiresAt": 1796023436
+  },
+  "expiryRejected": true,
+  "status": "prepared-expiry-verified"
+}

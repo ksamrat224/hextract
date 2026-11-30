@@ -1,0 +1,25 @@
+VERIFIED_RUNTIME_BINARY {"endpoint":"https://rpc.magicblock.app/devnet","program":"BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj","programData":"JBLWaMkueDfekXzEh7ydTV3EsaBdwjgPFDR3phP1F8o8","slot":"527856113","format":"upgradeable","bytes":1031984,"sha256":"f90c7a74c03b35362c60caf9dcf6fdb6a87858270b15a1d1b842b5302d5acfba"}
+{
+  "verification": "base-receipt",
+  "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+  "rules": 1,
+  "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+  "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "player": "DdnHGm3K3bR8E8TmdjYeYNvoQPRK4Hi4E1LQeceWGw3R",
+  "run": "95YGMyFxFYmAoFq8m4u1HYu8zMmppCLFvrAEJwChgizU",
+  "receipt": "DxcFLPjTzxhkwdLn51z2v4BQKLURLwDUQ5WyCTXukTGP",
+  "phase": "extracted",
+  "banked": 44,
+  "elapsedMs": 123000,
+  "binary": {
+    "endpoint": "https://rpc.magicblock.app/devnet",
+    "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+    "programData": "JBLWaMkueDfekXzEh7ydTV3EsaBdwjgPFDR3phP1F8o8",
+    "slot": "527856113",
+    "format": "upgradeable",
+    "bytes": 1031984,
+    "sha256": "f90c7a74c03b35362c60caf9dcf6fdb6a87858270b15a1d1b842b5302d5acfba"
+  },
+  "erBinary": null,
+  "limitations": "Receipt verification does not prove a particular ER history; record ER signatures and runtime binary evidence during the live run separately."
+}

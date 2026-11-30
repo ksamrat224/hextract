@@ -1,7 +1,7 @@
 /** Parameterized recovery runner. No automatic events, registrations, rerolls or retry runs. */
-import { PublicKey } from "@solana/web3.js";
-import { base, createGameSession, revokeGameSession, resolveEr } from "../src/lib/chain";
-import { prepareCompetition, competitionSession, competitionAction, collectCompetition, readCompetition, readCompetitionScores, readCompetitionRegistration, type CompetitionCommand } from "../src/lib/extraction-chain";
+import { PublicKey, VersionedTransaction } from "@solana/web3.js";
+import { base, program, PROGRAM_ID, createGameSession, revokeGameSession, resolveEr } from "../src/lib/chain";
+import { prepareCompetition, competitionSession, competitionAction, collectCompetition, readCompetition, readCompetitionScores, readCompetitionRegistration, type CompetitionCommand, encodeCompetitionCommand } from "../src/lib/extraction-chain";
 import { argumentsFor, assertDevnet, existingSigner, testSigner, walletFor, ReleaseJournal, validateLiveEvent } from "./extraction-live-support";
 import { verifyRuntimeBinary } from "./hunt-release";
 import { CHAMBERS } from "../src/game/extraction-chambers";
@@ -19,20 +19,38 @@ async function main() {
   const wallet = walletFor(key), player = new PublicKey(args.get("player", key.publicKey.toBase58()));
   if (!player.equals(key.publicKey)) throw Error("Player does not match the selected recoverable signer");
   const journal = new ReleaseJournal(args.get("evidence-dir"));
+  journal.acquire();
   await journal.reconcile();
   const rules = await validateLiveEvent(wallet, event, organizer, journal);
   const file = resolve(journal.directory, `run-${event}-${player}.json`);
   const report: Record<string, unknown> = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { event: event.toBase58(), player: player.toBase58(), organizer: organizer.toBase58(), scenario, rules: 1, tag: args.has("tag") ? args.get("tag") : null };
   const save = () => writeFileSync(file, JSON.stringify(report, null, 2) + "\n");
   let label = scenario;
-  const restore = journal.installTransport(() => label);
+  const drop = args.has("drop-response-on") ? args.get("drop-response-on") : undefined;
+  if (drop && !["commit", "move", "open"].includes(drop)) throw Error("Unsupported controlled response drop");
+  const restore = journal.installTransport(() => label, drop);
   const state = async () => { const s = await readCompetition(wallet, event); if (!s) throw Error("Run unavailable; await propagation"); return s; };
   let session: Awaited<ReturnType<typeof createGameSession>>["session"] | undefined;
   async function step(name: string, fn: () => Promise<unknown>) { label = `${scenario}:${name}`; journal.note({ operation: "step", label, event: event.toBase58(), player: player.toBase58() }); await fn(); await journal.reconcile(); }
   async function action(command: CompetitionCommand) { await step(Object.keys(command)[0], async () => competitionAction(wallet, await state(), command, session)); }
+  async function simulateRejection(name: string, command: CompetitionCommand, options: { signer?: PublicKey; token?: PublicKey; nonce?: import("@coral-xyz/anchor").BN } = {}) {
+    const before = await state(), route = await resolveEr(before.address);
+    if (!route.connection) throw Error("Cannot test active ER rejection without routed runtime");
+    const instruction = await program(route.connection, wallet).methods
+      .extractionAction(before.state.event, options.nonce ?? before.state.nonce, encodeCompetitionCommand(command))
+      .accountsPartial({ run: before.address, signer: options.signer ?? wallet.publicKey, sessionToken: options.token ?? PROGRAM_ID }).transaction();
+    instruction.feePayer = wallet.publicKey;
+    instruction.recentBlockhash = (await route.connection.getLatestBlockhash()).blockhash;
+    const simulation = await route.connection.simulateTransaction(new VersionedTransaction(instruction.compileMessage()), { sigVerify: false, commitment: "confirmed" });
+    if (!simulation.value.err) throw Error(`Unsafe action accepted by simulation: ${name}`);
+    const after = await state();
+    if (!after.state.nonce.eq(before.state.nonce) || after.phase !== before.phase) throw Error(`Rejected action changed state: ${name}`);
+    journal.note({ check: "live-rejection", name, run: before.address.toBase58(), nonce: before.state.nonce.toString(), error: simulation.value.err, unchanged: true });
+  }
   async function closeSession() {
     const s = await state();
     if (!s.state.sessionSigner.equals(PublicKey.default)) await step("revoke-runtime-session", () => competitionSession(wallet, s, null));
+    if (session) await simulateRejection("old-session-key-after-revocation", { observe: {} }, { signer: session.signer.publicKey, token: session.token });
     const metadata = report.session as { token: string } | undefined;
     if (metadata && await base.getAccountInfo(new PublicKey(metadata.token))) await step("close-token", () => revokeGameSession(wallet, new PublicKey(metadata.token)));
   }
@@ -40,7 +58,7 @@ async function main() {
     await closeSession();
     const s = await state();
     if (s.receipt) return;
-    const acceptedCommit = journal.data.transactions.some(t => t.label === `${scenario}:commit:${s.address}` && t.status === "confirmed");
+    const acceptedCommit = journal.data.transactions.some(t => (t.label.endsWith(`:commit:${s.address}`) || (t.label.includes("finalizeExtraction") && t.accounts?.includes(s.address.toBase58()))) && t.status === "confirmed");
     if (s.delegated && !acceptedCommit) await step(`commit:${s.address}`, () => collectCompetition(wallet, s));
     for (let i = 0; i < 60 && (await resolveEr(s.address)).delegated; i++) await pause(1000);
     if ((await resolveEr(s.address)).delegated) throw Error("Commit pending; recover the accepted intent later");
@@ -85,6 +103,12 @@ async function main() {
         }
         while (Date.now() / 1000 < rules.startsAt.toNumber() + 1) await pause(1000);
         await action({ start: {} });
+        if (scenario === "death") {
+          await simulateRejection("wrong-wallet", { observe: {} }, { signer: testSigner(payer, "phase5-unauthorized").publicKey });
+          await simulateRejection("stale-nonce", { observe: {} }, { nonce: (await state()).state.nonce.subn(1) });
+          await simulateRejection("remote-room", { enter: { room: 5 } });
+          await simulateRejection("premature-extraction", { finishExtract: {} });
+        }
         async function walkTo(tx: number, ty: number) {
           for (let guard = 0; guard < 100; guard++) {
             const s = await state(), { x, y, chamber } = s.state;
@@ -118,6 +142,13 @@ async function main() {
     }
     report.scores = await readCompetitionScores(wallet, event, rules);
     report.final = await state(); report.status = "settled";
+    if (report.error) { report.resolvedError = report.error; delete report.error; }
+    const final = report.final as Awaited<ReturnType<typeof readCompetition>>;
+    const scores = report.scores as Awaited<ReturnType<typeof readCompetitionScores>>;
+    if (!final?.receipt) throw Error("Confirmed base receipt missing");
+    if (final.phase === "dead" || final.phase === "timedOut") {
+      if (final.receipt.banked !== 0 || scores.some(row => row.run.equals(final.address) && row.phase === "extracted")) throw Error("Failed entry has banked gold or ranks");
+    } else if (final.phase === "extracted" && !scores.some(row => row.run.equals(final.address))) throw Error("Extracted entry missing from ranking");
     report.idempotentCollection = await collectCompetition(wallet, await state()); save();
   } catch (e) { report.status = "needs-recovery"; report.error = String(e); save(); throw e; }
   finally { restore(); }

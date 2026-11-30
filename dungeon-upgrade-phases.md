@@ -4,7 +4,7 @@
 
 The active game is the V5/V6 hunt: stake once, walk to any three distinct guardians, reveal independent rewards from a shared pool, and collect once. V6 practice and the compatible deployed program already exist. Normal devnet creation remains V5 until required manual Phantom verification passes. See [V6 status](docs/HUNTS_V6.md).
 
-MagicBlock delegation, authenticated VRF, sessions, approach-path validation, proof recomputation and exactly-once settlement are implemented. Earlier V1/V2 code has HP, a deadline and exits; it is not the current hunt. The hunt has no extraction inventory or room-specific rewards. The separate local extraction prototype below has those mechanics; a gated onchain extraction and receipt-derived leaderboard candidate now exists, but the compatible program is now deployed and an existing-authority ER smoke lifecycle passed; fresh-wallet and manual release acceptance remain pending.
+MagicBlock delegation, authenticated VRF, sessions, approach-path validation, proof recomputation and exactly-once settlement are implemented for the hunt. Earlier V1/V2 code has HP, a deadline and exits; it is not the current hunt. The hunt has no extraction inventory or room-specific rewards. A separate local extraction prototype and a gated onchain extraction candidate now provide those mechanics. The compatible program is deployed on devnet, and ER/base receipt tests passed. Phase 5 remains **NO-GO** because the fresh-wallet browser route timed out before three rooms and manual Phantom acceptance is pending.
 
 Current code lives under `app/src/game/` and `programs/loot_or_lose/src/`. Original idea, requirements and setup files are historical documents in `docs/archive/`.
 
@@ -54,7 +54,7 @@ Daily loot uses public SHA-256 seed derivation and unbiased rejection sampling, 
 
 The user selected **MagicBlock/onchain extraction first**, rather than a server-authoritative backend. An isolated extraction competition rules-1 candidate now adds event registration, one run per wallet/event, seeded room values, validated actions/sessions, terminal commit/undelegation and immutable base receipts. The shared leaderboard reads and recomputes those receipts; browser-local records have no official submission path. Local practice and hunt rules stay unchanged.
 
-This pulls the authority prerequisite from the preserved Phase 5 proposal forward. It is **not a completed or released competition**. The new route is gated off by default. It uses disclosed chain-second timing and continuous arena reconciliation, not identical practice timing/pause behavior. The compatible devnet upgrade and an existing-authority ER → base receipt smoke run passed on November 30. Fresh-wallet, broader failure/recovery and manual verification remain required before activation. See [architecture, rules and live checklist](docs/EXTRACTION_ONCHAIN.md).
+This pulls the authority prerequisite from the preserved Phase 5 proposal forward. It is **not a completed or released competition**. The new route is gated off by default. It uses disclosed chain-second timing and continuous arena reconciliation, not identical practice timing/pause behavior. The compatible devnet upgrade and an existing-authority ER → base receipt smoke run passed on November 30. Phase 5 contract and recovery checks now have public evidence, but two browser runs timed out before completing three rooms; manual verification remains required before activation. See [architecture](docs/EXTRACTION_ONCHAIN.md) and [Phase 5 acceptance](docs/EXTRACTION_PHASE5.md).
 
 ## Future separate rules version — extraction competition
 
@@ -232,24 +232,13 @@ Use an action/reducer style `applyAction(state, action)` for rules, with the ren
 **Codex prompt:**
 > Implement Phase 4 only. Add practice versus official tournament modes, fixed challenge seed, leaderboard score and deterministic tiebreaks, separate demo data and verified results. Do not trust browser-submitted banked gold. Implement duplicate-run protection and tests. If no authoritative service/program exists yet, leave official submission disabled with a truthful explanation. Run tests and stop.
 
-## Phase 5 — Authoritative actions and MagicBlock ER proof
+## Phase 5 — Harden and verify onchain extraction
 
-**Goal:** Connect actual high-value game transitions to secure state; do not attempt to put every Phaser animation onchain.
+Phase 4B already implemented the ER → chamber → extraction → Solana receipt path. This phase verifies and hardens that implementation; it does not rebuild authority or change movement, rewards, account layouts, timing or the deterministic seed.
 
-**Actions**
-1. Inspect the **installed** MagicBlock SDK and official docs/examples for the current Anchor delegation/commit/undelegation flow; do not invent method names or assume the current example version.
-2. First implement an **isolated proof**: create game state on Solana devnet, delegate supported account(s), perform an ER state update, commit and finalize as specified by current SDK; capture transaction signatures, program IDs, and actual confirmed state changes.
-3. Design server- or program-validated actions: `start_run`, `open_room`, `resolve_challenge`, `take_damage`, `extract_run`. Bind to wallet, run ID, current status, and monotonic action nonce. Validate proximity or a verifiable movement/checkpoint path; do not accept naked “I reached door 06” assertions.
-4. Keep Phaser frame-by-frame movement local. Only verified actions change collectible-eligible state.
-5. Integrate the proof into one complete demo path: enter -> open ONE verified room -> extract -> final result on Solana.
-6. Handle RPC errors, rejected actions, delayed commit, retries, reconnection, and duplicate messages in UI and tests.
+Use the [Phase 5 candidate and acceptance checklist](docs/EXTRACTION_PHASE5.md). The work includes parameterized live verification, explicit organizer registration commands, configuration/binary checks, signed-transaction reconciliation, separately observable session authorization/token closure, and clear commit-pending versus receipt-confirmed UI states.
 
-**Tests:** replayed action rejected; wrong wallet rejected; opening locked/unreached room rejected; extraction repeated rejected; commit confirmed on base Solana; frontend cannot alter final banked amount.
-
-**Acceptance gate:** Real ER transaction(s), real base chain finalization, independently inspectable on explorer. If blocked, document the blocker and preserve the local game; **do not label local demo as onchain**.
-
-**Codex prompt:**
-> Implement Phase 5 only after auditing existing Anchor code and the installed MagicBlock dependencies. First prove initialize/delegate/ER update/finalize using the exact supported SDK. Show confirmed transaction signatures and state before/after. Then connect one verified chest and extraction flow. Add authorization, run status, action nonce, and validation for location-sensitive actions. Never trust browser-provided loot/HP/score; never fake transactions. Run integration tests on the supported cluster and stop with GO/NO-GO.
+**Acceptance gate:** automated regressions, a fresh-wallet browser lifecycle, bounded live rejection/recovery/failure checks, and actual user Phantom observations. Maximum test budget is 0.25 devnet SOL including funding, fees and rent. Preserve failed attempts and unresolved identities; never repeat runs to manufacture a passing outcome. Keep normal-app extraction and V6 flags unchanged. A local candidate or passing unit tests alone do not complete this phase.
 
 ## Phase 6 — MagicBlock VRF and fair loot
 

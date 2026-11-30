@@ -1,8 +1,11 @@
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test, expect } from "@playwright/test";
 import { PublicKey } from "@solana/web3.js";
 import { BN } from "@coral-xyz/anchor";
 import { assertExtractionSchedule, extractionStage, extractionStorageKey } from "../src/lib/extraction-recovery";
-import { argumentsFor, assertWithinBudget, MAX_SPEND } from "../scripts/extraction-live-support";
+import { argumentsFor, assertWithinBudget, MAX_SPEND, ReleaseJournal } from "../scripts/extraction-live-support";
 import type { CompetitionSnapshot } from "../src/lib/extraction-chain";
 const snapshot = (phase: string, delegated: boolean, receipt = false) => ({ phase, delegated, receipt: receipt ? {} : null, state: { nonce: new BN(2) } }) as CompetitionSnapshot;
 test("recovery stage keeps accepted commits separate from receipts and gameplay", () => {
@@ -37,4 +40,14 @@ test("public recovery keys isolate wallet, event and program", () => {
   expect(key).not.toBe(extractionStorageKey(a, c, "session", c));
   expect(key).not.toBe(extractionStorageKey(b, b, "session", c));
   expect(key).not.toBe(extractionStorageKey(a, b, "commit", c));
+});
+
+test("release evidence allows only one live writer and releases the lock", () => {
+  const directory = mkdtempSync(join(tmpdir(), "extraction-release-"));
+  try {
+    const first = new ReleaseJournal(directory), second = new ReleaseJournal(directory);
+    const release = first.acquire();
+    try { expect(() => second.acquire()).toThrow("locked"); } finally { release(); }
+    const releaseAgain = second.acquire(); releaseAgain();
+  } finally { rmSync(directory, { recursive: true, force: true }); }
 });

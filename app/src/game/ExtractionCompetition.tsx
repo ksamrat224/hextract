@@ -148,6 +148,7 @@ function CompetitionRuntime() {
       try {
         if (value) localStorage.setItem(sessionKey, JSON.stringify(value));
         else localStorage.removeItem(sessionKey);
+        if (config) localStorage.removeItem(`hextract:competition:session:${config.event}:${identity}`);
       } catch {
         setMessage(
           "Session metadata could not be saved. Runtime authorization remains visible onchain."
@@ -221,6 +222,27 @@ function CompetitionRuntime() {
     },
     [wallet, config]
   );
+  const refreshActiveRun = useCallback(async (previousNonce?: number) => {
+    if (!wallet || !config) return;
+    const address = wallet.publicKey.toBase58();
+    const ticket = ++refreshCount.current;
+    let current = await readCompetition(wallet, config.event, false);
+    if (previousNonce !== undefined) {
+      for (let attempt = 0; current?.state.nonce.toNumber() === previousNonce && attempt < 3; attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        current = await readCompetition(wallet, config.event, false);
+      }
+    }
+    if (context.current !== address || ticket !== refreshCount.current) return;
+    if (!current || current.phase !== "active" || !current.delegated) {
+      await refresh();
+      return;
+    }
+    if (previousNonce !== undefined && current.state.nonce.toNumber() <= previousNonce)
+      throw new Error("Confirmed action is not visible yet. Recover the run before another action.");
+    setSnapshot(current);
+    setUncertain(!!pendingSubmission(wallet.publicKey));
+  }, [wallet, config, refresh]);
   useEffect(() => {
     const timer = setTimeout(() => {
       setSnapshot(null);
@@ -263,13 +285,13 @@ function CompetitionRuntime() {
     if (!snapshot?.delegated) return;
     const timer = setInterval(() => {
       if (!lock.current)
-        void refresh().catch((e) => {
+        void refreshActiveRun().catch((e) => {
           if (context.current === identity) setError(String(e));
         });
     }, 1500);
     return () => clearInterval(timer);
-  }, [snapshot?.delegated, refresh, identity]);
-  const work = async (fn: () => Promise<unknown>, success: string) => {
+  }, [snapshot?.delegated, refreshActiveRun, identity]);
+  const work = async (fn: () => Promise<unknown>, success: string, activeAction = false) => {
     if (lock.current || !wallet) return;
     const address = identity;
     lock.current = true;
@@ -277,6 +299,7 @@ function CompetitionRuntime() {
     setError("");
     setMessage("Checking transaction state…");
     try {
+      ++refreshCount.current;
       if (pendingSubmission(wallet.publicKey)) {
         setUncertain(true);
         throw new Error(
@@ -285,7 +308,8 @@ function CompetitionRuntime() {
       }
       await fn();
       guard();
-      await refresh();
+      if (activeAction && snapshot) await refreshActiveRun(snapshot.state.nonce.toNumber());
+      else await refresh();
       guard();
       setMessage(success);
     } catch (e) {
@@ -321,7 +345,7 @@ function CompetitionRuntime() {
       await competitionAction(wallet, snapshot, command, activeSession, guard);
       guard();
       if (close) encounter.current?.close();
-    }, "Action confirmed on the current runtime.");
+    }, "Action confirmed on the current runtime.", true);
   const authorize = () =>
     work(async () => {
       if (!wallet || !snapshot) throw new Error("Prepare an entry first");
@@ -594,7 +618,11 @@ function CompetitionRuntime() {
         : "Begin extraction"
       : "Explore";
   return (
-    <main className="extraction-shell extraction-competition" aria-busy={busy} data-run-nonce={state?.nonce.toString()}>
+    <main className="extraction-shell extraction-competition" aria-busy={busy} data-run-nonce={state?.nonce.toString()}
+      data-run-x={state?.x}
+      data-run-y={state?.y}
+      data-run-chamber={state?.chamber}
+      data-run-phase={snapshot?.phase}>
       <header className="extraction-header">
         <div>
           <span className="extraction-kicker">HEXTRACT · DEVNET</span>

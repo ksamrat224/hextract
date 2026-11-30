@@ -7,8 +7,9 @@ import { verifyRuntimeBinary } from "./hunt-release";
 async function main() {
   assertDevnet();
   const args = argumentsFor(), command = args.get("command");
-  if (!["event", "register", "fund"].includes(command)) throw Error("Use --command=event|register|fund");
-  const key = existingSigner(), wallet = walletFor(key), journal = new ReleaseJournal(args.get("evidence-dir"));
+  if (!["event", "register", "fund", "sweep"].includes(command)) throw Error("Use --command=event|register|fund|sweep");
+  const key = existingSigner(), organizerWallet = walletFor(key), wallet = command === "sweep" ? walletFor(testSigner(key, args.get("tag"))) : organizerWallet, journal = new ReleaseJournal(args.get("evidence-dir"));
+  journal.acquire();
   await journal.reconcile(); await verifyRuntimeBinary(base);
   let transaction: Transaction;
   if (command === "event") {
@@ -25,7 +26,13 @@ async function main() {
   } else {
     const player = args.has("tag") ? testSigner(key, args.get("tag")).publicKey : new PublicKey(args.get("player"));
     console.log("PLAYER", player.toBase58());
-    if (command === "register") {
+    if (command === "sweep") {
+      const balance = await base.getBalance(player);
+      const fee = 5000;
+      if (balance <= fee) { console.log("No liquid SOL to sweep"); return; }
+      transaction = new Transaction().add(SystemProgram.transfer({ fromPubkey: player, toPubkey: key.publicKey, lamports: balance - fee }));
+      journal.note({ operation: "review-sweep", player: player.toBase58(), recipient: key.publicKey.toBase58(), lamports: balance - fee });
+    } else if (command === "register") {
       const event = new PublicKey(args.get("event")); await competitionEvent(wallet, event, wallet.publicKey);
       if (await base.getAccountInfo(competitionEntryAddress(event, player))) { console.log("Registration already exists; no transaction"); return; }
       transaction = await buildCompetitionRegistration(wallet, event, player);
@@ -34,9 +41,11 @@ async function main() {
       if (!args.has("tag")) throw Error("Automated funding is restricted to recoverable tagged test wallets");
       const amount = Number(args.get("lamports", "30000000"));
       if (!Number.isSafeInteger(amount) || amount <= 0 || amount > 40_000_000) throw Error("Funding must be 1–40,000,000 lamports");
-      if (await base.getBalance(player)) throw Error("Test wallet already funded; inspect it before another transfer");
+      const existingBalance = await base.getBalance(player);
+      if (existingBalance && !args.has("top-up")) throw Error("Test wallet already funded; inspect it before another transfer. Use explicit --top-up for a reviewed recovery transfer");
+      if (!existingBalance && args.has("top-up")) throw Error("Top-up requires an existing funded test wallet");
       transaction = new Transaction().add(SystemProgram.transfer({ fromPubkey: key.publicKey, toPubkey: player, lamports: amount }));
-      journal.note({ operation: "review-funding", payer: key.publicKey.toBase58(), player: player.toBase58(), tag: args.get("tag"), lamports: amount });
+      journal.note({ operation: args.has("top-up") ? "review-recovery-top-up" : "review-funding", payer: key.publicKey.toBase58(), player: player.toBase58(), tag: args.get("tag"), previousBalanceLamports: existingBalance, lamports: amount });
     }
   }
   transaction.feePayer = wallet.publicKey; transaction.recentBlockhash = (await base.getLatestBlockhash()).blockhash;
