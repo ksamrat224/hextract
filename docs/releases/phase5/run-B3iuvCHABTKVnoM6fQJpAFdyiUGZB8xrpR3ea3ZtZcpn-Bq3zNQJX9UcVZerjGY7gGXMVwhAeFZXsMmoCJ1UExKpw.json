@@ -3,18 +3,216 @@
   "player": "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
   "tag": "phase5-browser-refresh",
   "scenario": "fresh-wallet-browser",
-  "status": "awaiting-er-propagation",
+  "status": "settled",
   "rules": 1,
   "run": "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
   "preparationSignature": "5Ao4Wk3WMMKbU7LTK3ZjgqbzSTcxjNkAo97Vw5J5e15iaQwqBusPJzWPqmz4ey5LBvNjoQBQEVdoE4ywP96AEuJY",
   "delegationSlot": 527924096,
   "baseOwner": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh",
   "routedEr": "https://devnet-as.magicblock.app/",
-  "erAccountVisibleAtLastCheck": false,
-  "sweepSignature": "29MgbJuDZgJzQKdM9jzT4N9rzfrpKEqxaxZqkksxpP1ws6dNiUvAWrQoR7o3xuD11duVUg9LvGK3w5dXN3YWn79m",
-  "recovery": "Existing run remains delegated on base but absent on routed Asia ER. Do not create another run for this wallet or begin a timed run. The account clone requires service-side reconciliation or a separately reviewed compatible fix; base top-up did not alter the delegation snapshot.",
+  "erAccountVisibleAtLastCheck": true,
+  "sweepSignature": "2uyNwzvHNUSbieGz2edgoyiP4K4NZYQBu9jevdfovx9kkvZHvDCQHj2YrEFPbfBp69LNzGogJ2BQYxVFvrf7gsEU",
+  "recovery": "The same prepared run is now readable on the routed Asia ER and a read-only Start simulation passed. It has not been started or completed. Fund only this existing recoverable wallet within the remaining release budget, then resume this exact entry; do not create a duplicate.",
   "baseLamportsAfterTopUp": 2133600,
   "rentTopUpSignature": "ddpzrTFH5Fc4Ym685YEBF3L96xKtz3cDk8cLHDCERBcy6cPuBq38MMMzZAzx7Xo6E2p87ayJW3hn8NhxhB1CeBY",
   "rentTopUpSlot": 527933020,
-  "erRootSyncError": "InsufficientFundsForRent account_index 1; subsequent MagicRoot patch still uses original lamports=1081500"
+  "erRootSyncError": "InsufficientFundsForRent account_index 1; subsequent MagicRoot patch still uses original lamports=1081500",
+  "erLastReadOnlyCheckAt": "2026-12-01T06:14:49.534Z",
+  "erOwner": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+  "erLamports": 1081500,
+  "erPhase": "Prepared",
+  "erNonce": "0",
+  "erStartSimulation": {
+    "at": "2026-12-01T06:14:49.534Z",
+    "err": null,
+    "unitsConsumed": 6813,
+    "submitted": false
+  },
+  "scores": [
+    {
+      "address": "GuGtyoaYGS7D4JQTRxY16oiPz9f5SXz7nxsHSjZnibSk",
+      "run": "AhhgPK3JDXe2FvNLpkdvjdwgH6eXQHhurgMLWNBkVTFH",
+      "authority": "DRW2J9rHriDcz2rmuruD4VZBYybFmdf56A8GRBnsXL6m",
+      "phase": "extracted",
+      "banked": 186,
+      "elapsedMs": 123000
+    },
+    {
+      "address": "DxcFLPjTzxhkwdLn51z2v4BQKLURLwDUQ5WyCTXukTGP",
+      "run": "95YGMyFxFYmAoFq8m4u1HYu8zMmppCLFvrAEJwChgizU",
+      "authority": "DdnHGm3K3bR8E8TmdjYeYNvoQPRK4Hi4E1LQeceWGw3R",
+      "phase": "extracted",
+      "banked": 44,
+      "elapsedMs": 123000
+    },
+    {
+      "address": "AK78RTFDo2xhsBqKVBSQqShuBANBqjXnWvaXXHWeoKwm",
+      "run": "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+      "authority": "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+      "phase": "extracted",
+      "banked": 44,
+      "elapsedMs": 126000
+    },
+    {
+      "address": "HNAbsdwBJjk5XcxPd8M8brJwWsSyj4Jwj3hQAEEqDeh8",
+      "run": "5ME4h4cpf61vuqejNNoPz6VcsWHgXUj5kR9MfnyiAMrX",
+      "authority": "BoYm9z6KgY8Hnm61y3vv5BG3uaoJB5J4BeFwtoWgJj2g",
+      "phase": "dead",
+      "banked": 0,
+      "elapsedMs": 29000
+    },
+    {
+      "address": "FetdLx9QXoedYBnyXX5AsR8apnuFpodUqZsLjgutgiNt",
+      "run": "7XVEnvUP1SABFTeHJyMj99dNG2yxgq3doGB4WAB4cNmY",
+      "authority": "FbBHn52afrtr8GXQy8BrfYHwNU21zmCPunpqgfbMe2Nz",
+      "phase": "timedOut",
+      "banked": 0,
+      "elapsedMs": 180000
+    },
+    {
+      "address": "2EAiLGXwtYyhZGs2Rurvw12zQQ7u5rETsdMGBRCRZYt1",
+      "run": "8P5675YUEzcxXBH15JUqqEg7AmcboFaoaptvQNgUuD4m",
+      "authority": "6XjDEpZuv5hsivP9WL72YWQTkx8sJYXthKzFTWvoq9xn",
+      "phase": "timedOut",
+      "banked": 0,
+      "elapsedMs": 180000
+    },
+    {
+      "address": "9CVvK1Mu7F5W8S2r7a5377hKSLyDUZFcNyLu4TDau9VU",
+      "run": "HJ3ftTUbB5HqLumZo8284yVDxSQfjDYPTVA5PVyyTeUP",
+      "authority": "B3r4wbZyb3DcjPCfYdzs8phSGN7jxFHyMYVXFv22y1jX",
+      "phase": "timedOut",
+      "banked": 0,
+      "elapsedMs": 180000
+    }
+  ],
+  "final": {
+    "address": "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+    "state": {
+      "authority": "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+      "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+      "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+      "seed": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "rules": 1,
+      "eventStarts": "6b0d1c34",
+      "eventEnds": "6b1504da",
+      "phase": {
+        "extracted": {}
+      },
+      "x": 13,
+      "y": 8,
+      "chamber": 255,
+      "arenaX": 11,
+      "arenaY": 2,
+      "hp": 80,
+      "opened": 21,
+      "cursed": false,
+      "items": [
+        {
+          "room": 4,
+          "value": 25
+        },
+        {
+          "room": 2,
+          "value": 19
+        }
+      ],
+      "offer": {
+        "room": 255,
+        "value": 0
+      },
+      "rewards": [
+        39,
+        81,
+        19,
+        105,
+        25,
+        212
+      ],
+      "startedAt": "6b0e66c2",
+      "endedAt": "6b0e6740",
+      "lastTick": "6b0e6740",
+      "hazardMs": 39000,
+      "immuneUntilMs": 26000,
+      "lastMoveSecond": "6b0e6737",
+      "movesThisSecond": 4,
+      "challengeRoom": 255,
+      "challengeStarted": "00",
+      "extractStarted": "00",
+      "nonce": "34",
+      "sessionSigner": "11111111111111111111111111111111",
+      "sessionExpires": "00",
+      "banked": 44,
+      "bump": 254
+    },
+    "phase": "extracted",
+    "delegated": false,
+    "receipt": {
+      "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+      "authority": "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+      "run": "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+      "rules": 1,
+      "phase": {
+        "extracted": {}
+      },
+      "banked": 44,
+      "elapsedMs": 126000,
+      "endedAt": "6b0e6740",
+      "opened": 21,
+      "bump": 255
+    }
+  },
+  "idempotentCollection": null,
+  "session": {
+    "token": "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH",
+    "signer": "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3"
+  },
+  "sessionCleanupPending": false,
+  "browserLifecycle": {
+    "player": "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+    "run": "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+    "phase": "Extracted",
+    "openedMask": 21,
+    "banked": 44,
+    "elapsedSeconds": 126,
+    "finalizeSignature": "4rRtNjsehdR2z7QpHaoNedxzZrDTX1mCczactynX48i4jS1ajnxvm7Dv5GYCM9NfBdkjqzRQiuSYF2jYpEnNWUoQ",
+    "receiptSignature": "eGfnzqygMMP1rvgFeiiKpPBzmQHV9v4YeGm3fx7DaZGoV15gngwWrf58yMbomEmgFvHT3yVypY2pgLRybbUGZpW",
+    "receiptCreatedBy": "recovery CLI after browser lost pending-commit view",
+    "manualPhantomObserved": false
+  },
+  "sweepReturnedLamports": 8741450,
+  "remainingGate": "Fresh entry with pre-delegation buffer, browser receipt UI, root-cause rent diagnosis, manual Phantom"
 }

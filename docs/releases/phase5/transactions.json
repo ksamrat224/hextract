@@ -6025,6 +6025,2104 @@
       "feeLamports": 5000,
       "at": "2026-11-30T11:36:02.790Z",
       "slot": 527933020
+    },
+    {
+      "signature": "3tVgPriGcoFFeGovAd9FpGbdGRadJxcqgwqx93WLYFiXVwSi9pfWCdH35KxJbNnWu2raLyyZyTrR3p2fEDFuwHg1",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515283347,
+      "label": "fund",
+      "accounts": [
+        "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "11111111111111111111111111111111"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 15005000,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:16:00.458Z",
+      "slot": 528212478
+    },
+    {
+      "signature": "3PcBdPDr3SbVNQX78rFbHgvkKUagiZTvepnKUUn9GGZduJFgyQyZPSKqP7G62Nw6WnBPVuv5LqS2xjTG9AJLCb2x",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515283493,
+      "label": "browser:session-token",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "4xb4vaRtkNoeZmv2kTZyDoj2z8aZ3j35xcRtx3ZQQP7o",
+        "4bRTCyAMLd4YrnUwZXs8yaYWwpAxvkinxBN6CDm1qTJD",
+        "11111111111111111111111111111111",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 2710400,
+      "feeLamports": 10000,
+      "at": "2026-12-01T06:16:36.067Z",
+      "slot": 528212627
+    },
+    {
+      "signature": "2cN35VkrtVe9gnr22PTCCdiNYaPXoez6MMhpi9vDdsRbgbqxDr8KHNGUf68ddRSTpg1AHLSMiyk2ZYiC9M9FqvrT",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212970416,
+      "label": "browser:authorizeExtraction",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:16:39.829Z",
+      "slot": 1212964448
+    },
+    {
+      "signature": "5BDCUuhUJcQNvYTezDNKw85dUE1SRjn72UvgYAN7k3VVQYZnafz38QBN3DofMbu8v3kBNnNxNqpzrZ7dVdLYCDft",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212971086,
+      "label": "browser:revokeExtraction",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:16:46.524Z",
+      "slot": 1212965096
+    },
+    {
+      "signature": "2pBePXqXSU8WwbjuZL2XDWdtdPAoWAdtsdfKxXLcvAkR4fBKC5S5fZ5tnVnEkjzaCbFnXQ3f5suWmTKj33kYZorY",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515283546,
+      "label": "browser:session-token",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "4bRTCyAMLd4YrnUwZXs8yaYWwpAxvkinxBN6CDm1qTJD",
+        "11111111111111111111111111111111",
+        "KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 5000,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:16:48.549Z",
+      "slot": 528212680
+    },
+    {
+      "signature": "5doZfSV79YBN4BYrqEEQ1Dci6vVpBMdf9iQyZUUwQ65SYzNhw6SpkQcdbZ4PeyhjVxpNuSsbC4P9uwJ6Rxm6Wz58",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515283557,
+      "label": "browser:session-token",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "3EamtVVjVgdjTnTFuY7vB5oxXAe6BbuCNu2EpF7iC6Zh",
+        "FJ81s6WcJSesjy8K1CPeC46iyynZDJXoWKB9tw8fyEor",
+        "11111111111111111111111111111111",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 2710400,
+      "feeLamports": 10000,
+      "at": "2026-12-01T06:16:50.825Z",
+      "slot": 528212690
+    },
+    {
+      "signature": "2zXrtfmGfStKVCbfByuUr3MkDsgXf1ff1iatj7k4dzMKBkXmkZ9giDHGjPZgGxPAG799seoUpittLjGWdVks3AZw",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212971738,
+      "label": "browser:authorizeExtraction",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:16:53.063Z",
+      "slot": 1212965750
+    },
+    {
+      "signature": "4j3YL8fFWQcAseqEXMu88k7ipfvbganBfWR7RwtTaskkKkNn6pv8vXemaqRbQqM2xAyGmBC6UTZfeCua6xiCa3gt",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212981305,
+      "label": "browser:revokeExtraction",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:18:28.728Z",
+      "slot": 1212975333
+    },
+    {
+      "signature": "3NjhCPgMaGGorHhaeWJbuTxuyvpv62gJ3x26Rjh3JYoU2Lmr8uQ4aoZWACzfHmSUBEAQthvZCcLG19pPa6aD5cFh",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515283970,
+      "label": "browser:session-token",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "FJ81s6WcJSesjy8K1CPeC46iyynZDJXoWKB9tw8fyEor",
+        "11111111111111111111111111111111",
+        "KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 5000,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:18:31.358Z",
+      "slot": 528213112
+    },
+    {
+      "signature": "4k5sWGe2BDiTyuQXukdH7wriWXCrF9utVS5UHUZoBNuLQguCBHgAZVarMamJXGE5jABhAAvJogVdbisxM3T6NdfB",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515283986,
+      "label": "browser:session-token",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH",
+        "11111111111111111111111111111111",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 2710400,
+      "feeLamports": 10000,
+      "at": "2026-12-01T06:18:35.338Z",
+      "slot": 528213128
+    },
+    {
+      "signature": "2on7UiHhz3swYmTZkAVxVeJKgGCTEXGrjmNNwVDWgoesK7HvrtjybMh6Zs9QQM7Hsv5tzWvnHLf8Kbv4GLBFpbVi",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212982404,
+      "label": "browser:authorizeExtraction",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:18:39.712Z",
+      "slot": 1212976414
+    },
+    {
+      "signature": "2u3ZMhFiD9Pyvfw9dFqzHoyQkQfMjcNMUExDKoP5hV4znQ4qxc93JAA1fhsXaXnhsYWRPnno1k8rG5B28h3snrnD",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212982655,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:18:42.234Z",
+      "slot": 1212976666
+    },
+    {
+      "signature": "5Yqj4FeBhbmLbncAEViXj5Myfu74isDHCKAXAxJzH4c1BwwyDvyW22jgM7vpFZnR8geo2jjnyC3LStzXFnfjuJkn",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212982851,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:18:44.192Z",
+      "slot": 1212976863
+    },
+    {
+      "signature": "5Kmo1FxStH8jbwcbsqUZhi55KfPtLk1cAukV7my8Ap4ag9iH7huw2BsvAtHnT6Aq6JDrQxXzzquTVYCep9zWXiMV",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212983133,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:18:47.005Z",
+      "slot": 1212977143
+    },
+    {
+      "signature": "Gbni1nGgiLgbVaJivRGFph6xzxzoVYqt7QXv7hz7B4GSFeEUJZbbCRzYZicmjGwA2juyHBqtMXLaD7JsSj96gbP",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212983342,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:18:49.102Z",
+      "slot": 1212977353
+    },
+    {
+      "signature": "2GBJRk7huTpHJry65ZLrbbk7RXqpKTXk8YUqRfwA1gunqW39Q49HHMRsmMbuCyGNaFkpEJhR6UsmF2YnKmbEEzgV",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212983633,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:18:52.087Z",
+      "slot": 1212977651
+    },
+    {
+      "signature": "3inQtQ6z4Rf49Xb5payseRgztvjzJVtCfk8uTVrfcWq58V2aYTdiUaXfjXqtRNYxFi9BzXygZiU4iVqUozMubcSa",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212983924,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:18:54.916Z",
+      "slot": 1212977934
+    },
+    {
+      "signature": "3iVmgzjNHXzTaYcHqg9H9K3oYw2oVNNNy74zS5hxcZ1jfHpYP1ee43tFqsxosXPYR3YTEpVEaKeKMopVSnN65Xqf",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212984221,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:18:57.925Z",
+      "slot": 1212978235
+    },
+    {
+      "signature": "kcxs13HWbXLbEv1gNsejzMNDTw1V6pFXCu31cP4a9rFtwpRCeBWgSHACXisornyJfPNHBL4Z89QbbAieVBVq9TA",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212984488,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:00.556Z",
+      "slot": 1212978498
+    },
+    {
+      "signature": "2oydWN2Qek9kitagJM9HapnoBkpbiJJ41tDVjkB21QJCg7TK8vpswwS3SzwwsPNgRn3YxiCHDFMYrWtc4vVL6Zhz",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212985424,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:09.914Z",
+      "slot": 1212979451
+    },
+    {
+      "signature": "2yYyuRqLy7xSSKTeEVS2yKT5MUWH3MnHBfPVap5jERm1vPLkpS3kSy5fcZhbMkzn3TWNiQFmgRtEwWpghX5oNs4f",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212985729,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:12.984Z",
+      "slot": 1212979741
+    },
+    {
+      "signature": "2yBpAcbd2vTNhTe6nP6kKrT4J7cwVYkhh5LuFE5EEM3eWTZoCczk5GLhFefasTtnwnDBnrdrk5DHBdYpy2jkEimK",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212986026,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:15.946Z",
+      "slot": 1212980037
+    },
+    {
+      "signature": "5jentvTrzAqkJGAgo4jXXt5aBN5VHZBPZT3Azpjc6VAqf4r57afkbFNJbkFAsQj3cawYGftFpkZB7a6jq8Krh4wE",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212986311,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:18.772Z",
+      "slot": 1212980320
+    },
+    {
+      "signature": "3TJTD6ikb23hGdeGBmyAwbdovBTsqPoWGxM77CiXjHpzdh1FGXr1iMLhqnyofXW4HHcRKM95oWvBBruLrzcwDbZR",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212986602,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:21.688Z",
+      "slot": 1212980611
+    },
+    {
+      "signature": "4Q3uDszB2sJ8qBtknzbVjkBX4SNnf6TLBxAz2M7RzkjEvGWKkiPVREtsZ1KecT9F7CTbr7w2TiC8hbUrkDhEu6q4",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212986831,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:23.982Z",
+      "slot": 1212980841
+    },
+    {
+      "signature": "KZsrEvfZDVNttdEARWoo3UHG6hWNj1d28bz26gLNTyfvhLMdNCnk7tSDs6DerLmhjY7UdqTvNobk42VaPm2PNYG",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212987099,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:26.652Z",
+      "slot": 1212981108
+    },
+    {
+      "signature": "5gaN2BNrP4ZPhjDbgoBg4A3sPJ93fhhRSfH5qRZakp5SRrym9u5MbBrxgBM9tAQhpxZHs1NqKWWcADH9wtA65jN9",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212987321,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:28.872Z",
+      "slot": 1212981330
+    },
+    {
+      "signature": "dGGMLXTFh4bJvbJMmdFaStANk41GmEnr4fdurLDuzqdCyRqZyqqwtoXyftYmnQD3XE5BwuAwiSW7qqTfwXrweh6",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212987560,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:31.269Z",
+      "slot": 1212981569
+    },
+    {
+      "signature": "2bvpRTrDEAcVE64xvtyEvx3qLbzrDVy8rEA3iqhmAVDXezjhYa54pDKWVmAbzQVZLeSkoTtV7CfdK3VYttWCcEaz",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212987772,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:33.389Z",
+      "slot": 1212981782
+    },
+    {
+      "signature": "42w4AzjoeBTDKzL53ax1V3CYwunm4fZD4Xh2ik15aWhFvnT73UbSJnaMCv32z9R2QzaQ5J2WxcbaASipkAGD3VgB",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212988074,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:36.401Z",
+      "slot": 1212982083
+    },
+    {
+      "signature": "3r282cfYfxkM9KpgB9g6VKw7HfFtr2rs3vpxgnXYoiNKNKC76qVFucfWdoC6QSrn8dmGrwwiXS8dt2pVwq1gfvvp",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212988380,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:39.468Z",
+      "slot": 1212982390
+    },
+    {
+      "signature": "5ovJE9Mtn35rN2HxqtnP9LzazyJ8sN1N7sPdGrVd7FukyJmDioLJKf1DPapD3KpkShc1Amy9vrhc2NBPxy4aTrxn",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212988655,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:42.213Z",
+      "slot": 1212982664
+    },
+    {
+      "signature": "5S5aziegcdheqyL8eiifTE42fBzw9gGWpt2223kKD9n7ADNfkpk8M78t7oJusrd7rrJZusoX9oezkVV2xrYTV9bE",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212988911,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:44.781Z",
+      "slot": 1212982921
+    },
+    {
+      "signature": "2rbjQcmZeAynkhjRd9ZSJrsdxXg8xjQ1E4BcAXuyA6ZeHxyuHtRxyVX5RAS1hujQXZoYa6ALVBcBtARGH9J9oWu",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212989200,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:47.946Z",
+      "slot": 1212983237
+    },
+    {
+      "signature": "67gCVrcKFenWhHFVkdAYMQq17SZupGCXgQRr5Hfi6RtbSVteEa3maS4mEC9r1aw2jWqSr7HGuXuqo8uTr2vBivWN",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212989452,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:50.187Z",
+      "slot": 1212983461
+    },
+    {
+      "signature": "4KK7nhqYJx3xTPT9uN2w1hU3QpM6rUQ9rcaMHkWLES3dbG7aMS1NBN5FGNZbCeDcS8SWLNEcbuAnMAbBcd5vVMGi",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212989738,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:53.041Z",
+      "slot": 1212983747
+    },
+    {
+      "signature": "PYNXFvojGhuqvGnnddyRbedc7RZMeecJMa1RYXYw1a7WJ8UpEcsiz94kMR5Goz91WK32CU6zK8DekFevkNWETAa",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212990028,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:55.948Z",
+      "slot": 1212984039
+    },
+    {
+      "signature": "4wXVjyFc9HcdtWGJekyZTccyKGJDzJaqnK4uXZ4ywJe38NtnfCqPbeQraB5aUg5Jwuteidg39HbFcQS4e7BBMrco",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212990292,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:19:58.586Z",
+      "slot": 1212984301
+    },
+    {
+      "signature": "vg3AhrvMezcjSVkhbSzyYNLcpXYmPu5HhmHFZLjGaZWSNTzdRYeNg1mcDkLNRFfqM91WxjFbqdCiRzrgU1ARnEx",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212990486,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:00.530Z",
+      "slot": 1212984496
+    },
+    {
+      "signature": "4MiEMHfBvGFRabi31yFpxiXTNdHVZtxqf2qidzPm4h9qdmyUA5yQoo1bPpBa9dvsSv1Aw4sk24fRTbVt9KsT5Xu3",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212990691,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:02.573Z",
+      "slot": 1212984700
+    },
+    {
+      "signature": "44PJHLbzmQDNFdKZZCQpEFE6Zqy7i5P4BXe7F4vsyiE4zgL85SuFT9qPTxjPhGGVnVVmjCn1fXwN4jcaveUEDYZc",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212990987,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:05.537Z",
+      "slot": 1212984996
+    },
+    {
+      "signature": "3kTHPXEHFuMsXAd6DKEvcFmEDJcmDb6h3R1Y1oRfu8jvjy7bUaQQPKU4qV7ccfyaPBEqYqRwoLw7ksNa5qDYeztx",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212991253,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:08.196Z",
+      "slot": 1212985262
+    },
+    {
+      "signature": "46WHGBwZaYX1TgTV342M7masyncyXNRpz9T2yFTynjhcYaqbf1F2osW5Loqoe1cBdhAqGR5MqpeuWEd6QQ5mdDdJ",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212991448,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:10.149Z",
+      "slot": 1212985458
+    },
+    {
+      "signature": "WzYSSQKE1j1VhXgtd2mpg897hdqfGvDXuwLUhMewJ8rjgDe9VT6d4bdZwJAPgWtSpWVKbBp2tPqXj6UsJvnSKQm",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212991724,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:12.913Z",
+      "slot": 1212985735
+    },
+    {
+      "signature": "2dxuHG4NncsXL6SZMSULQk12Q77VhHwYHxsGCfiUboWGwkGRXyFNFjZ86zEusTjRPzwsD61oNt7Yecnihpm5z6kg",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212991930,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:14.964Z",
+      "slot": 1212985939
+    },
+    {
+      "signature": "3ZGB7GRu5znXKEiX81fETtA3RRFt8YmmmGMV8UXduMXnfZhrS7brHpz6WheEbFiYJvh6zUsraY2BNVStHFG5ML5y",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212992124,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:16.903Z",
+      "slot": 1212986133
+    },
+    {
+      "signature": "sHnJTHdaUSqn5y4np6dSAeKMjHXeGgZyRWwUYPo764MG3dFvm2WggjLZL3RBmku1S3413YZm75KZmctZ6dghenq",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212992385,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:19.512Z",
+      "slot": 1212986394
+    },
+    {
+      "signature": "FaxgHJbsdxJQ9XHsiSETQKzmf5gdBjJzQFuG1Nma7eNBwWCjeSWZtUtu573DtTGjbtdAb3H2YLfYMGQy1mqUAYC",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212992626,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:21.927Z",
+      "slot": 1212986635
+    },
+    {
+      "signature": "558AcWHYCtPy3fBGYFBLmPDaMrwJ4VW8kNYtBuKsRD2BEchdcEriSgbdrf8S18Y79ZyNoBwKAgTTzhAhcgsBaBUz",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212992820,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:23.863Z",
+      "slot": 1212986829
+    },
+    {
+      "signature": "3ondBRXN87xxY1ZJPpbunqSsRk7Q2xwgiWZPQYaJF24Neivpeq9fy9wkD9Zp5sCcdB8G4qzwwmi6QFMXrs2mE7Se",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212993114,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:26.809Z",
+      "slot": 1212987124
+    },
+    {
+      "signature": "ZvYwGiidsd3ArsiSsAKojS5CFqC5vEqzjmrdKW4MaRLGwBQVBnn33ASNJx6rM7xhk4jnssp5xgSispRSUU61UHi",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212993332,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:28.999Z",
+      "slot": 1212987344
+    },
+    {
+      "signature": "2pXbVvXFbiE29BTB2LPHSvZTNxaBDdRMtQZDQyyB8HSRSRRdD3afCVTSfUnJSpCsprnMgFAzB3FhwbA81nuDsEDq",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212993611,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:31.778Z",
+      "slot": 1212987620
+    },
+    {
+      "signature": "YnvZNSYETHaYAPZQ48tYZ6bqWeJoX1aLA1kmAGJgLiLrz2f3pXz4QVeRRR8RbXh3nx3ueHqpCc23gZkcZnUXm4f",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212993886,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:34.535Z",
+      "slot": 1212987898
+    },
+    {
+      "signature": "3RRhD66AJNG7EtmSk4qTZ6brMUd7gXS1gd5mhdK6Xw5tY8jazYgreD5LhXsV7A7XQzfn1Jn5c2sYumitTiRuR8Sg",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212994133,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:37.006Z",
+      "slot": 1212988143
+    },
+    {
+      "signature": "4Kws9LSbBVcUDaEJxNk83HY9Jsk4Xs3N5tBTLPw876sdKToowQ1MyVTpCZzjqeFj6i3j6bN72MeSYnqyxHSyq3Rt",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212994416,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:39.825Z",
+      "slot": 1212988425
+    },
+    {
+      "signature": "5NJCpmy5bYQ2D1C4DhM4XEss5YBqWzFzftQHS7Fna4xqxCG2SbbSYR7GxH8uFHT1TDACJ9qTLXoZ9XDG9wkqspnH",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212994677,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:42.432Z",
+      "slot": 1212988686
+    },
+    {
+      "signature": "4y9c9gTYZ9QWkmCPDKZ3v3n47HzxJ5yjdbn6wwS7jLKptsbQ2CjArbW17PjKavVTS7CeA6XvEAEFVkSS9Tk6ovfV",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212995241,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "AXRXKgACmhYSnkj7rjCp5aJ6z37WgeMw9R4SBunDCsx3",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:48.080Z",
+      "slot": 1212989251
+    },
+    {
+      "signature": "4rRtNjsehdR2z7QpHaoNedxzZrDTX1mCczactynX48i4jS1ajnxvm7Dv5GYCM9NfBdkjqzRQiuSYF2jYpEnNWUoQ",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1212995534,
+      "label": "browser:finalizeExtraction",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "MagicContext1111111111111111111111111111111",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "Magic11111111111111111111111111111111111111"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:20:51.018Z",
+      "slot": 1212989545
+    },
+    {
+      "signature": "46ejgwmrtD7zcQvVgF2c4QZkk9M35GakEGaJxGrdtdZc8N7Nh2mr3nnvssyt3jHn5QvDUCvaHZ49B2eYyyhdzkuL",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515284815,
+      "label": "recover:revoke-runtime-session",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 5000,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:21:55.499Z",
+      "slot": 528213961
+    },
+    {
+      "signature": "eGfnzqygMMP1rvgFeiiKpPBzmQHV9v4YeGm3fx7DaZGoV15gngwWrf58yMbomEmgFvHT3yVypY2pgLRybbUGZpW",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515284830,
+      "label": "recover:receipt",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "AK78RTFDo2xhsBqKVBSQqShuBANBqjXnWvaXXHWeoKwm",
+        "11111111111111111111111111111111",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "FZpkXCnz8CLybxYDUaWvjzvHvsV8A5v2CfhPjQB5QbXT"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 648750,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:21:59.056Z",
+      "slot": 528213976
+    },
+    {
+      "signature": "2swhMrq3GKb86MWMbe4joCpD6Dz7T5JTSfL7ghbzdhpHePvAzfc7bUxaXA81YReQoV26EXRrmsFoUBF7hGE82o1R",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515285026,
+      "label": "recover:close-token",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "EtrxPemNWcxhKWJAWoJmANP6HY4vff4r8bytDLdxRtEH",
+        "11111111111111111111111111111111",
+        "KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 5000,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:22:46.338Z",
+      "slot": 528214172
+    },
+    {
+      "signature": "2uyNwzvHNUSbieGz2edgoyiP4K4NZYQBu9jevdfovx9kkvZHvDCQHj2YrEFPbfBp69LNzGogJ2BQYxVFvrf7gsEU",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515285813,
+      "label": "sweep",
+      "accounts": [
+        "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+        "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+        "11111111111111111111111111111111"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 5000,
+      "returnedLamports": 8741450,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:25:58.860Z",
+      "slot": 528214967
+    },
+    {
+      "signature": "3VwHL9Xkgzb9fZaGwUyW2jyRUgUZKvW196weW6x3VU38UzhCR6Wh44motZT4T2dtwRqWThxJY5uY3WB5SrQnSptB",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515288261,
+      "label": "register",
+      "accounts": [
+        "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+        "Dj8SVhrtMQHZK56XczuKpDuJgcijpBvYTQYCWyRso6dL",
+        "11111111111111111111111111111111",
+        "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 525150,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:35:52.377Z",
+      "slot": 528217431
+    },
+    {
+      "signature": "E7s7DTyaB8yCRu6fuo1uAaQt37Mcm5jWPtz53rFkpMvKC1pG8iq15HNaHLmjWsJJ19izibr9MSQsoY2zWFUb9ia",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515288335,
+      "label": "fund",
+      "accounts": [
+        "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "11111111111111111111111111111111"
+      ],
+      "status": "expired",
+      "reservedLamports": 15005000,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:36:09.835Z"
+    },
+    {
+      "signature": "tqWBbPcG1UWwcyagu4BGv1XtTrwpPBmgdSXk5AaUtZqv1x1npC3mHP6nYBhGTrbJqArURh6FZ5ohj7zM3dhXi1S",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515288607,
+      "label": "fund",
+      "accounts": [
+        "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "11111111111111111111111111111111"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 15005000,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:37:16.382Z",
+      "slot": 528217781
+    },
+    {
+      "signature": "4b1JctSYHQy5RkNnEXeTMVszrH9kuAk5RnWJVnUEU3pbPNLV4KtvpxE9CkrsnuP1zCBJN5vpfq3pw5E3ab7nqxKg",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515289306,
+      "label": "browser:createExtraction,delegateExtraction",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "8g9Frrn3LVH9XXk8K36YnVSB1exwYmDYhUPNU4FNmeTK",
+        "Bf2b47fpwiM3iwVjH43tGKEAdXjLGaaD1digjsa4oTor",
+        "BhXswUAY1vWFkXK8xm24yxAkcMV4fXQePPMPVGafmeDk",
+        "Dj8SVhrtMQHZK56XczuKpDuJgcijpBvYTQYCWyRso6dL",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "11111111111111111111111111111111",
+        "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 5583800,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:40:06.109Z",
+      "slot": 528218487
+    },
+    {
+      "signature": "53deT2RtMLy3TM3178PN94hpqgpxaiZR5Ne3JbyzhxaY6Do7ZUiJTPbHDRouogxyPAcRmXjuS6vPjusuj6XJQJ9m",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515289319,
+      "label": "browser:session-token",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "7UzcqAbe3ryaEG11GTLJxt3oYTec762Pc4YYGd9iCWeN",
+        "H5A4osMBWnCvbNFXnmDymFfhSvBWEa6gpAuuSUjHtSW",
+        "11111111111111111111111111111111",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 2710400,
+      "feeLamports": 10000,
+      "at": "2026-12-01T06:40:09.544Z",
+      "slot": 528218500
+    },
+    {
+      "signature": "62Fz65M7skngUegKjqPr1tThGC9PE6QSL5SjAZAHyzUyTLGiH2M2JrLo8MMUSVqSYKks5WsbmdTf125gR4P5MN6G",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213111806,
+      "label": "browser:authorizeExtraction",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:13.730Z",
+      "slot": 1213105843
+    },
+    {
+      "signature": "3y1AkrNafGvDqm2MHC2M2p2zUdN1q8ZDjJ7gur6qY83y7Ch6UqiP2iBcNuDBmAUEnKyQGMB5265twhMmUy4RmuTE",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213112527,
+      "label": "browser:revokeExtraction",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:20.939Z",
+      "slot": 1213106538
+    },
+    {
+      "signature": "2uXWZ2jDivmu23z4EwwSGwejJbVecUTP4QCszC1SfNsKHREMJ5sak9HvDYj3t4QN6PS8fEDB3psqKBxiAPPUaJPD",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515289375,
+      "label": "browser:session-token",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "H5A4osMBWnCvbNFXnmDymFfhSvBWEa6gpAuuSUjHtSW",
+        "11111111111111111111111111111111",
+        "KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 5000,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:40:22.996Z",
+      "slot": 528218556
+    },
+    {
+      "signature": "4n4uF5Ly7ZAqvzcjrCfFNndt1wnuDgdo21Ybg4FMMP2shKxzMYxSHr6sL8EfoN7JJMHM2fnrYgctQxpRwFDvF45n",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515289386,
+      "label": "browser:session-token",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe",
+        "11111111111111111111111111111111",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 2710400,
+      "feeLamports": 10000,
+      "at": "2026-12-01T06:40:25.752Z",
+      "slot": 528218567
+    },
+    {
+      "signature": "23cqX6P6uAhZyFEfeVpnQFV7NB1SZqD3e3TRZn6FNSD69Sm6dPdq38HBSGW985kZoN2LiAnDHJ9xozHcBqJzj9vX",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213113197,
+      "label": "browser:authorizeExtraction",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:27.641Z",
+      "slot": 1213107208
+    },
+    {
+      "signature": "5KitZTrFjnh2DbLE9y4h79Ytiz61zSnRjS77jsXkwHSDw1dL6DD8xo7fKU6bFQKZN5B8PeufSZiZnySd6CHD1jvP",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213113462,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:30.310Z",
+      "slot": 1213107475
+    },
+    {
+      "signature": "2UcMjXd15yYZebtL9UcJDy6mJJ4rhQYyPD9xWx75p4sG7XVjJk3B7WwmDYoHMv1tc3vxWc3PZQazo5fVYcdVV3kW",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213113709,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:32.785Z",
+      "slot": 1213107722
+    },
+    {
+      "signature": "5i1tcoceMLa2Fb1rHWfjvo9FZpFuDCjeKqaS219T7Ag4Gsv12EtSzmx2SCzFhjiAkAJtbcTXFQvQPJD9qCNedtgy",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213113882,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:34.616Z",
+      "slot": 1213107906
+    },
+    {
+      "signature": "2Joof9Datkc9WQBZL4JBfaarsMWoYJyXvcJNoVNkUdnkMP196qJz1tJpnhwij3y9prw66VksWxJ5apukufN6tc6F",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213114087,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:36.563Z",
+      "slot": 1213108100
+    },
+    {
+      "signature": "2gVMggcJXyaK95cFPiA8rG5ub46qWQQsUpFWsGy4M6HRDtAyiMbFgSTsvHmucNScZCUgYKYowS5Qpud8Md81f65N",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213114276,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:38.508Z",
+      "slot": 1213108295
+    },
+    {
+      "signature": "2qVfjLZiueB9UNULk4uTZNmrAcqiBf5rUrBz9n3YjAqQjWi4QEKR6YiDb3VrRw3kEr7BfGM4Mughd4pnbMv7Ty81",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213114564,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:41.327Z",
+      "slot": 1213108577
+    },
+    {
+      "signature": "5e4GSrCAE5QA1tQhwT9Jnzzusy5vcdJoBJVWzhUK3PuG5rXwHWuwC8JFTK7dBzAxp6DwiAZgZueAqi1rRvuzJ3DB",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213114773,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:43.527Z",
+      "slot": 1213108797
+    },
+    {
+      "signature": "2JyqFRQ2k7bz8wpLvE1QeXuNASFXYJBrioHJneLrAMPdFvW2Zfhiy5PXTNQkDKkXrYEdbSxTA92urpVZFfKQ5AE6",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213115040,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:46.194Z",
+      "slot": 1213109063
+    },
+    {
+      "signature": "5WDk8zLiSL3YgFAxriCVzbsVGfbRKLfoPc7dseFpevTeDvFYDRiGV4wTpzPLv38mw4APosNF2xFMKeUNSKQ4W3tL",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213115365,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:49.362Z",
+      "slot": 1213109380
+    },
+    {
+      "signature": "4AVuGrp3mXVhg8y6Bi57qQCUoRxHZn2GKp58uMV5iHJJXYTH6ca5Re5fNpefjthv898rAyQ9qXPtyyDPEiU1Ut9o",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213115555,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:51.242Z",
+      "slot": 1213109568
+    },
+    {
+      "signature": "65LQTk1iS9QY8wTSNtjpyLpaER8ApPfWLPx3f1zvdXoGFyyPNHwGtoD72c2i8CytfjYcPBpJJ4PaNjqJ6v5ywfx6",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213115746,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:53.156Z",
+      "slot": 1213109759
+    },
+    {
+      "signature": "2ATCAQ5CfNGm1yiMVkp7KTX5LsiHvGB9EmhkV156G6K12L4Rsk96gyKjqovT4r6Ku8CRLHyEGzB7MXpD5gQjVyTg",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213116048,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:56.222Z",
+      "slot": 1213110066
+    },
+    {
+      "signature": "3RfFgw2mA4Wv9vPvSxx5mvcqaCgctH9gVBCt5H623hVHB23WTupWnzFywzmJhYUoAcRs1pFasJWZToUFfjQGot9E",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213116310,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:40:58.793Z",
+      "slot": 1213110323
+    },
+    {
+      "signature": "4bnRuGUCDUtjoy7G6RAMowC5my1hWjgYTnNSaGEJYQskDLqLej4Z7TC3k9KxPs37RjcK8hc5buZAZ8MfvssR1fc3",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213116514,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:00.830Z",
+      "slot": 1213110527
+    },
+    {
+      "signature": "5Ja4uueDH3krGUPdiyJCN6Qgmox64sRLSQHXDFLoszibTYFcCNZNaES2wj5EKjuhbDbRm8zAox1qVaeZAbprH9kt",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213116709,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:02.777Z",
+      "slot": 1213110721
+    },
+    {
+      "signature": "3RsLUXQ6V6H7yVnJvZrHfwRJm49VL4iPSKUV6gQUswTMVqnQytouYMww7tPypHjFnUk4djmcX9ttyBoznCj7UT6g",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213116905,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:04.738Z",
+      "slot": 1213110918
+    },
+    {
+      "signature": "4SX8fsgzQfxDiUC1KtGXvNo5Gbmb98BjhMtyykW2hs5znxctdwb5jqDAneyHa7rZNtX5Uge2Dv11suhWXcAvo2gu",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213117165,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:07.346Z",
+      "slot": 1213111178
+    },
+    {
+      "signature": "4RUhn1dkbLV1quiGLqaZZdbsFaVKfaL3gsuhwScRvhaqBNne8fdJsznMiLpqsP4qSQ8F5dkyLvqnjWe1KUmXm6L9",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213117366,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:09.358Z",
+      "slot": 1213111380
+    },
+    {
+      "signature": "mnZouR2yW4usdZWzeFxnboLKhFvNh7o9ZvPR2aPTsbNnmqmnJQC9nUoj5dsEQejzDDHSw4eqLPu3p7t4pMgGdin",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213117657,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:12.299Z",
+      "slot": 1213111674
+    },
+    {
+      "signature": "3WvpVLc464TjYFrpzRbCPZLnTpAQL2rwvq5h39SKNWEDLQPqQ3b2sZr8MPB95U71jiuvaVfxaF28urmkpM9STRoU",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213117851,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:14.248Z",
+      "slot": 1213111869
+    },
+    {
+      "signature": "nyXgiMMuWav12basQfe4YLYM4wY5ohHWzC6sQ3zakWq3qqzsGEPQ4rmRGvBSemKefXvTmmjdCbPanCtKE8uHqNe",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213118050,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:16.191Z",
+      "slot": 1213112063
+    },
+    {
+      "signature": "2T2xdRjBsAssLdJ9U7rZm97hUBLmsPNA9hiqG2fsACMAoJxRZakf1vyDtQGiEzS7Jxc5iZ6BQp82WDzFn3ooZQF4",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213118313,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:18.821Z",
+      "slot": 1213112326
+    },
+    {
+      "signature": "2oWfNnXDBdzEMMr5E8MNvbtmBmftLLM8BhWDx7ZfCtJzYDpEADvnj6pjfuD4LF62um4WnscpYL7vb6XW6JQqvqXN",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213118551,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:21.200Z",
+      "slot": 1213112564
+    },
+    {
+      "signature": "2MH2UYDPXjmeqog1oPpJexyJXbfRfZrSYVPRfxViuq3XE35syTY6ASLVRpof9iXscj4ReL2A2ij4eZu2GTXyr5W3",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213118757,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:23.262Z",
+      "slot": 1213112770
+    },
+    {
+      "signature": "ivNNy2ui4hxPCwTPSmF5BWqdEKyPN4Y4ufwxBEFjjbR4UUg4Y8roVP8vNFavioak1LFSY4d734zFzoRdR3hKCXS",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213119033,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:26.021Z",
+      "slot": 1213113047
+    },
+    {
+      "signature": "5N4mT9KQPuZpFKY9hMisVtTEsJ6A9j5XgSTmg8RLAaKcjWXZ5QqYgWewymn9BknpHjSM56z7BjfLkcJr1ef1CZSk",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213119238,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:28.173Z",
+      "slot": 1213113261
+    },
+    {
+      "signature": "5uLW7h8zQV9fPKFRP97QsDqHJ2iEeVW9URQERymmJYcZV3nDTP1qJJzAxChsiCY2d9KZdkfSrcqjxFm1CDiACCJz",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213119495,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:30.732Z",
+      "slot": 1213113517
+    },
+    {
+      "signature": "3788SStuB2L9jNaLEuo2FgrtcJKo7diEBt6TZAnxhBygii7Cz8RqgoSVpSpF7iAkTJS5BNqAyexnBKnKYRiv64Qt",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213119706,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:32.756Z",
+      "slot": 1213113719
+    },
+    {
+      "signature": "3RtUaRGrZKo4dBDkopgiAPRQ4sDefByMPBuENYcGzpzsPwmzN1cSCQULYU1K9VFmGikaSdEmsTRXb5UDpsVRMLQB",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213119988,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:35.574Z",
+      "slot": 1213114001
+    },
+    {
+      "signature": "3jLaHuF4THQFPXpYDDikJTUota8MXkRgTBpGj98TPrwNAjRwixwhBKxWtE6t6uYYkW6XRKXxE6C56iTwomDRXwtn",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213120190,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:37.594Z",
+      "slot": 1213114203
+    },
+    {
+      "signature": "5PcXqGx537c9oAzLee1Qo1K1S2Nr7qK8Z2j8PAvfF1WxsQQbDbq3SxLSmvpFXF5Q6CYY5XC4rdurP6TyDqbybCiU",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213120450,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:40.255Z",
+      "slot": 1213114469
+    },
+    {
+      "signature": "29WKf5LsDEsXxep8s8XAzsCxxDycQvidZorxJPver8n8jpESUrZ55tpT38QufmePnMyfKZpKvotjom31qPUg6m6Y",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213120651,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:42.206Z",
+      "slot": 1213114664
+    },
+    {
+      "signature": "6rub28x5pUmFnDmgQ1ApCW8zaV99R7XJJtA8LiydoC9XTUkmpMuZaGsH6m7noF4fidj2yBqMaZGgMJkWnPxrw4b",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213120856,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:44.249Z",
+      "slot": 1213114869
+    },
+    {
+      "signature": "3PG5t9yhxAGKSuXswSe6pmbFJPLuHaDUQmuJ78bAGymmTJQk4bdTE6bV9qGT7NfJ2HuN9kdgUqau3wQEWVWwcQnW",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213121129,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:46.985Z",
+      "slot": 1213115142
+    },
+    {
+      "signature": "4pToNQTSsMs6L9931fXCetYKwW4zhnFtWsmuFgQPBCVSqjZqfCgtvu3YJRxQwSfoQBwfjUX8Z746tXVAVQDM5FTG",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213121333,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:49.024Z",
+      "slot": 1213115346
+    },
+    {
+      "signature": "5bbAcQAPKZ7Tdc2g6AzPJr1AnhktQKAA3bj9q95U2Gig9Un1uGZBjeUKQ55RzJbMseJZqJTh6GxfXV6QYfdFAEBb",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213121598,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:51.674Z",
+      "slot": 1213115611
+    },
+    {
+      "signature": "2Am1YjshgRpxzkKrC2u23ouKGBQ6yEB4brzwvG87ECoxJ23vcziZSHfUFA4H2girscFHJXDGq1Lhv1rzxXia6MyF",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213121826,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:53.955Z",
+      "slot": 1213115839
+    },
+    {
+      "signature": "2cHJVFRPnJBK6U1AjVB9j828nHCMCd5UL5PW8CkRMREzjtW6YJPqajRDxGrPCSQpTMX1uX4ku9UVg9t2mt1MAAFw",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213122027,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:55.988Z",
+      "slot": 1213116043
+    },
+    {
+      "signature": "4AGBSezjD8993DrSgE4tEXUh93rVN1pqM39vwXQu1Fh3c4o51gRDP4pEXMBiygtou9EhDZb1VR1fuH2PyQSTpYnU",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213122260,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:41:58.289Z",
+      "slot": 1213116273
+    },
+    {
+      "signature": "2dyd7ncJQFL2SWrhaHWchUycjEFvxRM1n6P9j2nsBFz7nncTicet2kTCzmeciPT7ExYvSNh33kwbdZCMHshh1Yp7",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213122509,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:42:00.785Z",
+      "slot": 1213116522
+    },
+    {
+      "signature": "35dsnimMuJnKs1x2aZFfzNbfESkhz8QPSKNCDXqomr6QhiGNB3rGqQDHtk3jmg6rFQHcd3gciMPFVCErxdFWbTv2",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213122714,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:42:02.831Z",
+      "slot": 1213116727
+    },
+    {
+      "signature": "2G6e4fG58xP5KRX9fEv17yNUwALcUjHwoMXey2Y8D6D7DzQoPzta2Cc47wu6TZQp2WWxg8GwaarH6ZTbqR14qDCb",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213122971,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:42:05.407Z",
+      "slot": 1213116985
+    },
+    {
+      "signature": "4SyPicRwqGA2FNcxQ5BDx2bPEFKVaVp6LFzZEdFRxMUN1S4NLoRAgJE6Y36xY9bEh2bWDMWMMnExSYxQ54ro7e8G",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213123176,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:42:07.493Z",
+      "slot": 1213117193
+    },
+    {
+      "signature": "3MZeqRQC8XtyFa47dyoH442PRG8sdLGmaRjXArKUAfAmgWKcNZsjzkT2jnz7x55JgViDhb46T9ika5i1RgPjcMCd",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213123365,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:42:09.337Z",
+      "slot": 1213117378
+    },
+    {
+      "signature": "3o6emMBtWnYuQo2WdnszqsgShb5dNCZtgjbmS38nmyUnCgzcfjT2csqePo5798jWSUMUpCVVgYu2c5VwgxejbKAe",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213123539,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:42:11.086Z",
+      "slot": 1213117553
+    },
+    {
+      "signature": "29gbAm6Uef9xXWGBmSHTHYMZVoTCazJ3K3jEQp8YQ1bcKtUPnV3KJjn8cRF3USbJCZKJodshLvXGjMuWaBWyZd2P",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213124071,
+      "label": "browser:extractionAction",
+      "accounts": [
+        "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:42:16.418Z",
+      "slot": 1213118086
+    },
+    {
+      "signature": "5aTkBA9QAFSEQSRtUmVjWVq6wNJ57KoxE7MQsSFcFsmdLyX6DoaiZHiqc5sRMsNmvpVnsD2kf7hePQNjiywhVJxC",
+      "endpoint": "https://devnet-as.magicblock.app/",
+      "lastValidBlockHeight": 1213124360,
+      "label": "browser:finalizeExtraction",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "MagicContext1111111111111111111111111111111",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "Magic11111111111111111111111111111111111111"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 0,
+      "feeLamports": 0,
+      "at": "2026-12-01T06:42:19.269Z",
+      "slot": 1213118371
+    },
+    {
+      "signature": "rN93wFQZjazqiuSZKfsog9SiA87dTyKS2C29GNjoXgbELviV1XAGhc3owcNpFtPUSHau5CLj4o3FLoaS75x8FcM",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515289871,
+      "label": "browser:settleExtraction",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "AvqPsKFvspaVHLKnz3wNk5C9gC7fGNnPUWShedutqufn",
+        "11111111111111111111111111111111",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 648750,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:42:22.699Z",
+      "slot": 528219052
+    },
+    {
+      "signature": "25jTY3sEAqNe6fVd1htxSHp9RvKu6dTvXZCqAew9vr9njmAPJ1vtSpvdRXFu5eNWmCiTUU8Sx3tvab8jtQ7eW53m",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515289884,
+      "label": "browser:revokeExtraction",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "GxsYutCvRDpWTfrZCRskHoU4JcdPXKW8iMeTEd9qN3s5",
+        "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 5000,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:42:25.979Z",
+      "slot": 528219066
+    },
+    {
+      "signature": "tTRRKBQwUuoGEjagjYwYHTzMcLERg85ChHSoWKqg2Jth6hC6Ueph2eLGJikqhqzfqN9KEETkPzg2dbyyyCjKHZt",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515289896,
+      "label": "browser:session-token",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe",
+        "11111111111111111111111111111111",
+        "KeyspM2ssCJbqUhQ4k7sveSiY4WjnYsrXkC8oDbwde5"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 5000,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:42:28.849Z",
+      "slot": 528219077
+    },
+    {
+      "signature": "4ZEoNCr3e7QX2F1eF3jp2yYsANQDmtd5s9dYMSzSVviLoCajRbZk5n1YUwAsYziGo1piZvgfwfKrQkDUo4BVE1dS",
+      "endpoint": "https://rpc.magicblock.app/devnet",
+      "lastValidBlockHeight": 515289996,
+      "label": "sweep",
+      "accounts": [
+        "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+        "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+        "11111111111111111111111111111111"
+      ],
+      "status": "confirmed",
+      "reservedLamports": 5000,
+      "returnedLamports": 5172650,
+      "feeLamports": 5000,
+      "at": "2026-12-01T06:42:52.562Z",
+      "slot": 528219177
     }
   ]
 }

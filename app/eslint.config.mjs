@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     ".next-practice-tests/**",
     ".next-quest-tests/**",
     ".next-live-hunts/**",
+    ".next-phase5-candidate/**",
     "test-results/**",
     "playwright-report/**",
     "out/**",

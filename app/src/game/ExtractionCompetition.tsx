@@ -52,6 +52,7 @@ import { ROOMS, EXTRACTION_PORTAL } from "./extraction-rules";
 import { CHAMBERS } from "./extraction-chambers";
 import { SLIME_PATH, SPIKE_TILE } from "./extraction-hazards";
 import { formatDuration } from "./ExtractionRecords";
+import { appendCompetitionMove, MAX_COMPETITION_MOVE_BATCH } from "./extraction-competition-movement";
 
 type PublicSession = { token: string; signer: string; expiresAt: number };
 const short = (key: PublicKey) =>
@@ -87,6 +88,9 @@ function CompetitionRuntime() {
     [session, setSession] = useState<GameSession>(),
     [metadata, setMetadata] = useState<PublicSession | null>(null);
   const refreshCount = useRef(0);
+  const queuedMove = useRef<{ context: string; path: Direction[] } | null>(null);
+  const moveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const moveContext = useRef("");
   const lock = useRef(false),
     identity = wallet?.publicKey.toBase58() ?? "",
     context = useRef(identity);
@@ -213,7 +217,7 @@ function CompetitionRuntime() {
       const commitKey = extractionStorageKey(config.event, wallet.publicKey, "commit", PROGRAM_ID);
       const savedCommit = localStorage.getItem(commitKey);
       if (savedCommit && current && !current.delegated) localStorage.removeItem(commitKey);
-      setCommitPending(!!savedCommit && !!current?.delegated);
+      setCommitPending(!!savedCommit && (!current || current.delegated));
       setRegistration(entry);
       setEvent(e);
       setSnapshot(current);
@@ -282,7 +286,7 @@ function CompetitionRuntime() {
     return () => clearInterval(tick);
   }, []);
   useEffect(() => {
-    if (!snapshot?.delegated) return;
+    if (!snapshot?.delegated && !commitPending) return;
     const timer = setInterval(() => {
       if (!lock.current)
         void refreshActiveRun().catch((e) => {
@@ -290,9 +294,12 @@ function CompetitionRuntime() {
         });
     }, 1500);
     return () => clearInterval(timer);
-  }, [snapshot?.delegated, refreshActiveRun, identity]);
+  }, [snapshot?.delegated, commitPending, refreshActiveRun, identity]);
   const work = async (fn: () => Promise<unknown>, success: string, activeAction = false) => {
     if (lock.current || !wallet) return;
+    if (moveTimer.current) clearTimeout(moveTimer.current);
+    moveTimer.current = null;
+    queuedMove.current = null;
     const address = identity;
     lock.current = true;
     setBusy(true);
@@ -456,12 +463,38 @@ function CompetitionRuntime() {
     session.expiresAt * 1000 > now &&
     !!state?.sessionSigner.equals(session.signer.publicKey);
   const disabled = busy || uncertain || !canSign;
+  const movementIdentity = `${identity}:${snapshot?.address.toBase58() ?? ""}:${state?.nonce.toString() ?? ""}:${snapshot?.endpoint ?? ""}`;
+  useEffect(() => {
+    moveContext.current = movementIdentity;
+    return () => {
+      moveContext.current = "";
+      if (moveTimer.current) clearTimeout(moveTimer.current);
+      moveTimer.current = null;
+      queuedMove.current = null;
+    };
+  }, [movementIdentity]);
+  const flushMove = () => {
+    const pending = queuedMove.current;
+    queuedMove.current = null;
+    if (moveTimer.current) clearTimeout(moveTimer.current);
+    moveTimer.current = null;
+    if (pending?.context !== moveContext.current || disabled || lock.current || !active || document.querySelector("dialog[open]")) return;
+    void send({ move: { path: pending.path } });
+  };
   const move = (direction: Direction) => {
-    if (!disabled && !document.querySelector("dialog[open]") && active)
-      void send({ move: { path: [direction] } });
+    if (disabled || lock.current || !active || !state || document.querySelector("dialog[open]")) return;
+    const current = queuedMove.current?.context === movementIdentity ? queuedMove.current.path : [];
+    const path = appendCompetitionMove(state.x, state.y, state.chamber, current, direction);
+    if (path.length === current.length) return;
+    queuedMove.current = { context: movementIdentity, path };
+    setMessage(`Walking ${path.length} ${path.length === 1 ? "tile" : "tiles"}…`);
+    if (moveTimer.current) clearTimeout(moveTimer.current);
+    moveTimer.current = path.length === MAX_COMPETITION_MOVE_BATCH ? null : setTimeout(flushMove, 160);
+    if (path.length === MAX_COMPETITION_MOVE_BATCH) flushMove();
   };
   const interact = () => {
     if (disabled || !active || document.querySelector("dialog[open]")) return;
+    if (queuedMove.current) { flushMove(); return; }
     if (atReturn) void send({ leave: {} });
     else if (atObject || state?.offer.room !== 255)
       encounter.current?.showModal();
@@ -535,6 +568,7 @@ function CompetitionRuntime() {
       openMenu();
       return;
     }
+    if (stage === "commitPending" || stage === "delegation") { void recover(); return; }
     if (!snapshot) {
       if (registration !== "registered") {
         openMenu();
@@ -545,7 +579,6 @@ function CompetitionRuntime() {
       }, "Entry prepared. Recover until its ER route is available.");
       return;
     }
-    if (stage === "commitPending" || stage === "delegation") { void recover(); return; }
     if (terminal) {
       if (snapshot.receipt) {
         openMenu("results");

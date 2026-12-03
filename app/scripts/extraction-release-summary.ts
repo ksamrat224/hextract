@@ -26,8 +26,8 @@ async function main() {
   const runs = files.map(file => {
     const value = JSON.parse(readFileSync(resolve(directory, file), "utf8")) as Record<string, unknown>;
     const final = value.final as Record<string, unknown> | undefined;
-    const receipt = final?.receipt as Record<string, unknown> | undefined;
-    return { player: value.player, tag: value.tag, scenario: value.scenario, status: value.status ?? null, phase: final?.phase ?? null, receipt: receipt ? { banked: receipt.banked, elapsedMs: receipt.elapsedMs, opened: receipt.opened } : null };
+    const receipt = (final?.receipt ?? value.receipt) as Record<string, unknown> | undefined;
+    return { player: value.player, tag: value.tag, scenario: value.scenario, status: value.status ?? null, phase: final?.phase ?? receipt?.phase ?? null, receipt: receipt ? { banked: receipt.banked, elapsedMs: receipt.elapsedMs, opened: receipt.opened ?? receipt.openedMask } : null };
   });
   const notesPath = resolve(directory, "observations.jsonl");
   const approvalCounts: Record<string, { automatedApprovals: number; rejected: number }> = {};

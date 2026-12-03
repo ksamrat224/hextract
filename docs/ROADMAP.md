@@ -1,6 +1,6 @@
 # Hextract — Current roadmap
 
-Updated Nov 30, 2026. Current loop: stake once → explore six guardians → open three distinct quests → collect once. All credits are fictional and have no cash value.
+Updated Dec 3, 2026. Current hunt loop: stake once → explore six guardians → open three distinct quests → collect once. All credits are fictional and have no cash value.
 
 ## Extraction practice prototype
 
@@ -8,7 +8,9 @@ A separate, local-only extraction mode adds six separate walkable chambers with 
 
 ## Onchain extraction candidate
 
-Phase 4B now has an isolated, disabled-by-default MagicBlock competition candidate: organizer registration, program-validated extraction actions, sessions, committed receipts and a receipt-derived shared leaderboard. It is deployed on devnet and an existing-authority ER-to-base smoke lifecycle passed; fresh-wallet, broader live recovery and manual Phantom checks remain pending. Chain-second timing and hazard policies differ explicitly from local practice. See [architecture and release gates](EXTRACTION_ONCHAIN.md). The compatible program upgrade preserves hunt interfaces and reservations; normal feature flags remain unchanged.
+Phase 4B has an isolated, disabled-by-default MagicBlock competition candidate: organizer registration, program-validated extraction actions, sessions, committed receipts and a receipt-derived shared leaderboard. The compatible program is deployed on devnet and the Phase 5 fresh-wallet automated lifecycle passed. Manual Phantom checks remain pending. Chain-second timing and hazard policies differ explicitly from local practice. See [architecture and release gates](EXTRACTION_ONCHAIN.md). The program preserves hunt interfaces and reservations; normal feature flags remain unchanged.
+
+Phase 5 engineering candidate passed a fresh-wallet browser run: buffered delegation, three rooms, 106-chain-second extraction, original-signature recovery and one browser-created 44-gold base receipt. Its [isolated Vercel Preview](https://hextract-60e2kigjt-samratkarki225-1939s-projects.vercel.app/extraction/competition) is live behind Vercel sign-in protection. The earlier ER synchronization delay is not conclusively explained; manual Phantom acceptance is still required, so normal activation remains NO-GO. The [remaining-work plan](EXTRACTION_REMAINING_WORK_PLAN.md) covers those gates, independent hunt V6 activation, a separate unranked Phase 6 VRF mode and Phase 7 polish.
 
 ## Implemented
 

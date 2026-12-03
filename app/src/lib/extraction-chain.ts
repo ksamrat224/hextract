@@ -23,6 +23,16 @@ import { assertExtractionSchedule, extractionStorageKey } from "./extraction-rec
 import { ROOMS, type Item } from "../game/extraction-rules";
 
 export const COMPETITION_RULES = 1;
+// The routed ER accepted an earlier 292-byte run at this funding level. A later
+// base-rent-minimum account was repeatedly rejected during ER cloning. Fund the
+// run before delegation so the delegation snapshot contains the buffer.
+export const EXTRACTION_RUN_SPACE = 292;
+export const EXTRACTION_DELEGATION_RENT_FLOOR = 2_133_600;
+export function extractionRentBuffer(baseMinimum: number) {
+  if (!Number.isSafeInteger(baseMinimum) || baseMinimum <= 0)
+    throw new Error("Cannot verify extraction run rent before delegation");
+  return Math.max(0, EXTRACTION_DELEGATION_RENT_FLOOR - baseMinimum);
+}
 export const competitionEnabled =
   process.env.NEXT_PUBLIC_EXTRACTION_COMPETITION_ENABLED === "true" &&
   process.env.NEXT_PUBLIC_NETWORK === "devnet" &&
@@ -255,6 +265,10 @@ export async function buildCompetitionPreparation(
       "An entry already exists; recover it instead of starting again"
     );
   const p = program(base, wallet);
+  const baseMinimum = await rpcDeadline(
+    base.getMinimumBalanceForRentExemption(EXTRACTION_RUN_SPACE, "confirmed")
+  );
+  const rentBuffer = extractionRentBuffer(baseMinimum);
   const transaction = new Transaction().add(
     await p.methods
       .createExtraction()
@@ -267,6 +281,12 @@ export async function buildCompetitionPreparation(
       })
       .instruction()
   );
+  if (rentBuffer)
+    transaction.add(SystemProgram.transfer({
+      fromPubkey: wallet.publicKey,
+      toPubkey: address,
+      lamports: rentBuffer,
+    }));
   transaction.add(
     await p.methods
       .delegateExtraction(event)
@@ -310,6 +330,26 @@ export async function competitionAction(
     throw new Error(
       "Run is not delegated; reconcile before sending gameplay actions"
     );
+  if (
+    "move" in command &&
+    snapshot.state.movesThisSecond + command.move.path.length > 4
+  ) {
+    let nextWindow = false;
+    for (let attempt = 0; attempt < 12; attempt++) {
+      guard();
+      const slot = await rpcDeadline(route.connection.getSlot("confirmed"));
+      const chainSecond = await rpcDeadline(route.connection.getBlockTime(slot));
+      if (chainSecond === null)
+        throw new Error("Cannot confirm the ER movement clock; recover before moving");
+      if (chainSecond > snapshot.state.lastMoveSecond.toNumber()) {
+        nextWindow = true;
+        break;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+    if (!nextWindow)
+      throw new Error("The next movement window is not confirmed yet; recover before moving");
+  }
   const tx = await program(route.connection, wallet)
     .methods.extractionAction(
       snapshot.state.event,

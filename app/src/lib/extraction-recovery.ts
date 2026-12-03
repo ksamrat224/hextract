@@ -12,6 +12,9 @@ export function extractionStage(input: {
   if (input.uncertain) return "recovery";
   const s = input.snapshot;
   if (s?.receipt) return "confirmed";
+  // The ER may stop serving the account before base ownership is restored.
+  // Keep the signed commit in recovery instead of offering a new entry.
+  if (!s && input.commitPending) return "commitPending";
   if (!s) return input.registered ? "preparation" : "registration";
   if (["extracted", "dead", "timedOut"].includes(s.phase))
     return !s.delegated ? "receipt" : input.commitPending ? "commitPending" : "commit";

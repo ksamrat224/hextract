@@ -11,6 +11,7 @@ const snapshot = (phase: string, delegated: boolean, receipt = false) => ({ phas
 test("recovery stage keeps accepted commits separate from receipts and gameplay", () => {
   const base = { registered: true, canSign: true, uncertain: false, commitPending: false };
   expect(extractionStage({ ...base, snapshot: null })).toBe("preparation");
+  expect(extractionStage({ ...base, snapshot: null, registered: false, commitPending: true })).toBe("commitPending");
   expect(extractionStage({ ...base, snapshot: snapshot("prepared", false) })).toBe("delegation");
   expect(extractionStage({ ...base, snapshot: snapshot("active", true), canSign: false })).toBe("authorization");
   expect(extractionStage({ ...base, snapshot: snapshot("extracted", true), commitPending: true })).toBe("commitPending");

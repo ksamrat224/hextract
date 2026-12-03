@@ -1,12 +1,12 @@
 {
-  "capturedAt": "2026-11-30T11:37:31.723Z",
+  "capturedAt": "2026-12-01T06:47:08.547Z",
   "cluster": "devnet",
   "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
   "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
-  "budgetLimitLamports": 280000000,
-  "conservativeReservedLamports": 253326670,
-  "returnedLiquidLamports": 84459380,
-  "actualConfirmedBaseFeesLamports": 350000,
+  "budgetLimitLamports": 320000000,
+  "conservativeReservedLamports": 319345120,
+  "returnedLiquidLamports": 98373480,
+  "actualConfirmedBaseFeesLamports": 475000,
   "baseFeeUnavailableSignatures": [],
   "erFees": "ER RPC transaction metadata is not included in the base fee total; journal feeLamports is the preflight estimate.",
   "pending": [],
@@ -14,6 +14,11 @@
     {
       "signature": "jvj5YTY2taK5EqTdtW5v16JEnTftHmooXxCUpFhQPT6gXPNyPYezm7srArbnVE8Wro6c3ncwTxamdu2G3AW35fa",
       "label": "register",
+      "status": "expired"
+    },
+    {
+      "signature": "E7s7DTyaB8yCRu6fuo1uAaQt37Mcm5jWPtz53rFkpMvKC1pG8iq15HNaHLmjWsJJ19izibr9MSQsoY2zWFUb9ia",
+      "label": "fund",
       "status": "expired"
     }
   ],
@@ -66,9 +71,13 @@
       "player": "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
       "tag": "phase5-browser-refresh",
       "scenario": "fresh-wallet-browser",
-      "status": "awaiting-er-propagation",
-      "phase": null,
-      "receipt": null
+      "status": "settled",
+      "phase": "extracted",
+      "receipt": {
+        "banked": 44,
+        "elapsedMs": 126000,
+        "opened": 21
+      }
     },
     {
       "player": "DRW2J9rHriDcz2rmuruD4VZBYybFmdf56A8GRBnsXL6m",
@@ -105,6 +114,18 @@
         "elapsedMs": 180000,
         "opened": 5
       }
+    },
+    {
+      "player": "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+      "tag": "phase5-buffered-1",
+      "scenario": "verify",
+      "status": "settled",
+      "phase": null,
+      "receipt": {
+        "banked": 44,
+        "elapsedMs": 106000,
+        "opened": 21
+      }
     }
   ],
   "approvalCounts": {
@@ -121,8 +142,12 @@
       "rejected": 3
     },
     "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw": {
-      "automatedApprovals": 2,
-      "rejected": 1
+      "automatedApprovals": 16,
+      "rejected": 4
+    },
+    "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B": {
+      "automatedApprovals": 14,
+      "rejected": 3
     }
   },
   "manualPhantom": "pending; automated Wallet Standard counts are not Phantom popup counts"

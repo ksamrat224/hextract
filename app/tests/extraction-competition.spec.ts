@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { BN, Program, type Idl, type AnchorProvider } from "@coral-xyz/anchor";
-import { Connection, Keypair, PublicKey } from "@solana/web3.js";
+import { Connection, Keypair, PublicKey, SystemInstruction, SystemProgram } from "@solana/web3.js";
 import idl from "../src/lib/loot_or_lose.json";
 import { base, program } from "../src/lib/chain";
 import { BorshInstructionCoder } from "@coral-xyz/anchor";
@@ -16,6 +16,8 @@ import {
   compareCompetitionScores,
   readCompetitionScores,
   buildCompetitionPreparation,
+  extractionRentBuffer,
+  EXTRACTION_DELEGATION_RENT_FLOOR,
   encodeCompetitionCommand,
   type CompetitionRun,
   type CompetitionReceipt,
@@ -293,15 +295,22 @@ for (const size of [
     ).toBe(true);
     expect(signed).toBe(0);
   });
-test("combined extraction preparation has create then delegation and fits a packet", async () => {
+test("combined extraction preparation funds the run before delegation and fits a packet", async () => {
   const original = base.getAccountInfo;
+  const originalRent = base.getMinimumBalanceForRentExemption;
   base.getAccountInfo = async () => null;
+  base.getMinimumBalanceForRentExemption = async () => 1_081_500;
   try {
     const transaction = await buildCompetitionPreparation(wallet, address);
     const coder = new BorshInstructionCoder(idl as Idl);
     expect(
       transaction.instructions.map((ix) => coder.decode(ix.data)?.name)
-    ).toEqual(["create_extraction", "delegate_extraction"]);
+    ).toEqual(["create_extraction", undefined, "delegate_extraction"]);
+    expect(transaction.instructions[1].programId.equals(SystemProgram.programId)).toBe(true);
+    const transfer = SystemInstruction.decodeTransfer(transaction.instructions[1]);
+    expect(transfer.fromPubkey.equals(authority)).toBe(true);
+    expect(transfer.toPubkey.equals(runAddress)).toBe(true);
+    expect(Number(transfer.lamports)).toBe(1_052_100);
     transaction.feePayer = authority;
     transaction.recentBlockhash = PublicKey.default.toBase58();
     expect(
@@ -316,7 +325,13 @@ test("combined extraction preparation has create then delegation and fits a pack
     );
   } finally {
     base.getAccountInfo = original;
+    base.getMinimumBalanceForRentExemption = originalRent;
   }
+});
+test("rent buffer is bounded by the observed ER funding floor", () => {
+  expect(extractionRentBuffer(EXTRACTION_DELEGATION_RENT_FLOOR)).toBe(0);
+  expect(extractionRentBuffer(EXTRACTION_DELEGATION_RENT_FLOOR + 1)).toBe(0);
+  expect(() => extractionRentBuffer(0)).toThrow("Cannot verify");
 });
 
 async function candidate(

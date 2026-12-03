@@ -1,6 +1,6 @@
 # Phase 4B — MagicBlock extraction candidate
 
-Status: **deployed to devnet; Phase 5 candidate is NO-GO for normal activation**. Separate three-room ER/base receipt runs passed, but two fresh-wallet browser runs timed out before completing three rooms under current controls. A later finalized delegation is still missing from its routed ER: account synchronization fails with `InsufficientFundsForRent` against the original delegation snapshot, and a base-layer top-up did not repair it. Manual Phantom acceptance remains pending. See [Phase 5 evidence and checklist](EXTRACTION_PHASE5.md). The user chose MagicBlock/onchain authority before a backend. No database or score-submission API is needed for this candidate: Solana receipt accounts are the source of shared results. Phase 4A browser records remain separate and editable.
+Status: **deployed to devnet; Phase 5 candidate remains NO-GO for normal activation**. A fresh registered wallet subsequently passed the full browser lifecycle with buffered delegation, three chambers, inventory replacement, 106-chain-second extraction, exact-signature finalize recovery and one browser-created 44-gold base receipt. Earlier browser timeouts and an ER synchronization failure remain in the evidence; the synchronization delay is not conclusively explained. Manual Phantom acceptance is pending. See [Phase 5 evidence and checklist](EXTRACTION_PHASE5.md). The user chose MagicBlock/onchain authority before a backend. No database or score-submission API is needed for this candidate: Solana receipt accounts are the source of shared results. Phase 4A browser records remain separate and editable.
 
 ## Architecture and trust
 
@@ -72,15 +72,15 @@ NEXT_PUBLIC_NETWORK=devnet npm run verify:devnet-extraction -- --expect-rules=1 
 
 Use `--stage=er` while delegated after a gameplay update to verify routing, base/ER ownership and matching program bytes; use `--stage=settled` after receipt creation to recompute the final result. The two stages cannot substitute for one another. It verifies deployed base bytes against the local ELF and recomputes the settled receipt; it never loads private keys, signs or submits. An active run is not a passed receipt check. Capture ER program bytes and transaction history **while delegated** as separate evidence; a base receipt alone cannot prove the run used the ER rather than base transactions.
 
-### Live gates still pending
+### Deployment history and current release gates
 
 - Completed with user approval November 30: extended by 155,464 bytes and upgraded the same program at slot 527856113. Base and router-selected Asia ER match ELF SHA-256 `f90c7a74c03b35362c60caf9dcf6fdb6a87858270b15a1d1b842b5302d5acfba`. Added rent: 789,757,120 lamports; deployment fees: 5,120,000 lamports. See public release evidence.
-- Capture the currently deployed binary/hash and legacy reservation baseline; verify unchanged legacy interfaces and recovery before/after upgrade. Do not remove compatible V5/V6 handlers.
+- The deployed binary/hash and legacy reservation baseline were captured before upgrade; V5/V6 handlers and layouts remain compatible. December 3 read-only comparison confirmed the base, Asia ER and local ELF still match. The historical V5 reservation was not altered.
 - Completed on the existing recoverable authority: simulated combined creation/delegation, session-signed start/movement/chamber/open/portal actions, session revocation/token closure, commit/undelegation and base receipt. One safe-room relic banked 39 demo gold in 93 chain seconds; this is not a full three-room or fresh-wallet/manual test.
-- Fresh registered wallet: base create/delegate → observed ER owner → session binding → actual legal chamber walk/open → portal → terminal ER result → commit/undelegate → original base owner → receipt. Capture public signatures, versions, amounts, timings and fees.
-- Rejection, unknown confirmation, wallet switching, reload/session end/close/renewal, stale nonce, controlled client interruption, failure/timeout and duplicate settlement. Keep funded/unfinished account addresses recoverable.
+- A fresh registered wallet completed base create/delegate → observed ER owner → session binding → three chamber encounters and inventory replacement → portal → terminal ER result → commit/undelegate → original base owner → one browser-created receipt. The run took 106 chain seconds and banked 44 demo gold; public signatures and amounts are in [Phase 5 evidence](EXTRACTION_PHASE5.md).
+- Automated rejection, uncertain-confirmation recovery, reload/session end/close/renewal, stale nonce, controlled client interruption, death/timeout and duplicate settlement have evidence in Phase 5. Actual Phantom wallet switching, popup counts and rejection/recovery remain pending.
 - Manual Phantom interaction and mobile/keyboard review; automated fixtures are not human observations.
-- Activate only an isolated devnet candidate after these checks. Normal official play remains unavailable until reviewed. No mainnet, prizes or full Phase 4B completion is claimed here. The sole deployed test event is for smoke verification, not an official competition.
+- The [isolated Vercel Preview](https://hextract-60e2kigjt-samratkarki225-1939s-projects.vercel.app/extraction/competition) is deployed with Vercel sign-in protection. Normal official play remains unavailable until the manual review passes. No mainnet or prizes are claimed; this test event is not an official competition.
 
 ## Sources and limits
 

@@ -4,7 +4,7 @@
 
 The active game is the V5/V6 hunt: stake once, walk to any three distinct guardians, reveal independent rewards from a shared pool, and collect once. V6 practice and the compatible deployed program already exist. Normal devnet creation remains V5 until required manual Phantom verification passes. See [V6 status](docs/HUNTS_V6.md).
 
-MagicBlock delegation, authenticated VRF, sessions, approach-path validation, proof recomputation and exactly-once settlement are implemented for the hunt. Earlier V1/V2 code has HP, a deadline and exits; it is not the current hunt. The hunt has no extraction inventory or room-specific rewards. A separate local extraction prototype and a gated onchain extraction candidate now provide those mechanics. The compatible program is deployed on devnet, and ER/base receipt tests passed. Phase 5 remains **NO-GO** because two fresh-wallet browser routes timed out before three rooms, a later delegated run cannot be read on its routed ER, and manual Phantom acceptance is pending.
+MagicBlock delegation, authenticated VRF, sessions, approach-path validation, proof recomputation and exactly-once settlement are implemented for the hunt. Earlier V1/V2 code has HP, a deadline and exits; it is not the current hunt. The hunt has no extraction inventory or room-specific rewards. A separate local extraction prototype and a gated onchain extraction candidate provide those mechanics. The compatible program is deployed on devnet, and ER/base receipt tests passed. Phase 5 engineering now has a fresh-wallet browser lifecycle: buffered delegation, three rooms, 106-chain-second extraction and one browser-created base receipt. Activation remains **NO-GO** until actual Phantom acceptance; the earlier ER sync delay is not conclusively explained.
 
 Current code lives under `app/src/game/` and `programs/loot_or_lose/src/`. Original idea, requirements and setup files are historical documents in `docs/archive/`.
 
@@ -54,7 +54,7 @@ Daily loot uses public SHA-256 seed derivation and unbiased rejection sampling, 
 
 The user selected **MagicBlock/onchain extraction first**, rather than a server-authoritative backend. An isolated extraction competition rules-1 candidate now adds event registration, one run per wallet/event, seeded room values, validated actions/sessions, terminal commit/undelegation and immutable base receipts. The shared leaderboard reads and recomputes those receipts; browser-local records have no official submission path. Local practice and hunt rules stay unchanged.
 
-This pulls the authority prerequisite from the preserved Phase 5 proposal forward. It is **not a completed or released competition**. The new route is gated off by default. It uses disclosed chain-second timing and continuous arena reconciliation, not identical practice timing/pause behavior. The compatible devnet upgrade and an existing-authority ER → base receipt smoke run passed on November 30. Phase 5 contract and recovery checks now have public evidence, but two browser runs timed out before completing three rooms and a later finalized delegation has not appeared on its routed ER. Manual verification remains required before activation. See [architecture](docs/EXTRACTION_ONCHAIN.md) and [Phase 5 acceptance](docs/EXTRACTION_PHASE5.md).
+This pulls the authority prerequisite from the preserved Phase 5 proposal forward. It is **not a completed or released competition**. The new route is gated off by default. It uses disclosed chain-second timing and continuous arena reconciliation, not identical practice timing/pause behavior. The compatible devnet upgrade and an existing-authority ER → base receipt smoke run passed on November 30. Phase 5 contract and recovery checks now have public evidence, including one complete fresh-wallet browser lifecycle. Earlier browser timeouts and a delayed ER propagation were retained as failed evidence; manual Phantom verification remains required before activation. See [architecture](docs/EXTRACTION_ONCHAIN.md) and [Phase 5 acceptance](docs/EXTRACTION_PHASE5.md).
 
 ## Future separate rules version — extraction competition
 
@@ -238,17 +238,19 @@ Phase 4B already implemented the ER → chamber → extraction → Solana receip
 
 Use the [Phase 5 candidate and acceptance checklist](docs/EXTRACTION_PHASE5.md). The work includes parameterized live verification, explicit organizer registration commands, configuration/binary checks, signed-transaction reconciliation, separately observable session authorization/token closure, and clear commit-pending versus receipt-confirmed UI states.
 
-**Acceptance gate:** automated regressions, a fresh-wallet browser lifecycle, bounded live rejection/recovery/failure checks, and actual user Phantom observations. The user-approved maximum test budget is **0.28 devnet SOL** including funding, fees and rent; the original 0.25 SOL cap was raised on November 30. Preserve failed attempts and unresolved identities; never repeat runs to manufacture a passing outcome. Keep normal-app extraction and V6 flags unchanged. A local candidate or passing unit tests alone do not complete this phase.
+The current [remaining-work plan](docs/EXTRACTION_REMAINING_WORK_PLAN.md) records the historical ER rent synchronization failure, the later successful buffered-delegation/batched-movement browser run, the Phantom gate, and the independently gated hunt V6 release. The [isolated Vercel Preview](https://hextract-60e2kigjt-samratkarki225-1939s-projects.vercel.app/extraction/competition) is deployed; normal production remains gated. Manual Phantom acceptance is pending, so Phase 5 is not complete.
+
+**Acceptance gate:** automated regressions, a fresh-wallet browser lifecycle, bounded live rejection/recovery/failure checks, and actual user Phantom observations. The user-approved maximum test budget is **0.32 devnet SOL** including funding, fees and rent; the original 0.25 SOL cap was raised on November 30. Preserve failed attempts and unresolved identities; never repeat runs to manufacture a passing outcome. Keep normal-app extraction and V6 flags unchanged. A local candidate or passing unit tests alone do not complete this phase.
 
 ## Phase 6 — MagicBlock VRF and fair loot
 
-**Goal:** Replace mock randomness with verifiable outcomes, only after ER lifecycle works.
+**Goal:** Add verifiable loot to a separate unranked extraction rules version, only after the existing ER lifecycle works. Keep the fixed-seed competition and its official leaderboard unchanged.
 
 **Actions**
 1. Find current official VRF request/fulfillment flow and whether it composes with the chosen ER architecture; document supported account/authority requirements and any callback limitations.
 2. Publish loot tier table and map VRF bytes to outcomes without modulo bias where relevant. Guard against rerolls by persisting each door's resolution and nonce.
 3. Show pending randomness state and robust timeouts/retry semantics; never silently substitute pseudorandom output in verified mode.
-4. For tournament fairness choose either identical deterministic challenge seeds for all official players **or** a luck-inclusive ranking; document this clearly.
+4. Keep VRF runs off the fixed-seed leaderboard. Pause the authoritative run clock while a request is pending, resume on its authenticated callback, and recover the same request after reload or delay.
 
 **Tests:** fulfillment cannot be replayed; valid callbacks only; correct loot distribution boundaries; no reroll; timeout UI; same committed input cannot produce conflicting claimed outcome.
 
@@ -262,7 +264,7 @@ Use the [Phase 5 candidate and acceptance checklist](docs/EXTRACTION_PHASE5.md).
 **Goal:** A judge can understand, play, and verify a complete run quickly.
 
 **Actions**
-- Onboarding overlay: move (WASD/arrows), interact (E), 3 doors max, 3 item slots, 180-second timer, portal extraction.
+- Onboarding overlay: move (WASD/arrows), interact (E), 3 rooms max, 2 item slots, 180-second timer, portal extraction.
 - Status icons for Safe/Trap/Healing/Cursed/Mystery/Legendary, visible 3-door counter and loot total.
 - Color-blind-friendly cues: icons + labels, not color alone; keyboard support and sensible text contrast.
 - Record ~60–90 second demo: connect wallet -> start -> open room -> take risk -> extract -> view confirmed transaction -> leaderboard.
@@ -270,6 +272,8 @@ Use the [Phase 5 candidate and acceptance checklist](docs/EXTRACTION_PHASE5.md).
 - Document actual status: verified ER, VRF, collectible minting, or omitted features. Never overclaim.
 
 **Acceptance gate:** Reproducible demo and honest README with commands, network IDs, limitations and links to verifiable transactions.
+
+The [extraction demo sequence](docs/EXTRACTION_DEMO.md) and README now reflect the isolated candidate and its measured automated result. A manual recording, product playtest and Phase 6 VRF mode remain outstanding; the scripted demo is not evidence that those checks passed.
 
 **Codex prompt:**
 > Implement Phase 7 polish and submission preparation only. Create concise onboarding, accessibility improvements, robust feedback for network delays and errors, and a README with actual commands and confirmed feature status. Run end-to-end happy/failure paths and list exact tests. Produce demo script and submission checklist. Do not claim unverified blockchain functionality.

@@ -1,11 +1,11 @@
 import { BorshInstructionCoder } from "@coral-xyz/anchor";
 import type { Page } from "@playwright/test";
-import { Transaction, Keypair, Connection } from "@solana/web3.js";
+import { Transaction, Keypair, Connection, PublicKey, SystemInstruction, SystemProgram } from "@solana/web3.js";
 import { base, program, PROGRAM_ID } from "../src/lib/chain";
 import { walletFor, ReleaseJournal } from "./extraction-live-support";
 import { SessionTokenManager } from "@magicblock-labs/gum-sdk";
 
-export async function installExtractionWallet(page: Page, key: Keypair, journal: ReleaseJournal) {
+export async function installExtractionWallet(page: Page, key: Keypair, journal: ReleaseJournal, runAddress: PublicKey) {
   let reject: string | null = null;
   let drop: string | null = null;
   const coder = program(base, walletFor(key)).coder.instruction as BorshInstructionCoder;
@@ -13,7 +13,15 @@ export async function installExtractionWallet(page: Page, key: Keypair, journal:
   const approvedPrograms = new Set([PROGRAM_ID.toBase58(), sessionProgram.toBase58()]);
   await page.exposeFunction("extractionSign", async (bytes: number[]) => {
     const tx = Transaction.from(Buffer.from(bytes));
-    if (!tx.feePayer?.equals(key.publicKey) || tx.instructions.some(i => !approvedPrograms.has(i.programId.toBase58()))) throw Error("Outside approved extraction scope");
+    const approved = tx.instructions.every(i => {
+      if (approvedPrograms.has(i.programId.toBase58())) return true;
+      if (!i.programId.equals(SystemProgram.programId)) return false;
+      try {
+        const transfer = SystemInstruction.decodeTransfer(i);
+        return transfer.fromPubkey.equals(key.publicKey) && transfer.toPubkey.equals(runAddress) && transfer.lamports <= 1_052_100;
+      } catch { return false; }
+    });
+    if (!tx.feePayer?.equals(key.publicKey) || !approved) throw Error("Outside approved extraction scope");
     const names = tx.instructions.filter(i => i.programId.equals(PROGRAM_ID)).map(i => coder.decode(i.data)?.name);
     journal.note({ check: "automated-wallet-approval", names, player: key.publicKey.toBase58(), rejected: reject !== null && names.includes(reject) });
     if (reject && names.includes(reject)) { reject = null; throw Error("User rejected the test request"); }

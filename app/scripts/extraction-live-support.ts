@@ -10,7 +10,7 @@ import { base, DEPLOYED_ID, PROGRAM_ID, resolveEr } from "../src/lib/chain";
 import { competitionEvent, competitionRunAddress } from "../src/lib/extraction-chain";
 import { verifyRuntimeBinary } from "./hunt-release";
 
-export const MAX_SPEND = 280_000_000;
+export const MAX_SPEND = 320_000_000;
 export function argumentsFor(args = process.argv.slice(2)) {
   const flags = new Map<string, string>();
   for (const arg of args) {
@@ -56,7 +56,7 @@ export type Submission = {
 };
 export function assertWithinBudget(spent: number, next: number) {
   if (![spent, next].every(n => Number.isSafeInteger(n) && n >= 0) || spent + next > MAX_SPEND)
-    throw Error("Phase 5 0.28 devnet SOL budget reached; no transaction sent");
+    throw Error("Phase 5 0.32 devnet SOL budget reached; no transaction sent");
 }
 export class ReleaseJournal {
   readonly directory: string;
