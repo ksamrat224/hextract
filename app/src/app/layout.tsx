@@ -28,8 +28,9 @@ const silkscreen = Silkscreen({
 });
 
 export const metadata: Metadata = {
-  title: "Loot or Lose",
-  description: "A verifiable dungeon extraction game on Solana.",
+  title: "Hextract",
+  description: "Hextract — explore the dungeon, discover loot and extract. Play local Extraction Practice or verifiable hunts on Solana Devnet.",
+  icons: { icon: "/brand/hextract.png", apple: "/brand/hextract.png" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

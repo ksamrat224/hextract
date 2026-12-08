@@ -1,0 +1,138 @@
+{
+  "status": "deployed-devnet-smoke-verified-normal-flag-disabled",
+  "capturedAt": "2026-11-30T05:59:57.178754+00:00",
+  "cluster": "devnet",
+  "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+  "currentDeployment": {
+    "programId": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "programdataAddress": "JBLWaMkueDfekXzEh7ydTV3EsaBdwjgPFDR3phP1F8o8",
+    "authority": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+    "lastDeploySlot": 526500532,
+    "dataLen": 876520,
+    "lamports": 4453600440
+  },
+  "currentAllocatedProgramSha256": "5f747b8e51ddef764dd144011405f1442274d8d593fe901bcc562665910affc4",
+  "candidate": {
+    "bytes": 1031984,
+    "sha256": "f90c7a74c03b35362c60caf9dcf6fdb6a87858270b15a1d1b842b5302d5acfba"
+  },
+  "additionalCapacityBytes": 155464,
+  "estimatedExtraProgramRentLamports": 789757120,
+  "costLimitations": "Pre-upgrade estimates retained above. Actual deployment costs are recorded separately below; live gameplay costs are separate.",
+  "legacyIDLCompatibility": {
+    "instructions": {
+      "unchangedLegacyDefinitions": 44,
+      "addedDefinitions": 9
+    },
+    "accounts": {
+      "unchangedLegacyDefinitions": 14,
+      "addedDefinitions": 4
+    },
+    "types": {
+      "unchangedLegacyDefinitions": 20,
+      "addedDefinitions": 7
+    },
+    "errors": {
+      "unchangedLegacyDefinitions": 21,
+      "addedDefinitions": 14
+    }
+  },
+  "reservationBaseline": {
+    "readOnly": true,
+    "cluster": "devnet",
+    "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+    "capturedAt": "2026-11-30T05:57:26.824Z",
+    "houseBalanceCents": 1002022,
+    "houseReservedCents": 999,
+    "unsettledTicketReservesCents": 999,
+    "active": [
+      {
+        "wallet": "7xHAmeQB1wBS7yyLQa8d8bHKZJfvmyDFV52AmXZ6ih3z",
+        "hunt": "GhyF4NgfWrXkxLGGNm2nk1pxghXzysLBor1siApTVEXV",
+        "index": 0,
+        "reservedCents": 999,
+        "phase": "active",
+        "rulesVersion": 5,
+        "reveals": 1,
+        "requestNonce": 1,
+        "requestedAt": 1795624612,
+        "delegated": true
+      }
+    ]
+  },
+  "liveVerification": {
+    "erStage": "extraction-er-2026-11-30.json",
+    "settledStage": "extraction-settled-2026-11-30.json",
+    "transactionJournal": "extraction-live-2026-11-30.json",
+    "existingAuthoritySmoke": "passed",
+    "freshWallet": "pending",
+    "manualPhantom": "pending",
+    "normalCompetitionFlagEnabled": false,
+    "normalHuntV6FlagChanged": false
+  },
+  "deployment": {
+    "approvedByUser": true,
+    "programData": "JBLWaMkueDfekXzEh7ydTV3EsaBdwjgPFDR3phP1F8o8",
+    "authority": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+    "slot": 527856113,
+    "capacityBytes": 1031984,
+    "sha256": "f90c7a74c03b35362c60caf9dcf6fdb6a87858270b15a1d1b842b5302d5acfba",
+    "extensionSignature": "2YEQMhFECdxDDEW5UnyAqxSky57U2bNsPtSzfdBf7RiYEbgjQMd38JNZgR8ufk3rQYPc7Y1RJvZCei4ecscRTPsq",
+    "upgradeSignature": "2BFq1Rtd5uMYdHes3D2HtRmYucBeGnPChenTo437sueAnyJ525ZTpkKiefX1gSdwGhb1PGRwQTUNeaZqUGMHT6Vf",
+    "extraRentLamports": 789757120,
+    "authorityBeforeLamports": 19093959568,
+    "authorityAfterUpgradeBeforeTestsLamports": 18299082448,
+    "netDeploymentSpendLamports": 794877120,
+    "deploymentTransactionFeesLamports": 5120000,
+    "baseBinaryMatches": true,
+    "routerSelectedErBinaryMatches": true,
+    "erEndpoint": "https://devnet-as.magicblock.app/"
+  },
+  "reservationAfterUpgrade": {
+    "readOnly": true,
+    "cluster": "devnet",
+    "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+    "capturedAt": "2026-11-30T06:30:19.394Z",
+    "houseBalanceCents": 1002022,
+    "houseReservedCents": 999,
+    "unsettledTicketReservesCents": 999,
+    "active": [
+      {
+        "wallet": "7xHAmeQB1wBS7yyLQa8d8bHKZJfvmyDFV52AmXZ6ih3z",
+        "hunt": "GhyF4NgfWrXkxLGGNm2nk1pxghXzysLBor1siApTVEXV",
+        "index": 0,
+        "reservedCents": 999,
+        "phase": "active",
+        "rulesVersion": 5,
+        "reveals": 1,
+        "requestNonce": 1,
+        "requestedAt": 1795624612,
+        "delegated": true
+      }
+    ]
+  },
+  "reservationAfterSmoke": {
+    "readOnly": true,
+    "cluster": "devnet",
+    "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+    "capturedAt": "2026-11-30T06:35:17.092Z",
+    "houseBalanceCents": 1002022,
+    "houseReservedCents": 999,
+    "unsettledTicketReservesCents": 999,
+    "active": [
+      {
+        "wallet": "7xHAmeQB1wBS7yyLQa8d8bHKZJfvmyDFV52AmXZ6ih3z",
+        "hunt": "GhyF4NgfWrXkxLGGNm2nk1pxghXzysLBor1siApTVEXV",
+        "index": 0,
+        "reservedCents": 999,
+        "phase": "active",
+        "rulesVersion": 5,
+        "reveals": 1,
+        "requestNonce": 1,
+        "requestedAt": 1795624612,
+        "delegated": true
+      }
+    ]
+  }
+}

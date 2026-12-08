@@ -4,7 +4,7 @@ The current implementation uses one stake, three distinct quests chosen from six
 
 ---
 
-Loot or Lose: the final MVP, end to end
+Hextract: the final MVP, end to end
 This is what I'd ship by Nov 27. It is the current V3 plus the polish we've discussed. It doesn't change the deployed program. Items marked ✅ exist today, and items marked 🔜 are not built yet.
 
 The pitch

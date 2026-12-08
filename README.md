@@ -1,18 +1,24 @@
-# Loot or Lose
+# Hextract
 
-**Live demo:** [loot-or-loose-app.vercel.app](https://loot-or-loose-app.vercel.app/). The Vercel project builds from `app/`. Practice creates V6 hunts; normal Devnet creation remains V5 until manual Phantom verification is complete.
+**Live demo:** [Play Hextract](https://loot-or-loose-app.vercel.app/). The Vercel project builds from `app/`. Practice creates V6 hunts; normal Devnet creation remains V5 until manual Phantom verification is complete.
 
 **Current UI: V6 rewards in new practice hunts; verified V5 rewards on devnet.** Stake once, explore six guardians, open three different quests and collect their combined random loot. New practice hunts average **95.55%** before cent rounding; existing V5 hunts retain **86.5%**. The compatible V6 program is deployed and live automated checks passed; `NEXT_PUBLIC_HUNT_V6_ENABLED=false` keeps normal devnet creation on V5 until guided Phantom verification passes. See [V6 release evidence](docs/DEVNET_V6_VERIFICATION.md). See [V6 economy and practice review](docs/HUNTS_V6.md), [V5 architecture](docs/HUNTS_V5.md), and [Nov 26 live session evidence and Phantom checklist](docs/DEVNET_SESSION_VERIFICATION.md). Earlier V3/V4 recovery remains at `/recovery` and `/recovery/quests`.
 
 An optional **Daily Route** names three guardians each UTC day. The Journal button shows compact route progress; open the Journal for the three target names. Opening all three in any order and collecting earns a browser-local stamp; successful walking steps can set a personal best. Routes never change loot or credits, and recovered walking scores are unranked. See [the current gameplay roadmap](dungeon-upgrade-phases.md).
 
-A dungeon extraction game with a three-gate, simulated-stake prototype. The original free game and its session-key upgrade were verified on Solana devnet through a MagicBlock Ephemeral Rollup and back to base-layer receipts. **The V3 wager program was upgraded on devnet on Nov 23, 2026.** All wager credits are nonredeemable demo units; there are no real deposits or cash prizes.
+The separate **Extraction Practice** mode has six walkable chambers, health, a two-item inventory, hazards, a three-minute timer and a portal. Local Daily Challenge records are browser data, not verified rankings. An isolated **onchain extraction candidate** uses MagicBlock ER gameplay and a Solana base-layer receipt for each terminal run. A fresh registered wallet completed three chambers, extraction and browser receipt collection on devnet in a controlled automated run; [Phase 5 evidence and limitations](docs/EXTRACTION_PHASE5.md) distinguish that from the still-pending manual Phantom check. The candidate uses a public deterministic seed, not extraction VRF. Normal-app extraction remains disabled. Earlier three-gate and wager prototypes remain available for recovery. All gold and credits are fictional; there are no real deposits or cash prizes.
+
+The [isolated Phase 5 preview](https://hextract-60e2kigjt-samratkarki225-1939s-projects.vercel.app/extraction/competition) is deployed with Vercel sign-in protection for a registered devnet wallet. Its current event ends December 6, 2026 at 06:46:50 UTC. The normal production app remains gated pending the manual Phantom walkthrough.
 
 ## Documentation map
 
 - [docs/HUNTS_V6.md](docs/HUNTS_V6.md) — smoother practice rewards, compatibility and pending devnet rollout.
 - [docs/HUNTS_V5.md](docs/HUNTS_V5.md) — deployed V5 gameplay, accounts and recovery.
 - [docs/QUESTS_V4.md](docs/QUESTS_V4.md) — historical single-quest V4 rules and recovery.
+- [docs/EXTRACTION_PRACTICE.md](docs/EXTRACTION_PRACTICE.md) — local chambers, hazards and records.
+- [docs/EXTRACTION_ONCHAIN.md](docs/EXTRACTION_ONCHAIN.md) — onchain candidate rules and trust boundaries.
+- [docs/EXTRACTION_PHASE5.md](docs/EXTRACTION_PHASE5.md) — devnet evidence and manual acceptance checklist.
+- [docs/EXTRACTION_DEMO.md](docs/EXTRACTION_DEMO.md) — repeatable candidate recording sequence and disclosure.
 
 - [about.md](about.md) — product description, rules, UI and honest limitations (start here).
 - [docs/wager-prototype.md](docs/wager-prototype.md) — V3 architecture, verification and live devnet evidence.
@@ -97,7 +103,7 @@ The script simulates every game transaction, checks router and ER ownership, con
 
 The session-aware [upgrade transaction](https://explorer.solana.com/tx/5JUKKSqgKojdhVCJGWsPhPqmdUT77kBx5L9o7rD1zhsQmNn6yH1sbKvHnYe5ju4JasbDDNX6qz7ry3FP2fxqjrPu?cluster=devnet) was confirmed on Nov 22, 2026. Session-signed gameplay then produced [extracted run 2](https://explorer.solana.com/address/87H7Sdgshe3FBmUEVegjWjdbry48nieQ9zbzZ74eaTf4?cluster=devnet), independently read on base devnet with 75 HP and score 10, and [dead run 3](https://explorer.solana.com/address/GpW9wYhf8VNoaiJqMeR6TAjHxZaAXDwR4WKQux5GSwuf?cluster=devnet), read with 0 HP and score 0. Their base commitment signatures were `4svTtHdBbe4pCX95qcTaeiKsxuzwaDCBUGYusJPwZrD7wKoDqfghtoaG9AdzzUkWVhWke6RxkitU4d6bb5yFSfJC` and `2QnMntDAJQy5evMgLjKsHj4NyorNxurZGRuM4kLte37WUMGCEo5hjT1857wZKsrjBAg2gHut5pAaviQwyoaGVRw1`.
 
-## Current phase status
+## Historical free-game and wager status
 
 | Gate | Status |
 | --- | --- |
@@ -108,7 +114,14 @@ The session-aware [upgrade transaction](https://explorer.solana.com/tx/5JUKKSqgK
 | Free-game V2 session-key gameplay on a live ER | Passed on success and failure paths |
 | V3 wager ledger, rules, VRF handler | Local checks and live session-signed VRF success/failure base settlements passed |
 | V3 browser recovery | 17 automated tests passed; devnet recovery uses mocked RPC, not live outage evidence |
-| Fresh-wallet happy/failure paths and demo video | Not done |
+| Extraction Phase 5 fresh-wallet browser lifecycle | Passed in isolated automated devnet candidate; manual Phantom still pending |
+| Extraction VRF and demo video | Not implemented / not recorded |
 | Dependency security review | Pending; Solana/MagicBlock dependency advisories remain unresolved |
 
 Known limitations: free-game V2 tokens are program-scoped; V3 additionally binds its session signer to one wager. Signers are kept in memory and lost on reload. Live CLI recovery resumed an interrupted wager without a duplicate stake; real ER/oracle outage and fresh-wallet browser recovery still require manual live testing. Mocked-wallet recovery is not live service evidence. Pending VRF requests have no automatic outage refund. No collectible minting or security audit is included. Fictional gold and demo credits are not assets.
+
+## Project naming
+
+The product is **Hextract** (formerly Loot or Lose). The current live-demo URL keeps its existing hostname until a deployment/domain rename is configured.
+
+The deployed Anchor crate, program module, IDL and build artifacts retain the technical identifier `loot_or_lose`. Existing browser-storage prefixes and the live-test wallet derivation domain also remain unchanged so saved runs, pending transactions and recoverable test wallets stay compatible. These are compatibility identifiers, not the product name; this rebrand requires no program deployment or account migration.

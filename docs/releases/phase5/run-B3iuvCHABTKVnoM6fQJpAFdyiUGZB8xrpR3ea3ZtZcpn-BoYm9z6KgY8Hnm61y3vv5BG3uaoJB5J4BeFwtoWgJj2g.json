@@ -1,0 +1,168 @@
+{
+  "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+  "player": "BoYm9z6KgY8Hnm61y3vv5BG3uaoJB5J4BeFwtoWgJj2g",
+  "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "scenario": "death",
+  "rules": 1,
+  "tag": "phase5-death",
+  "erBinary": {
+    "endpoint": "https://devnet-as.magicblock.app/",
+    "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+    "programData": null,
+    "slot": null,
+    "format": "er-inline-elf",
+    "bytes": 1031984,
+    "sha256": "f90c7a74c03b35362c60caf9dcf6fdb6a87858270b15a1d1b842b5302d5acfba"
+  },
+  "session": {
+    "token": "D4DS3obEsP3Gn6BnmPM5ukM4XkrvcQpmNGYc9dxcfDUK",
+    "signer": "6fAishz2SrFMD8BUh4ARXhNZ9RRnEQQXcp1sWpmPEehb",
+    "expiresAt": 1796023157
+  },
+  "status": "settled",
+  "error": "Error: Submission needs reconciliation: 4q7D6wjCFki7s48dk5zhwabzeDH7uUGVEYkjEcp87ejTkBMgmeb1TCyBGuRgeBo9LuZkxavJov61DCnE1GwWFbfW",
+  "scores": [
+    {
+      "address": "DxcFLPjTzxhkwdLn51z2v4BQKLURLwDUQ5WyCTXukTGP",
+      "run": "95YGMyFxFYmAoFq8m4u1HYu8zMmppCLFvrAEJwChgizU",
+      "authority": "DdnHGm3K3bR8E8TmdjYeYNvoQPRK4Hi4E1LQeceWGw3R",
+      "phase": "extracted",
+      "banked": 44,
+      "elapsedMs": 123000
+    },
+    {
+      "address": "HNAbsdwBJjk5XcxPd8M8brJwWsSyj4Jwj3hQAEEqDeh8",
+      "run": "5ME4h4cpf61vuqejNNoPz6VcsWHgXUj5kR9MfnyiAMrX",
+      "authority": "BoYm9z6KgY8Hnm61y3vv5BG3uaoJB5J4BeFwtoWgJj2g",
+      "phase": "dead",
+      "banked": 0,
+      "elapsedMs": 29000
+    },
+    {
+      "address": "2EAiLGXwtYyhZGs2Rurvw12zQQ7u5rETsdMGBRCRZYt1",
+      "run": "8P5675YUEzcxXBH15JUqqEg7AmcboFaoaptvQNgUuD4m",
+      "authority": "6XjDEpZuv5hsivP9WL72YWQTkx8sJYXthKzFTWvoq9xn",
+      "phase": "timedOut",
+      "banked": 0,
+      "elapsedMs": 180000
+    },
+    {
+      "address": "9CVvK1Mu7F5W8S2r7a5377hKSLyDUZFcNyLu4TDau9VU",
+      "run": "HJ3ftTUbB5HqLumZo8284yVDxSQfjDYPTVA5PVyyTeUP",
+      "authority": "B3r4wbZyb3DcjPCfYdzs8phSGN7jxFHyMYVXFv22y1jX",
+      "phase": "timedOut",
+      "banked": 0,
+      "elapsedMs": 180000
+    }
+  ],
+  "final": {
+    "address": "5ME4h4cpf61vuqejNNoPz6VcsWHgXUj5kR9MfnyiAMrX",
+    "state": {
+      "authority": "BoYm9z6KgY8Hnm61y3vv5BG3uaoJB5J4BeFwtoWgJj2g",
+      "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+      "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+      "seed": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "rules": 1,
+      "eventStarts": "6b0d1c34",
+      "eventEnds": "6b1504da",
+      "phase": {
+        "dead": {}
+      },
+      "x": 7,
+      "y": 4,
+      "chamber": 255,
+      "arenaX": 1,
+      "arenaY": 1,
+      "hp": 0,
+      "opened": 0,
+      "cursed": false,
+      "items": [
+        {
+          "room": 255,
+          "value": 0
+        },
+        {
+          "room": 255,
+          "value": 0
+        }
+      ],
+      "offer": {
+        "room": 255,
+        "value": 0
+      },
+      "rewards": [
+        39,
+        81,
+        19,
+        105,
+        25,
+        212
+      ],
+      "startedAt": "6b0d2289",
+      "endedAt": "6b0d22a6",
+      "lastTick": "6b0d22a6",
+      "hazardMs": 29000,
+      "immuneUntilMs": 30000,
+      "lastMoveSecond": "6b0d2295",
+      "movesThisSecond": 1,
+      "challengeRoom": 255,
+      "challengeStarted": "00",
+      "extractStarted": "00",
+      "nonce": "0c",
+      "sessionSigner": "11111111111111111111111111111111",
+      "sessionExpires": "00",
+      "banked": 0,
+      "bump": 255
+    },
+    "phase": "dead",
+    "delegated": false,
+    "receipt": {
+      "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+      "authority": "BoYm9z6KgY8Hnm61y3vv5BG3uaoJB5J4BeFwtoWgJj2g",
+      "run": "5ME4h4cpf61vuqejNNoPz6VcsWHgXUj5kR9MfnyiAMrX",
+      "rules": 1,
+      "phase": {
+        "dead": {}
+      },
+      "banked": 0,
+      "elapsedMs": 29000,
+      "endedAt": "6b0d22a6",
+      "opened": 0,
+      "bump": 252
+    }
+  },
+  "idempotentCollection": null
+}

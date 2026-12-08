@@ -349,7 +349,8 @@ export async function buildGameSession(wallet: AnchorWallet): Promise<{
       isConfigured ||
       process.env.NEXT_PUBLIC_WAGER_V3_ENABLED === "true" ||
       process.env.NEXT_PUBLIC_QUEST_V4_ENABLED === "true" ||
-      process.env.NEXT_PUBLIC_HUNT_V5_ENABLED === "true"
+      process.env.NEXT_PUBLIC_HUNT_V5_ENABLED === "true" ||
+      process.env.NEXT_PUBLIC_EXTRACTION_COMPETITION_ENABLED === "true"
     )
   ) {
     throw new Error(
@@ -409,7 +410,8 @@ export async function createGameSession(
 }
 export async function revokeGameSession(
   wallet: AnchorWallet,
-  token: PublicKey
+  token: PublicKey,
+  guard: () => void = () => {}
 ): Promise<string> {
   const { SessionTokenManager } = await import("@magicblock-labs/gum-sdk");
   const manager = new SessionTokenManager(wallet, base);
@@ -421,7 +423,7 @@ export async function revokeGameSession(
       authority: wallet.publicKey,
     })
     .transaction();
-  return submit(base, wallet, transaction);
+  return submit(base, wallet, transaction, [], guard);
 }
 /** A retained in-memory key may be reused after an ambiguous creation or rejected binding. */
 export async function isGameSessionReady(

@@ -1,0 +1,154 @@
+{
+  "capturedAt": "2026-12-01T06:47:08.547Z",
+  "cluster": "devnet",
+  "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+  "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+  "budgetLimitLamports": 320000000,
+  "conservativeReservedLamports": 319345120,
+  "returnedLiquidLamports": 98373480,
+  "actualConfirmedBaseFeesLamports": 475000,
+  "baseFeeUnavailableSignatures": [],
+  "erFees": "ER RPC transaction metadata is not included in the base fee total; journal feeLamports is the preflight estimate.",
+  "pending": [],
+  "failedOrExpired": [
+    {
+      "signature": "jvj5YTY2taK5EqTdtW5v16JEnTftHmooXxCUpFhQPT6gXPNyPYezm7srArbnVE8Wro6c3ncwTxamdu2G3AW35fa",
+      "label": "register",
+      "status": "expired"
+    },
+    {
+      "signature": "E7s7DTyaB8yCRu6fuo1uAaQt37Mcm5jWPtz53rFkpMvKC1pG8iq15HNaHLmjWsJJ19izibr9MSQsoY2zWFUb9ia",
+      "label": "fund",
+      "status": "expired"
+    }
+  ],
+  "runs": [
+    {
+      "player": "2S2mEyLFfg9NXZ4uP4yyy9HzTXomnFzAv4Vb1qJpJ5JP",
+      "tag": "phase5-expiry",
+      "scenario": "session-expiry",
+      "status": "prepared-expiry-verified",
+      "phase": null,
+      "receipt": null
+    },
+    {
+      "player": "6XjDEpZuv5hsivP9WL72YWQTkx8sJYXthKzFTWvoq9xn",
+      "tag": "phase5-browser-a",
+      "scenario": "verify",
+      "status": "settled",
+      "phase": "timedOut",
+      "receipt": {
+        "banked": 0,
+        "elapsedMs": 180000,
+        "opened": 0
+      }
+    },
+    {
+      "player": "B3r4wbZyb3DcjPCfYdzs8phSGN7jxFHyMYVXFv22y1jX",
+      "tag": "phase5-browser-b",
+      "scenario": "recover",
+      "status": "settled",
+      "phase": "timedOut",
+      "receipt": {
+        "banked": 0,
+        "elapsedMs": 180000,
+        "opened": 5
+      }
+    },
+    {
+      "player": "BoYm9z6KgY8Hnm61y3vv5BG3uaoJB5J4BeFwtoWgJj2g",
+      "tag": "phase5-death",
+      "scenario": "death",
+      "status": "settled",
+      "phase": "dead",
+      "receipt": {
+        "banked": 0,
+        "elapsedMs": 29000,
+        "opened": 0
+      }
+    },
+    {
+      "player": "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw",
+      "tag": "phase5-browser-refresh",
+      "scenario": "fresh-wallet-browser",
+      "status": "settled",
+      "phase": "extracted",
+      "receipt": {
+        "banked": 44,
+        "elapsedMs": 126000,
+        "opened": 21
+      }
+    },
+    {
+      "player": "DRW2J9rHriDcz2rmuruD4VZBYybFmdf56A8GRBnsXL6m",
+      "tag": "phase5-other-rooms",
+      "scenario": "other-rooms",
+      "status": "settled",
+      "phase": "extracted",
+      "receipt": {
+        "banked": 186,
+        "elapsedMs": 123000,
+        "opened": 42
+      }
+    },
+    {
+      "player": "DdnHGm3K3bR8E8TmdjYeYNvoQPRK4Hi4E1LQeceWGw3R",
+      "tag": "phase5-cli-three",
+      "scenario": "three-room",
+      "status": "settled",
+      "phase": "extracted",
+      "receipt": {
+        "banked": 44,
+        "elapsedMs": 123000,
+        "opened": 21
+      }
+    },
+    {
+      "player": "FbBHn52afrtr8GXQy8BrfYHwNU21zmCPunpqgfbMe2Nz",
+      "tag": "phase5-browser-fast",
+      "scenario": "recover",
+      "status": "settled",
+      "phase": "timedOut",
+      "receipt": {
+        "banked": 0,
+        "elapsedMs": 180000,
+        "opened": 5
+      }
+    },
+    {
+      "player": "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+      "tag": "phase5-buffered-1",
+      "scenario": "verify",
+      "status": "settled",
+      "phase": null,
+      "receipt": {
+        "banked": 44,
+        "elapsedMs": 106000,
+        "opened": 21
+      }
+    }
+  ],
+  "approvalCounts": {
+    "6XjDEpZuv5hsivP9WL72YWQTkx8sJYXthKzFTWvoq9xn": {
+      "automatedApprovals": 10,
+      "rejected": 3
+    },
+    "B3r4wbZyb3DcjPCfYdzs8phSGN7jxFHyMYVXFv22y1jX": {
+      "automatedApprovals": 10,
+      "rejected": 3
+    },
+    "FbBHn52afrtr8GXQy8BrfYHwNU21zmCPunpqgfbMe2Nz": {
+      "automatedApprovals": 10,
+      "rejected": 3
+    },
+    "Bq3zNQJX9UcVZerjGY7gGXMVwhAeFZXsMmoCJ1UExKpw": {
+      "automatedApprovals": 16,
+      "rejected": 4
+    },
+    "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B": {
+      "automatedApprovals": 14,
+      "rejected": 3
+    }
+  },
+  "manualPhantom": "pending; automated Wallet Standard counts are not Phantom popup counts"
+}

@@ -4,7 +4,7 @@
 
 > Current gameplay: new practice hunts use [V6 rewards](HUNTS_V6.md), averaging 95.55% before rounding. Existing V5 hunts and deployed devnet retain [V5 rules](HUNTS_V5.md). The compatible V6 upgrade and automated live checks passed; V6 creation stays disabled in the normal app pending manual Phantom verification. V3/V4 recovery is preserved.
 
-# Loot or Lose — UI direction
+# Hextract — UI direction
 
 > V5 update: use the supplied brand-logo and pixel-hero from `app/public/brand/` and retain the fixed `100dvh` layout. The current flow is stake once → explore → three distinct quest reveals → collect. Keep unrevealed prizes out of the HUD and confirmations; the complete distribution belongs in Reward rules. The sequential gate track and long document layouts below are historical V3 guidance. Secondary information uses internally scrollable dialogs.
 
@@ -138,7 +138,7 @@ Desktop (1280):
 
 ```text
 ┌───────────────────────────────────────────────────────────────┐
-│ LOOT OR LOSE      DEMO CREDITS · NO CASH VALUE   [wallet]     │
+│ HEXTRACT      DEMO CREDITS · NO CASH VALUE   [wallet]     │
 ├───────────────────────────────────────────────────────────────┤
 │  ● ───── ● ───── ○ ───── ☠        Stake $5.00 · Balance $93  │
 │       (progress track)             Current return $6.25       │

@@ -1,0 +1,31 @@
+{
+  "verification": "er-state",
+  "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+  "rules": 1,
+  "event": "FthiXyAH8FifJDVX89EfaVtNn1hwPVqbGLjhbmW4Huw1",
+  "player": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "run": "rx2aGcLsaNVxqksPysJgiv97vY7qtDWGAyoYh5mfV2S",
+  "nonce": "2",
+  "phase": "active",
+  "baseOwner": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh",
+  "erOwner": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+  "binary": {
+    "endpoint": "https://rpc.magicblock.app/devnet",
+    "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+    "programData": "JBLWaMkueDfekXzEh7ydTV3EsaBdwjgPFDR3phP1F8o8",
+    "slot": "527856113",
+    "format": "upgradeable",
+    "bytes": 1031984,
+    "sha256": "f90c7a74c03b35362c60caf9dcf6fdb6a87858270b15a1d1b842b5302d5acfba"
+  },
+  "erBinary": {
+    "endpoint": "https://devnet-as.magicblock.app/",
+    "program": "BenkDp3MuSNQshYqTC7PyiWvpBsCQTT5LX6EGYWCQhvj",
+    "programData": null,
+    "slot": null,
+    "format": "er-inline-elf",
+    "bytes": 1031984,
+    "sha256": "f90c7a74c03b35362c60caf9dcf6fdb6a87858270b15a1d1b842b5302d5acfba"
+  },
+  "limitations": "Observed current state only. Record the gameplay ER transaction signatures separately; this is not a base-settlement check."
+}

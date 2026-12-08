@@ -1,6 +1,6 @@
-# Loot or Lose — frontend
+# Hextract — frontend
 
-Next.js 16 + Phaser client for the Loot or Lose Anchor program. See the [root README](../README.md) for the full overview and [about.md](../about.md) for the product description.
+Next.js 16 + Phaser client for the Hextract Anchor program. See the [root README](../README.md) for the full overview and [about.md](../about.md) for the product description.
 
 ```bash
 npm ci

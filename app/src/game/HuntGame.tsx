@@ -1007,7 +1007,7 @@ export function HuntGame() {
       <header className="q-toolbar">
         <div className="hunt-brand">
           <Image
-            src="/brand/brand-logo.png"
+            src="/brand/hextract.png"
             alt=""
             width={40}
             height={40}
@@ -1015,7 +1015,7 @@ export function HuntGame() {
           />
           <div>
             <b>
-              LOOT <em>OR</em> LOSE
+              HEXTRACT
             </b>
             <span className="hunt-header-sub">
               <span className="hunt-tagline">Six quests · Three reveals</span>

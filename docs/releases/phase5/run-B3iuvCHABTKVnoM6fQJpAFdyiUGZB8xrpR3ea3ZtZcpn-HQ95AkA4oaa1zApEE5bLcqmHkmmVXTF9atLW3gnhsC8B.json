@@ -1,0 +1,23 @@
+{
+  "event": "B3iuvCHABTKVnoM6fQJpAFdyiUGZB8xrpR3ea3ZtZcpn",
+  "player": "HQ95AkA4oaa1zApEE5bLcqmHkmmVXTF9atLW3gnhsC8B",
+  "organizer": "FcrKifd5HL356zXZ8agnsMSyLdFZgox65Jxe4JTC3avr",
+  "scenario": "verify",
+  "rules": 1,
+  "tag": "phase5-buffered-1",
+  "session": {
+    "token": "HcU58uDs97nsDvG9Fa2PpxCrKRoYcxoiYbJ1HEk29zxe",
+    "signer": "Hcw3FTot91d2gLL23A4goPpUSQorYW8vTKoK9qrxnwjw",
+    "expiresAt": 1796107464
+  },
+  "status": "settled",
+  "receipt": {
+    "address": "AvqPsKFvspaVHLKnz3wNk5C9gC7fGNnPUWShedutqufn",
+    "signature": "rN93wFQZjazqiuSZKfsog9SiA87dTyKS2C29GNjoXgbELviV1XAGhc3owcNpFtPUSHau5CLj4o3FLoaS75x8FcM",
+    "banked": 44,
+    "elapsedMs": 106000,
+    "openedMask": 21
+  },
+  "sessionCleanupConfirmed": true,
+  "sweepSignature": "4ZEoNCr3e7QX2F1eF3jp2yYsANQDmtd5s9dYMSzSVviLoCajRbZk5n1YUwAsYziGo1piZvgfwfKrQkDUo4BVE1dS"
+}

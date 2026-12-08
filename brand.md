@@ -1,4 +1,4 @@
-# Brand — Loot or Lose
+# Brand — Hextract
 
 _Status: applied — **Torch Vault** (Nov 25, 2026)_
 

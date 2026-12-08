@@ -1,0 +1,274 @@
+.extraction-shell { min-height: 100dvh; padding: 20px max(16px, calc((100vw - 1500px)/2)); background: #100c09; color: #f6eee2; font-family: var(--font-hunt-body), sans-serif; }
+.extraction-header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.extraction-header h1 { margin:4px 0; font-size:clamp(22px,2vw,30px); }
+.extraction-header a, .extraction-entry { color:#f0be68; }
+.extraction-kicker { color:#e2ae58; font-size:11px; letter-spacing:.12em; }
+.extraction-intro { color:#c3b5a4; font-size:13px; margin:8px 0 14px; }
+.extraction-warning { color:#ffca78; }
+.extraction-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+.extraction-stats div, .extraction-panel, .extraction-board { background:#1b1510; border:1px solid #443426; border-radius:12px; }
+.extraction-stats div { padding:10px 14px; display:grid; gap:4px; }
+.extraction-stats span { color:#c4b5a3; font-size:12px; }.extraction-stats strong { font-size:18px; }
+.extraction-layout { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; }
+.extraction-board { padding:8px; min-width:0; }.extraction-board .game-canvas { width:100%; height:min(59dvh, 650px); min-height:260px; }
+.extraction-board .touch-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:8px; }.extraction-board .touch-pad { display:flex; align-items:center; gap:4px; }.extraction-board .touch-pad div { display:flex; gap:4px; }
+.extraction-shell button { min-height:44px; border:1px solid #624e35; border-radius:8px; padding:8px 13px; color:#f6eee2; background:#211a14; cursor:pointer; }.extraction-shell button:focus-visible,.extraction-shell a:focus-visible { outline:3px solid #ffd681; outline-offset:2px; }
+.extraction-panel { padding:20px; overflow:auto; }.extraction-panel h2 { font-size:22px; margin:0 0 12px; }.extraction-panel h3 { font-size:15px; margin:20px 0 8px; }.extraction-panel p,.extraction-panel li { line-height:1.5; font-size:14px; }.extraction-panel ul { padding-left:20px; }
+.extraction-shell .extract-primary { width:100%; margin-top:12px; background:#e6ad55; color:#1a1108; border-color:#efbd70; font-weight:700; touch-action:none; }
+.extraction-dialog { margin:auto; width:min(500px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:24px; background:#201911; color:#f6eee2; border:1px solid #634b30; border-radius:14px; }.extraction-dialog::backdrop { background:#000b; }.extraction-dialog h2 { font-size:24px; margin:0 0 12px; }.extraction-dialog p { line-height:1.5; }.extraction-actions { display:grid; gap:10px; margin-top:16px; }.extraction-actions .extract-primary { margin:0; }
+.extract-meter { height:22px; position:relative; margin:20px 0; background:linear-gradient(to right,#453a30 0% 35%,#679971 35% 65%,#453a30 65%); border-radius:6px; }.extract-meter span { position:absolute; top:-4px; width:4px; height:30px; background:#fff; }
+/* Pixel display text shares the hunt's existing Silkscreen font. */
+.extraction-shell {
+  --extract-gold: #efbd70;
+  --extract-text: #f6eee2;
+  --extract-border: #997443;
+}
+.extraction-header h1,
+.extraction-panel h2,
+.extraction-panel h3,
+.extraction-dialog h2,
+.extraction-stats strong {
+  font-family: var(--font-hunt-display), monospace;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.extraction-header h1 { font-size: clamp(18px, 2vw, 26px); }
+.extraction-panel h2, .extraction-dialog h2 { font-size: 20px; }
+.extraction-panel h3 { font-size: 12px; color: var(--extract-gold); }
+.extraction-stats strong { font-size: 22px; color: var(--extract-gold); }
+.extraction-stats span { line-height: 1.5; }
+.extraction-shell button,
+.extraction-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid var(--extract-border);
+  border-radius: 8px;
+  background: #211a14;
+  color: var(--extract-text);
+  font: 400 12px/1.6 var(--font-hunt-display), monospace;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.extraction-back { flex: none; color: var(--extract-gold); }
+.extraction-shell .extract-primary {
+  background: linear-gradient(#f3c772, #e4a448);
+  color: #1a1108;
+  border-color: var(--extract-gold);
+  font-weight: 400;
+  box-shadow: 0 3px 0 #714b20;
+  touch-action: manipulation;
+}
+.extraction-shell .extraction-hold { touch-action: none; }
+.extraction-shell button:hover:not(:disabled), .extraction-back:hover {
+  background: #342719;
+  border-color: var(--extract-gold);
+}
+.extraction-shell .extract-primary:hover:not(:disabled) { background: linear-gradient(#ffdc91, #edb35c); }
+.extraction-shell button:active:not(:disabled), .extraction-back:active { background: #48331c; }
+.extraction-shell .extract-primary:active:not(:disabled) { background: #e4a448; box-shadow: none; }
+.extraction-shell button:focus-visible, .extraction-shell a:focus-visible {
+  outline: 3px solid #ffd681;
+  outline-offset: 3px;
+}
+.extraction-shell button:disabled { opacity: .55; cursor: not-allowed; }
+.extraction-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.extraction-actions > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.extraction-dialog { padding: 24px; }
+.extraction-dialog p { color: #e0d5c6; line-height: 1.65; margin-top: 12px; }
+.extraction-dialog .extraction-actions { padding: 4px; margin-inline: -4px; }
+@media (max-width: 500px) {
+  .extraction-dialog { padding: 20px; }
+  .extraction-dialog h2 { font-size: 18px; }
+  .extraction-actions { grid-template-columns: minmax(0, 1fr); }
+  .extraction-actions > :last-child:nth-child(odd) { grid-column: auto; }
+}
+@media (max-height: 500px) {
+  .extraction-header h1 { font-size: 18px; }
+  .extraction-stats strong { font-size: 18px; }
+}
+
+/* Result hierarchy: banked score, exact carried-item sum, then optional history. */
+.extraction-result { display: grid; gap: 20px; min-width: 0; }
+.extraction-result header p { margin: 0; }
+.extraction-result header h2 { margin: 8px 0 12px; }
+.extraction-score { padding: 16px; border: 1px solid var(--extract-border); border-radius: 8px; background: #211a14; }
+.extraction-score > span { display: block; font-size: 12px; color: var(--extract-text); }
+.extraction-score > strong { display: block; font: 400 36px/1.5 var(--font-hunt-display), monospace; color: var(--extract-gold); }
+.extraction-score p { margin: 4px 0 0; }
+.extraction-recap-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; margin: 0; }
+.extraction-recap-stats dt { font-size: 12px; color: #c4b5a3; }
+.extraction-recap-stats dd { margin: 4px 0 0; font-size: 15px; font-weight: 700; }
+.extraction-result h3 { margin: 0 0 12px; }
+.extraction-panel .extraction-relic-list { list-style: none; padding: 0; margin: 0; }
+.extraction-relic-list li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #443426; }
+.extraction-relic-list small { display: block; font-size: 12px; color: #c4b5a3; }
+.extraction-relic-list strong { flex: none; color: var(--extract-gold); }
+.extraction-total { display: flex; justify-content: space-between; gap: 12px; }
+.extraction-result .extraction-recap-note { font-size: 12px; color: #c4b5a3; line-height: 1.6; }
+.extraction-history { border-block: 1px solid #443426; padding-block: 4px; }
+.extraction-history summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--extract-gold); font-size: 14px; }
+.extraction-history summary:focus-visible { outline: 3px solid #ffd681; outline-offset: 2px; border-radius: 4px; }
+.extraction-history ol { padding-left: 20px; margin: 8px 0 16px; }
+.extraction-history li + li { margin-top: 12px; }
+.extraction-result footer { padding-top: 4px; }
+.extraction-result footer p { margin: 0; }
+.extraction-result footer .extract-primary { margin-block: 12px; }
+
+/* The board and action panel share the remaining viewport, as in the hunt. */
+.extraction-shell { box-sizing: border-box; height: 100dvh; min-height: 0; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.extraction-shell > * { flex-shrink: 0; }
+.extraction-intro { margin: 0; }
+.extraction-stats { margin: 0; }
+.extraction-layout { flex: 1; min-height: 0; }
+.extraction-board { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.extraction-board .game-canvas { flex: 1; height: auto; min-height: 0; }
+.extraction-board .touch-controls { flex: none; }
+.extraction-board .touch-pad { flex-direction: row; }
+.extraction-board .touch-controls button { min-width: 44px; height: 44px; padding: 4px 10px; }
+.extraction-panel { min-height: 0; max-height: none; overflow: hidden; padding: 20px; }
+.extraction-result-summary { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
+.extraction-result-summary h2, .extraction-result-summary p { margin: 0; }
+.extraction-result-summary .extraction-score { padding: 12px 16px; }
+.extraction-result-summary .extraction-score p { font-size: 12px; }
+.extraction-result-summary .extraction-score strong { font-size: 32px; }
+.extraction-result-actions { display: grid; gap: 12px; margin-top: auto; }
+.extraction-result-actions .extract-primary { margin: 0; }
+.extraction-result-summary .extraction-recap-note { font-size: 12px; color: #c4b5a3; }
+.extraction-recap-dialog { width: min(620px, calc(100vw - 32px)); overflow: hidden; padding: 0; }
+.extraction-recap-dialog[open] { display: flex; flex-direction: column; }
+.extraction-recap-header { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-bottom: 1px solid #443426; }
+.extraction-recap-header h2 { margin: 0; }
+.extraction-recap-header button { min-width: 44px; flex: none; }
+.extraction-recap-body { min-height: 0; overflow-y: auto; padding: 24px; overscroll-behavior: contain; }
+.extraction-recap-body h3 { font: 400 12px/1.6 var(--font-hunt-display), monospace; color: var(--extract-gold); margin: 0 0 12px; }
+.extraction-recap-body > * + * { margin-top: 24px; }
+.extraction-recap-body .extraction-relic-list { list-style: none; padding: 0; }
+.extraction-recap-body .extraction-recap-note { color: #c4b5a3; font-size: 12px; }
+@media (max-width: 800px) and (min-height: 501px) {
+  .extraction-shell { padding: 12px; gap: 8px; }
+  .extraction-layout { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
+  .extraction-panel { padding: 12px; }
+  .extraction-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .extraction-stats div { padding: 5px 10px; gap: 0; }
+  .extraction-stats strong { font-size: 17px; }
+  .extraction-header h1 { font-size: 16px; }
+  .extraction-back { max-width: 124px; padding: 8px; font-size: 10px; }
+  .extraction-intro { font-size: 11px; line-height: 1.4; }
+  .extraction-panel h2 { font-size: 15px; margin-bottom: 4px; }
+  .extraction-panel h3 { font-size: 11px; margin-block: 8px 4px; }
+  .extraction-panel p, .extraction-panel li { font-size: 12px; line-height: 1.4; margin-block: 6px; }
+  .extraction-panel ul { margin-block: 4px; }
+  .extraction-result-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; }
+  .extraction-result-summary > .extraction-kicker, .extraction-result-summary > h2 { grid-column: 1 / -1; }
+  .extraction-result-summary .extraction-score { grid-column: 1; grid-row: 3 / 5; padding: 8px; }
+  .extraction-result-summary .extraction-score strong { font-size: 24px; }
+  .extraction-result-summary .extraction-score p { display: none; }
+  .extraction-result-summary .extraction-result-actions { grid-column: 2; grid-row: 3 / 5; margin: 0; gap: 8px; }
+  .extraction-result-summary .extraction-result-brief { grid-column: 1 / -1; }
+  .extraction-result-summary .extraction-recap-note { grid-column: 1 / -1; }
+  .extraction-result-summary p { margin: 0; }
+  .extraction-result-actions button { font-size: 10px; padding: 8px; }
+}
+@media (max-height: 500px) {
+  .extraction-shell { padding: 8px 12px; gap: 6px; }
+  .extraction-header h1 { font-size: 16px; margin: 0; }
+  .extraction-header .extraction-kicker { font-size: 10px; }
+  .extraction-intro { font-size: 11px; }
+  .extraction-stats div { padding: 4px 10px; gap: 0; }
+  .extraction-stats strong { font-size: 16px; }
+  .extraction-layout { grid-template-columns: minmax(0, 1fr) 270px; gap: 12px; }
+  .extraction-panel { padding: 12px; }
+  .extraction-panel h2 { font-size: 14px; margin-bottom: 4px; }
+  .extraction-panel p, .extraction-panel li { font-size: 12px; line-height: 1.4; margin-block: 4px; }
+  .extraction-panel h3 { margin-block: 6px 4px; }
+  .extraction-result-summary { gap: 4px; }
+  .extraction-result-summary > .extraction-kicker { display: none; }
+  .extraction-result-summary .extraction-score { padding: 4px 10px; }
+  .extraction-result-summary .extraction-score strong { font-size: 22px; }
+  .extraction-result-summary .extraction-score p { display: none; }
+  .extraction-result-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .extraction-result-actions button { padding: 6px; font-size: 10px; }
+}
+.extraction-live-actions { display: grid; gap: 12px; margin-top: 12px; }
+.extraction-live-actions .extract-primary { margin: 0; }
+.extraction-dialog .extraction-relic-list { padding: 0; list-style: none; }
+@media (max-height: 500px), (max-width: 800px) {
+  .extraction-live-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .extraction-live-actions > :only-child { grid-column: 1 / -1; }
+  .extraction-live-actions button { padding: 6px; font-size: 10px; }
+}
+.extraction-intro { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.extraction-shell .extraction-help { flex: none; padding: 6px 10px; font-size: 10px; }
+.extraction-danger { font: inherit; color: var(--extract-gold); }
+.extraction-objective { min-height: 2.8em; }
+.extraction-dialog li { margin-block: 12px; line-height: 1.6; }
+@media (max-height: 500px) {
+  .extraction-intro { margin-top: -2px; }
+  .extraction-shell .extraction-help { min-height: 44px; }
+}
+@media (max-height: 500px) {
+  .extraction-shell { position: relative; }
+  .extraction-shell .extraction-help { position: absolute; top: 8px; right: 180px; }
+}
+/* Run menu contains options and records without expanding the game sidebar. */
+.extraction-menu-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 12px 16px; flex: none; border-bottom: 1px solid #443426; }
+.extraction-menu-tabs button { padding: 8px; font-size: 10px; }
+.extraction-menu-tabs [aria-selected="true"] { border-color: var(--extract-gold); background: #342719; color: var(--extract-gold); }
+.extraction-menu fieldset { border: 1px solid #624e35; border-radius: 8px; padding: 12px; margin-top: 20px; }
+.extraction-menu fieldset:disabled { opacity: .65; }
+.extraction-mode-option { display: flex; align-items: center; gap: 12px; min-height: 60px; cursor: pointer; }
+.extraction-mode-option input { width: 24px; height: 24px; flex: none; accent-color: var(--extract-gold); }
+.extraction-mode-option small { display: block; line-height: 1.5; }
+.extraction-seed, .extraction-record-details { overflow-wrap: anywhere; }
+.extraction-record-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-block: 20px; }
+.extraction-record-filters label { display: grid; gap: 6px; font-size: 12px; }
+.extraction-menu select { width: 100%; min-height: 44px; padding: 8px; border: 1px solid var(--extract-border); border-radius: 8px; color: var(--extract-text); background: #211a14; font-family: inherit; }
+.extraction-menu :is(input,select,summary,[tabindex="0"]):focus-visible { outline: 3px solid #ffd681; outline-offset: 2px; }
+.extraction-record-best { color: var(--extract-gold); }
+.extraction-record-list { list-style: none; padding: 0; margin: 20px 0; }
+.extraction-record-list > li { border-bottom: 1px solid #443426; }
+.extraction-record-list summary { display: grid; grid-template-columns: .7fr 1fr 1.3fr 1fr; gap: 8px; align-items: center; min-height: 60px; cursor: pointer; font-size: 12px; padding: 8px 4px; }
+.extraction-record-list summary strong { color: var(--extract-gold); }
+.extraction-official { border-top: 1px solid #443426; padding-top: 20px; margin-top: 24px; }
+@media(max-width:500px) { .extraction-record-list summary { grid-template-columns: 1fr 1fr; gap: 8px 12px; } }
+/* The onchain candidate is isolated from local saves and the released hunt. */
+.competition-unavailable { max-width: 680px; margin: 24px auto; display: grid; gap: 20px; }
+.competition-actions { display: grid; gap: 12px; }
+.competition-actions p, .competition-note { font-size: 12px; line-height: 1.5; }
+.extraction-competition .extraction-panel { overflow-y: auto; }
+.extraction-competition [role="alert"] { overflow-wrap: anywhere; color: #ffd681; }
+.extraction-competition a:focus-visible { outline: 3px solid #ffd681; outline-offset: 3px; }
+@media (max-height:500px) { .extraction-competition .extraction-header h1 { font-size: 14px; } }
+.extraction-competition .extraction-intro > button {
+  flex: none; min-width: 124px; padding: 6px 10px; font-size: 10px;
+  white-space: nowrap; overflow-wrap: normal;
+}
+@media (max-width: 800px) and (min-height: 501px) {
+  .extraction-competition .extraction-layout {
+    grid-template-rows: minmax(264px, 1.4fr) minmax(0, 1fr);
+  }
+  .extraction-competition .extraction-header .extraction-back {
+    font-size: 10px; padding: 6px 10px; max-width: 140px;
+  }
+}
+@media (max-height: 500px) {
+  .extraction-competition .extraction-intro > button {
+    position: absolute; top: 8px; right: 185px;
+  }
+}
+.competition-menu .competition-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.competition-objective { display:flex; flex-direction:column; justify-content:center; gap:8px; }
+.competition-objective h2, .competition-objective p { margin:0; }
+.competition-primary-actions { display:grid; gap:8px; }
+.competition-primary-actions > .extract-primary { margin:0; }
+.competition-primary-actions:has(> :nth-child(2)) { grid-template-columns: minmax(0,1fr) auto; }
+.competition-menu .hunt-wallet-card {
+  --line: var(--extract-border); --background: #1b1510;
+  --muted: #c4b5a3; --hunt-success: #83d7c5;
+}

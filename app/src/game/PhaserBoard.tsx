@@ -13,6 +13,8 @@ import {
 import { QUESTS } from "./quest-rules";
 import { GATES } from "./wager-rules";
 import { GUARDIANS } from "./hunt-discovery";
+import type { HazardView } from "./extraction-hazards";
+import type { ChamberLayout } from "./extraction-chambers";
 
 type Props = {
   state: DemoState;
@@ -23,6 +25,9 @@ type Props = {
   gatePhase?: string;
   gateIndex?: number;
   exploration?: { tiles: readonly string[] };
+  portal?: { x: number; y: number };
+  chamber?: ChamberLayout;
+  extractionHazards?: HazardView;
 };
 
 export function PhaserBoard({
@@ -34,7 +39,12 @@ export function PhaserBoard({
   gatePhase = "active",
   gateIndex = 0,
   exploration,
+  portal,
+  chamber,
+  extractionHazards,
 }: Props) {
+  const hazardRef = useRef(extractionHazards);
+  hazardRef.current = extractionHazards;
   const explorationRef = useRef(exploration);
   explorationRef.current = exploration;
   const host = useRef<HTMLDivElement>(null);
@@ -72,8 +82,11 @@ export function PhaserBoard({
         private player?: import("phaser").GameObjects.Image;
         private crown?: import("phaser").GameObjects.Rectangle;
         private chests: import("phaser").GameObjects.Image[] = [];
+        private encounterArt?: import("phaser").GameObjects.Graphics;
         private keys?: Record<string, import("phaser").Input.Keyboard.Key>;
         private lastStep = 0;
+        private hazardArt?: import("phaser").GameObjects.Graphics;
+        private hazardLabel?: import("phaser").GameObjects.Text;
         constructor() {
           super("dungeon");
         }
@@ -88,7 +101,7 @@ export function PhaserBoard({
             "W,A,S,D,UP,RIGHT,DOWN,LEFT",
           ) as Record<string, import("phaser").Input.Keyboard.Key> | undefined;
           this.cameras.main.setBackgroundColor("#0e1317");
-          MAP.forEach((row, y) =>
+          (chamber?.map ?? MAP).forEach((row, y) =>
             [...row].forEach((cell, x) => {
               const wall = cell === "#";
               const px = x * tile,
@@ -131,7 +144,41 @@ export function PhaserBoard({
               color: "#e6fffa",
             });
           }
-          (wagerMode ? landmarks : CHESTS).forEach((chest, id) => {
+          if (portal) {
+            this.add.circle(portal.x * tile + 19, portal.y * tile + 19, 15, 0x246c79).setStrokeStyle(3, 0x9df4e8);
+            this.add.text(portal.x * tile + 19, portal.y * tile + 19, "↗", { fontSize: "20px", color: "#ffffff" }).setOrigin(0.5);
+          }
+          if (chamber) {
+            this.add.image(chamber.entrance.x * tile + 19, chamber.entrance.y * tile + 17, "door-art").setTint(0x9df4e8);
+            this.add.text(chamber.entrance.x * tile + 19, chamber.entrance.y * tile + 40, "RETURN", { fontSize: "10px", color: "#9df4e8", backgroundColor: "#110f0a" }).setOrigin(0.5);
+            this.add.text(chamber.encounter.x * tile + 19, chamber.encounter.y * tile - 10, chamber.object, { fontSize: "11px", color: "#ffffff", backgroundColor: "#110f0a" }).setOrigin(0.5);
+            this.add.circle(chamber.encounter.x * tile + 19, chamber.encounter.y * tile + 19, 29, chamber.accent, 0.12);
+            const px = chamber.encounter.x * tile + 19;
+            const py = chamber.encounter.y * tile + 19;
+            const art = this.add.graphics();
+            this.encounterArt = art;
+            art.fillStyle(0x352a24).fillRect(px - 16, py + 11, 32, 6);
+            art.fillStyle(chamber.accent);
+            if (chamber.id === 0 || chamber.id === 4) {
+              art.fillRect(px - 13, py - 9, 26, 22);
+              art.fillStyle(0x453223).fillRect(px - 10, py - 6, 20, 6);
+              art.fillStyle(0xffe0a0).fillRect(px - 2, py - 2, 4, 9);
+            } else if (chamber.id === 1) {
+              art.fillRect(px - 15, py + 2, 30, 8);
+              for (let dx = -12; dx <= 8; dx += 10) art.fillTriangle(px + dx, py + 2, px + dx + 4, py - 12, px + dx + 8, py + 2);
+            } else if (chamber.id === 2) {
+              art.fillRect(px - 14, py, 28, 12);
+              art.fillStyle(0x286c65).fillRect(px - 10, py + 2, 20, 6);
+              art.fillStyle(0xb4ffe5).fillRect(px - 2, py - 14, 4, 14);
+            } else if (chamber.id === 3) {
+              art.fillRect(px - 14, py, 28, 6).fillRect(px - 10, py + 6, 5, 8).fillRect(px + 5, py + 6, 5, 8);
+              art.fillStyle(0xd8b1ec).fillTriangle(px, py - 17, px - 6, py - 4, px + 6, py - 4);
+            } else {
+              art.lineStyle(3, chamber.accent).strokeCircle(px, py, 14);
+              art.fillTriangle(px - 8, py + 7, px + 1, py - 13, px + 9, py + 7);
+            }
+          }
+          (chamber ? [chamber.encounter] : wagerMode ? landmarks : CHESTS).forEach((chest, id) => {
             this.add
               .rectangle(
                 chest.x * tile + 19,
@@ -147,7 +194,8 @@ export function PhaserBoard({
               "door-art",
             );
             this.chests.push(box);
-            if (wagerMode) {
+            if (chamber) box.setVisible(false);
+            if (wagerMode && !chamber) {
               const colors = [
                 0xf2c46e, 0xcbd2d9, 0x83d7c5, 0xaaa0b8, 0xbab0ed, 0xe39a68,
               ];
@@ -193,7 +241,9 @@ export function PhaserBoard({
               fontSize: "19px",
             });
           }
-          this.player = this.add.image(57, 57, "player-art");
+          this.hazardArt = this.add.graphics().setDepth(2);
+          this.hazardLabel = this.add.text(0, 0, "", {fontFamily: "monospace", fontSize: "22px", color: "#fff2d4"}).setOrigin(0.5).setDepth(2);
+          this.player = this.add.image(stateRef.current.x * tile + 19, stateRef.current.y * tile + 19, "player-art");
           if (wagerMode) {
             [
               { x: 1, y: 1 },
@@ -231,12 +281,35 @@ export function PhaserBoard({
               )
             )
               event.preventDefault();
-            if (event.key.toLowerCase() === "e" || event.key === " ")
+            if (!event.repeat && (event.key.toLowerCase() === "e" || event.key === " "))
               callbacks.current.onInteract();
           });
         }
         update(time: number) {
           const current = stateRef.current;
+          const hazard = hazardRef.current;
+          const art = this.hazardArt;
+          art?.clear();
+          this.hazardLabel?.setVisible(!!hazard && !chamber);
+          if (hazard && art && !chamber) {
+            this.player?.setDepth(3);
+            const sx = hazard.slime.x * tile + 19, sy = hazard.slime.y * tile + 19;
+            const nx = hazard.next.x * tile + 19, ny = hazard.next.y * tile + 19;
+            art.lineStyle(2, 0x83d7c5, 0.8).strokeRect(nx - 11, ny - 11, 22, 22);
+            art.lineBetween(sx, sy, nx, ny);
+            art.fillStyle(0x386c49).fillRect(sx - 13, sy - 6, 26, 16);
+            art.fillStyle(0x83d7a0).fillRect(sx - 10, sy - 12, 20, 17);
+            art.fillStyle(0x172119).fillRect(sx - 6, sy - 7, 4, 4).fillRect(sx + 3, sy - 7, 4, 4);
+            const px = hazard.spike.x * tile + 19, py = hazard.spike.y * tile + 19;
+            const color = hazard.phase === "Active" ? 0xe98c78 : hazard.phase === "Warning" ? 0xf2c46e : 0xb8aa95;
+            art.lineStyle(hazard.phase === "Resting" ? 2 : 3, color).strokeRect(px - 16, py - 16, 32, 32);
+            if (hazard.phase === "Active") {
+              for (let i = -1; i <= 1; i++) art.fillStyle(color).fillTriangle(px+i*9-4, py+12, px+i*9, py+3, px+i*9+4, py+12);
+            }
+            this.hazardLabel?.setPosition(px, py - 3).setText(hazard.phase === "Active" ? "×" : hazard.phase === "Warning" ? "!" : "−");
+            if (hazard.hit) art.lineStyle(3, 0xf2c46e).strokeRect(current.x*tile+3,current.y*tile+3,32,32);
+          }
+
           const tiles = explorationRef.current?.tiles;
           if (tiles !== this.lastTiles) {
             const visible = new Set(tiles);
@@ -252,6 +325,10 @@ export function PhaserBoard({
             this.crown?.setPosition(this.player.x, this.player.y - 14);
           }
           this.chests.forEach((box, id) => {
+            if (chamber) {
+              this.encounterArt?.setAlpha(current.opened & (1 << chamber.id) ? 0.35 : 1);
+              return;
+            }
             if (!wagerMode) {
               box.setTint(current.opened & (1 << id) ? 0x777777 : 0xffffff);
               return;
@@ -345,14 +422,15 @@ export function PhaserBoard({
       game.current?.destroy(true);
       game.current = null;
     };
-  }, [wagerMode, questMode]);
+  }, [wagerMode, questMode, portal, chamber]);
 
   return (
     <>
       <div
         ref={host}
         className="game-canvas"
-        aria-label="Dungeon map: use WASD or arrow keys to move"
+        aria-description={extractionHazards ? `Spikes at 7,4: ${extractionHazards.phase}. Slime at ${extractionHazards.slime.x},${extractionHazards.slime.y}; next tile ${extractionHazards.next.x},${extractionHazards.next.y}.` : undefined}
+        aria-label={chamber ? `${chamber.object} chamber: use WASD or arrow keys to move` : "Dungeon map: use WASD or arrow keys to move"}
       />
       <div className="touch-controls" aria-label="Touch game controls">
         <div className="touch-pad">

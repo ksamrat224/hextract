@@ -1,4 +1,4 @@
-# Build context — Loot or Lose
+# Build context — Hextract
 
 - **Architecture:** Next.js 16 App Router frontend in `app/`; Anchor 1.0.2 workspace at the repo root (`programs/loot_or_lose`); Phaser 3.90 for dungeon scenes.
 - **Stack:** `ephemeral-rollups-sdk` 0.16.2 (VRF enabled), session-keys 3.1.1, Solana 3.1.x.

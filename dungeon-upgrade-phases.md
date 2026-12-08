@@ -1,10 +1,10 @@
-# Loot or Lose — Current Hunt Gameplay Roadmap
+# Hextract — Current Hunt Gameplay Roadmap
 
-## Current baseline (November 26, 2026)
+## Current baseline (November 30, 2026)
 
 The active game is the V5/V6 hunt: stake once, walk to any three distinct guardians, reveal independent rewards from a shared pool, and collect once. V6 practice and the compatible deployed program already exist. Normal devnet creation remains V5 until required manual Phantom verification passes. See [V6 status](docs/HUNTS_V6.md).
 
-MagicBlock delegation, authenticated VRF, sessions, approach-path validation, proof recomputation and exactly-once settlement are implemented. Earlier V1/V2 code has HP, a deadline and exits; it is not the current hunt. Inventory, six room-specific reward tables and an authoritative leaderboard are not implemented.
+MagicBlock delegation, authenticated VRF, sessions, approach-path validation, proof recomputation and exactly-once settlement are implemented for the hunt. Earlier V1/V2 code has HP, a deadline and exits; it is not the current hunt. The hunt has no extraction inventory or room-specific rewards. A separate local extraction prototype and a gated onchain extraction candidate provide those mechanics. The compatible program is deployed on devnet, and ER/base receipt tests passed. Phase 5 engineering now has a fresh-wallet browser lifecycle: buffered delegation, three rooms, 106-chain-second extraction and one browser-created base receipt. Activation remains **NO-GO** until actual Phantom acceptance; the earlier ER sync delay is not conclusively explained.
 
 Current code lives under `app/src/game/` and `programs/loot_or_lose/src/`. Original idea, requirements and setup files are historical documents in `docs/archive/`.
 
@@ -26,6 +26,36 @@ The Daily Route is cosmetic and browser-local. It does not prove movement onchai
 - Program sources, IDL/client chain interfaces, reward calculations, SVG artwork and environment flags have no changes in this release. No deployment or new live transaction was needed.
 - These results are automated/local UI evidence. Manual Phantom verification and normal V6 activation remain pending. Replay-value feedback after multiple hunts is still needed.
 
+## Extraction practice prototype
+
+A separate free local prototype now implements six explorable chambers entered through arena doors, distinct encounters, health, a two-item inventory, a 180-second countdown and portal extraction. Each chamber has a walkable layout, an encounter object and a doorway returning to the saved arena position. It retains the existing map and hunt. Its scoring is browser-local; real player feedback is pending. See [phase log](docs/EXTRACTION_PRACTICE.md). Phase 3 now adds one deterministic arena slime, a telegraphed spike tile, environmental damage protection and timer-based escalation. The player confirmed playing Phase 3 and being ready to continue on November 30; this is qualitative approval, not a formal balance study. Competitive and onchain extraction remain future work.
+
+## Phase 3 — local hazard implementation (November 29, 2026)
+
+New Extraction Practice runs use save format 3 with a slime patrolling `(6,6)`–`(9,6)` (10 HP contact damage) and spikes at `(7,4)` (20 HP). Environmental damage grants one second of immunity; curse and room-challenge damage remain independent. Slime steps accelerate from 900 ms to 650 ms after 90 seconds remain. Spikes use 2,400/1,200/600 ms rest/warning/active phases; the resting phase becomes 1,600 ms after the next cycle boundary at heightened danger. The final 30 seconds show an escape warning.
+
+Hazards freeze inside chambers, open dialogs and hidden tabs; the original deadline continues. Reload preserves progress and gives one second of environmental protection without offline catch-up damage. Versions 1/2 finish under their original hazard-free rules; only a new explicit run enables hazards. The HUD stays compact with How to survive instructions, original vector artwork, reduced-motion-safe cues and run-history damage records.
+
+This completes the Phase 3 implementation, not the human fun/balance acceptance gate. Playtest alternate routes and confirm risk readability and the three-minute pacing before moving to Phase 4. See [Phase 3 log](docs/phase-log.md).
+
+## Phase 4A — Daily Extraction Challenge and local records (November 30, 2026)
+
+Implemented as a local practice extension. **Run menu → Play mode** selects Practice (default) or Daily Challenge; selection never starts or replaces a run. Daily publishes its UTC date and seed before Start, prepares six deterministic rewards before the timer starts, and pins that snapshot for the run. Opening order does not change a room's loot. Encounters, timing, hazards, inventory and extraction still determine the final score. Unlimited retries are permitted.
+
+**Run menu → Records** shows successful rankings, all-outcome history, retained-sample statistics and personal bests. Sort order is banked gold descending, exact elapsed milliseconds ascending, then stable run ID. Death and timeout bank zero and appear only in history. Run details links directly to Records. The board remains free of added overlays.
+
+Browser-save format 4 adds an ID, mode, rules revision, pinned daily snapshot and resumed marker; it is unrelated to onchain account versions. Formats 1–3 recover under their original rules and are excluded from new records. Records use separate storage, keep the latest 100 runs per mode, archive Practice bests per revision and Daily bests for the latest 30 dates. Storage failure permits session-only play. Reload retains daily loot and timing and labels the record resumed.
+
+Daily loot uses public SHA-256 seed derivation and unbiased rejection sampling, **not VRF or authoritative fairness**. These editable browser-local scores are personal records, not an online leaderboard. No wallet, transaction, program, reward-range or deployment change is included. See [implementation details](docs/EXTRACTION_PRACTICE.md) and [verification log](docs/phase-log.md).
+
+**Acceptance remaining:** review Daily replay value after several real runs. Phase 4B and its authority prerequisite are tracked separately below; Phase 4A itself does not authorize deployment or verified competition. The manual Phantom checklist and normal V6 creation gate remain unchanged.
+
+## Phase 4B — MagicBlock authority candidate (November 30, 2026)
+
+The user selected **MagicBlock/onchain extraction first**, rather than a server-authoritative backend. An isolated extraction competition rules-1 candidate now adds event registration, one run per wallet/event, seeded room values, validated actions/sessions, terminal commit/undelegation and immutable base receipts. The shared leaderboard reads and recomputes those receipts; browser-local records have no official submission path. Local practice and hunt rules stay unchanged.
+
+This pulls the authority prerequisite from the preserved Phase 5 proposal forward. It is **not a completed or released competition**. The new route is gated off by default. It uses disclosed chain-second timing and continuous arena reconciliation, not identical practice timing/pause behavior. The compatible devnet upgrade and an existing-authority ER → base receipt smoke run passed on November 30. Phase 5 contract and recovery checks now have public evidence, including one complete fresh-wallet browser lifecycle. Earlier browser timeouts and a delayed ER propagation were retained as failed evidence; manual Phantom verification remains required before activation. See [architecture](docs/EXTRACTION_ONCHAIN.md) and [Phase 5 acceptance](docs/EXTRACTION_PHASE5.md).
+
 ## Future separate rules version — extraction competition
 
 The original proposal below is retained as a future design, not instructions to implement on top of V5/V6. Its early extraction, loss on death/timeout and room-specific payouts conflict with existing hunt settlement. A future version needs separate versioned state/instructions and a recovery strategy preserving all existing pending requests and reservations.
@@ -43,7 +73,7 @@ The original Phase 5/6 ER and VRF proof work must reuse and audit the existing i
 
 # Preserved original extraction proposal
 
-# Loot or Lose — Six-Door Dungeon Gameplay Upgrade
+# Hextract — Six-Door Dungeon Gameplay Upgrade
 
 **Purpose:** Implementation instructions for Codex, beginning from the existing six-door Phaser map and an existing Anchor project. **Do not rebuild the map or reinitialize Anchor.**
 
@@ -202,34 +232,25 @@ Use an action/reducer style `applyAction(state, action)` for rules, with the ren
 **Codex prompt:**
 > Implement Phase 4 only. Add practice versus official tournament modes, fixed challenge seed, leaderboard score and deterministic tiebreaks, separate demo data and verified results. Do not trust browser-submitted banked gold. Implement duplicate-run protection and tests. If no authoritative service/program exists yet, leave official submission disabled with a truthful explanation. Run tests and stop.
 
-## Phase 5 — Authoritative actions and MagicBlock ER proof
+## Phase 5 — Harden and verify onchain extraction
 
-**Goal:** Connect actual high-value game transitions to secure state; do not attempt to put every Phaser animation onchain.
+Phase 4B already implemented the ER → chamber → extraction → Solana receipt path. This phase verifies and hardens that implementation; it does not rebuild authority or change movement, rewards, account layouts, timing or the deterministic seed.
 
-**Actions**
-1. Inspect the **installed** MagicBlock SDK and official docs/examples for the current Anchor delegation/commit/undelegation flow; do not invent method names or assume the current example version.
-2. First implement an **isolated proof**: create game state on Solana devnet, delegate supported account(s), perform an ER state update, commit and finalize as specified by current SDK; capture transaction signatures, program IDs, and actual confirmed state changes.
-3. Design server- or program-validated actions: `start_run`, `open_room`, `resolve_challenge`, `take_damage`, `extract_run`. Bind to wallet, run ID, current status, and monotonic action nonce. Validate proximity or a verifiable movement/checkpoint path; do not accept naked “I reached door 06” assertions.
-4. Keep Phaser frame-by-frame movement local. Only verified actions change collectible-eligible state.
-5. Integrate the proof into one complete demo path: enter -> open ONE verified room -> extract -> final result on Solana.
-6. Handle RPC errors, rejected actions, delayed commit, retries, reconnection, and duplicate messages in UI and tests.
+Use the [Phase 5 candidate and acceptance checklist](docs/EXTRACTION_PHASE5.md). The work includes parameterized live verification, explicit organizer registration commands, configuration/binary checks, signed-transaction reconciliation, separately observable session authorization/token closure, and clear commit-pending versus receipt-confirmed UI states.
 
-**Tests:** replayed action rejected; wrong wallet rejected; opening locked/unreached room rejected; extraction repeated rejected; commit confirmed on base Solana; frontend cannot alter final banked amount.
+The current [remaining-work plan](docs/EXTRACTION_REMAINING_WORK_PLAN.md) records the historical ER rent synchronization failure, the later successful buffered-delegation/batched-movement browser run, the Phantom gate, and the independently gated hunt V6 release. The [isolated Vercel Preview](https://hextract-60e2kigjt-samratkarki225-1939s-projects.vercel.app/extraction/competition) is deployed; normal production remains gated. Manual Phantom acceptance is pending, so Phase 5 is not complete.
 
-**Acceptance gate:** Real ER transaction(s), real base chain finalization, independently inspectable on explorer. If blocked, document the blocker and preserve the local game; **do not label local demo as onchain**.
-
-**Codex prompt:**
-> Implement Phase 5 only after auditing existing Anchor code and the installed MagicBlock dependencies. First prove initialize/delegate/ER update/finalize using the exact supported SDK. Show confirmed transaction signatures and state before/after. Then connect one verified chest and extraction flow. Add authorization, run status, action nonce, and validation for location-sensitive actions. Never trust browser-provided loot/HP/score; never fake transactions. Run integration tests on the supported cluster and stop with GO/NO-GO.
+**Acceptance gate:** automated regressions, a fresh-wallet browser lifecycle, bounded live rejection/recovery/failure checks, and actual user Phantom observations. The user-approved maximum test budget is **0.32 devnet SOL** including funding, fees and rent; the original 0.25 SOL cap was raised on November 30. Preserve failed attempts and unresolved identities; never repeat runs to manufacture a passing outcome. Keep normal-app extraction and V6 flags unchanged. A local candidate or passing unit tests alone do not complete this phase.
 
 ## Phase 6 — MagicBlock VRF and fair loot
 
-**Goal:** Replace mock randomness with verifiable outcomes, only after ER lifecycle works.
+**Goal:** Add verifiable loot to a separate unranked extraction rules version, only after the existing ER lifecycle works. Keep the fixed-seed competition and its official leaderboard unchanged.
 
 **Actions**
 1. Find current official VRF request/fulfillment flow and whether it composes with the chosen ER architecture; document supported account/authority requirements and any callback limitations.
 2. Publish loot tier table and map VRF bytes to outcomes without modulo bias where relevant. Guard against rerolls by persisting each door's resolution and nonce.
 3. Show pending randomness state and robust timeouts/retry semantics; never silently substitute pseudorandom output in verified mode.
-4. For tournament fairness choose either identical deterministic challenge seeds for all official players **or** a luck-inclusive ranking; document this clearly.
+4. Keep VRF runs off the fixed-seed leaderboard. Pause the authoritative run clock while a request is pending, resume on its authenticated callback, and recover the same request after reload or delay.
 
 **Tests:** fulfillment cannot be replayed; valid callbacks only; correct loot distribution boundaries; no reroll; timeout UI; same committed input cannot produce conflicting claimed outcome.
 
@@ -243,7 +264,7 @@ Use an action/reducer style `applyAction(state, action)` for rules, with the ren
 **Goal:** A judge can understand, play, and verify a complete run quickly.
 
 **Actions**
-- Onboarding overlay: move (WASD/arrows), interact (E), 3 doors max, 3 item slots, 180-second timer, portal extraction.
+- Onboarding overlay: move (WASD/arrows), interact (E), 3 rooms max, 2 item slots, 180-second timer, portal extraction.
 - Status icons for Safe/Trap/Healing/Cursed/Mystery/Legendary, visible 3-door counter and loot total.
 - Color-blind-friendly cues: icons + labels, not color alone; keyboard support and sensible text contrast.
 - Record ~60–90 second demo: connect wallet -> start -> open room -> take risk -> extract -> view confirmed transaction -> leaderboard.
@@ -251,6 +272,8 @@ Use an action/reducer style `applyAction(state, action)` for rules, with the ren
 - Document actual status: verified ER, VRF, collectible minting, or omitted features. Never overclaim.
 
 **Acceptance gate:** Reproducible demo and honest README with commands, network IDs, limitations and links to verifiable transactions.
+
+The [extraction demo sequence](docs/EXTRACTION_DEMO.md) and README now reflect the isolated candidate and its measured automated result. A manual recording, product playtest and Phase 6 VRF mode remain outstanding; the scripted demo is not evidence that those checks passed.
 
 **Codex prompt:**
 > Implement Phase 7 polish and submission preparation only. Create concise onboarding, accessibility improvements, robust feedback for network delays and errors, and a README with actual commands and confirmed feature status. Run end-to-end happy/failure paths and list exact tests. Produce demo script and submission checklist. Do not claim unverified blockchain functionality.

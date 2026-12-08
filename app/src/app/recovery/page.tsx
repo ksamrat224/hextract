@@ -9,7 +9,7 @@ export default function Home() {
     <main className={`shell ${playing ? "in-game" : "welcome-shell"}`}>
       <header className="topbar">
         <span className="wordmark">
-          <span aria-hidden="true">◆</span> LOOT <em>OR</em> LOSE
+          <span aria-hidden="true">◆</span> HEXTRACT
         </span>
         <span className="top-note">A DUNGEON OF DECISIONS</span>
       </header>
@@ -59,7 +59,7 @@ export default function Home() {
         </section>
       )}
       <footer className="footer">
-        <span>LOOT OR LOSE / DEVNET DEMO</span>
+        <span>HEXTRACT / DEVNET DEMO</span>
         <span>
           Demo credits have no cash value. No real deposits or cash prizes.
         </span>
