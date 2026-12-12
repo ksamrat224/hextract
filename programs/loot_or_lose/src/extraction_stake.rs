@@ -10,7 +10,7 @@ pub const MAX_STAKE_CENTS: u64 = 10_000;
 pub const MAX_BANKED_GOLD: u16 = 390;
 
 /// Returns the total credits returned, including the original stake contribution.
-/// Each calculation floors once to whole cents. A death or timeout returns zero.
+/// Each V2 calculation floors once to whole cents. Death or wallet forfeit returns zero.
 pub fn extraction_return(stake_cents: u64, banked_gold: u16, extracted: bool) -> Result<u64> {
     require!(
         (MIN_STAKE_CENTS..=MAX_STAKE_CENTS).contains(&stake_cents),

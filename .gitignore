@@ -23,6 +23,7 @@ app/.next-practice-tests/
 app/.next-quest-tests/
 
 app/.next-live-hunts/
+app/.next-staked-v2-candidate/
 .vercel
 
 # Temporary release journal ownership

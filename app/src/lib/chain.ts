@@ -350,7 +350,8 @@ export async function buildGameSession(wallet: AnchorWallet): Promise<{
       process.env.NEXT_PUBLIC_WAGER_V3_ENABLED === "true" ||
       process.env.NEXT_PUBLIC_QUEST_V4_ENABLED === "true" ||
       process.env.NEXT_PUBLIC_HUNT_V5_ENABLED === "true" ||
-      process.env.NEXT_PUBLIC_EXTRACTION_COMPETITION_ENABLED === "true"
+      process.env.NEXT_PUBLIC_EXTRACTION_COMPETITION_ENABLED === "true" ||
+      process.env.NEXT_PUBLIC_STAKED_EXTRACTION_V2_ENABLED === "true"
     )
   ) {
     throw new Error(

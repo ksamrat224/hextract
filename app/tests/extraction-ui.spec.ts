@@ -77,11 +77,13 @@ test("inventory decisions remain inside the modal and require an explicit keyboa
 
 test("navigation links look like buttons and work with Tab and Enter on a fresh visit", async ({page}) => {
   await page.goto("/");
-  const entry = page.getByRole("link",{name:"Play Extraction Practice",exact:true});
+  const entry = page.getByRole("link",{name:"Play Extraction",exact:true});
   await tabTo(page,entry);
   expect(await entry.evaluate(el=>getComputedStyle(el).borderTopStyle)).toBe("solid");
   expect((await entry.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await page.keyboard.press("Enter"); await expect(page).toHaveURL(/\/extraction$/);
+  await page.keyboard.press("Enter"); await expect(page).toHaveURL(/\/extraction\/setup$/);
+  await page.getByRole("link",{name:"Continue to Practice"}).click();
+  await expect(page).toHaveURL(/\/extraction\/v2$/);
   const back = page.getByRole("link",{name:"All modes",exact:false});
   await tabTo(page,back); await page.keyboard.press("Enter");
   await expect(page.getByRole("button",{name:"Play Hunt",exact:true})).toBeVisible();
@@ -92,7 +94,7 @@ test("navigation links look like buttons and work with Tab and Enter on a fresh 
 for (const viewport of [{width:375,height:667},{width:844,height:390},{width:1280,height:720}]) test(`extraction is the visible primary landing action at ${viewport.width}x${viewport.height}`, async ({page}) => {
   await page.setViewportSize(viewport);
   await page.goto("/");
-  const primary = page.getByRole("link",{name:"Play Extraction Practice",exact:true});
+  const primary = page.getByRole("link",{name:"Play Extraction",exact:true});
   const hunt = page.getByRole("button",{name:"Play Hunt",exact:true});
   for (const action of [primary,hunt]) {
     const box = (await action.boundingBox())!;

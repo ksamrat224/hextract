@@ -16,9 +16,9 @@ export const ROOMS = [
 ] as const;
 export type Item = { room: number; value: number };
 export type ExtractionRun = {
-  version: 2 | 3 | 4; runId?: string; mode?: RunMode; rulesRevision?: string; challenge?: DailyChallenge; resumed?: boolean; hazards?: HazardState; chamberId: number | null; arenaPosition: { x: number; y: number } | null; startedAt: number; x: number; y: number; hp: number;
+  version: 2 | 3 | 4 | 5; runId?: string; mode?: RunMode; rulesRevision?: string; challenge?: DailyChallenge; resumed?: boolean; hazards?: HazardState; chamberId: number | null; arenaPosition: { x: number; y: number } | null; startedAt: number; x: number; y: number; hp: number; stakeCents?: number;
   opened: number; cursed: boolean; items: Item[]; offer: Item | null;
-  history: string[]; status: "active" | "extracted" | "dead" | "timed_out";
+  history: string[]; status: "active" | "extracted" | "dead" | "timed_out" | "forfeited";
   banked: number; endedAt?: number;
 };
 export function newRun(now: number, options: { mode?: RunMode; challenge?: DailyChallenge; runId?: string } = {}): ExtractionRun {
@@ -26,9 +26,19 @@ export function newRun(now: number, options: { mode?: RunMode; challenge?: Daily
   if (mode === "daily" && !validDaily(options.challenge)) throw new Error("Prepare a daily challenge before starting.");
   return { version: 4, runId: options.runId ?? runId(), mode, rulesRevision: EXTRACTION_REVISION, ...(mode === "daily" ? {challenge: options.challenge} : {}), hazards: initialHazards(), chamberId: null, arenaPosition: null, startedAt: now, x: 1, y: 1, hp: 100, opened: 0, cursed: false, items: [], offer: null, history: [], status: "active", banked: 0 };
 }
-export function timeLeft(run: ExtractionRun, now: number) { return Math.max(0, Math.ceil((run.startedAt + 180_000 - now) / 1000)); }
+export function newStakedPracticeRun(now: number, stakeCents: number): ExtractionRun {
+  if (!Number.isSafeInteger(stakeCents) || stakeCents < 100 || stakeCents > 10_000) throw new Error("Stake must be $1–$100 in demo credits");
+  return { ...newRun(now), version: 5, mode: "practice", rulesRevision: "staked-extraction-v2", stakeCents };
+}
+export function timeLeft(run: ExtractionRun, now: number) { return run.version === 5 ? 0 : Math.max(0, Math.ceil((run.startedAt + 180_000 - now) / 1000)); }
 export function expire(run: ExtractionRun, now: number): ExtractionRun {
+  if (run.version === 5) return run;
   return run.status === "active" && now >= run.startedAt + 180_000 ? { ...run, status: "timed_out", endedAt: run.startedAt + 180_000, offer: null, banked: 0 } : run;
+}
+export function forfeitRun(run: ExtractionRun, now: number): ExtractionRun {
+  return run.version === 5 && run.status === "active"
+    ? { ...run, status: "forfeited", endedAt: now, banked: 0, offer: null, history: [...run.history, "Run forfeited. Carried demo gold was lost."] }
+    : run;
 }
 export function moveRun(run: ExtractionRun, direction: Direction): ExtractionRun {
   if (run.status !== "active" || run.offer) return run;
@@ -91,12 +101,12 @@ export function leaveChamber(run: ExtractionRun): ExtractionRun {
 export function restoreExtraction(raw: string, now: number): ExtractionRun | null {
   try {
     const value = JSON.parse(raw);
-    if (!value || (value.version !== 1 && value.version !== 2 && value.version !== 3 && value.version !== 4) || !Array.isArray(value.items) || !Array.isArray(value.history) || !Number.isFinite(value.startedAt) || !Number.isInteger(value.opened) || !Number.isFinite(value.hp) || !["active", "extracted", "dead", "timed_out"].includes(value.status)) return null;
+    if (!value || (value.version !== 1 && value.version !== 2 && value.version !== 3 && value.version !== 4 && value.version !== 5) || !Array.isArray(value.items) || !Array.isArray(value.history) || !Number.isFinite(value.startedAt) || !Number.isInteger(value.opened) || !Number.isFinite(value.hp) || !["active", "extracted", "dead", "timed_out", "forfeited"].includes(value.status)) return null;
     if (value.version === 1) { value.version = 2; value.chamberId = null; value.arenaPosition = null; }
     if (value.chamberId !== null && (!Number.isInteger(value.chamberId) || !CHAMBERS[value.chamberId] || !value.arenaPosition || !isWalkable(value.arenaPosition.x, value.arenaPosition.y))) return null;
     if (!(value.chamberId === null ? isWalkable(value.x, value.y) : chamberWalkable(value.chamberId, value.x, value.y))) return null;
-    if (value.version === 4) {
-      if (!/^[a-f0-9]{32}$/.test(value.runId) || value.rulesRevision !== EXTRACTION_REVISION || !["practice", "daily"].includes(value.mode) || (value.mode === "daily" ? !validDaily(value.challenge) : value.challenge !== undefined)) return null;
+    if (value.version === 4 || value.version === 5) {
+      if (!/^[a-f0-9]{32}$/.test(value.runId) || (value.version === 4 ? value.rulesRevision !== EXTRACTION_REVISION : value.rulesRevision !== "staked-extraction-v2") || !["practice", "daily"].includes(value.mode) || (value.version === 5 ? value.mode !== "practice" || !Number.isSafeInteger(value.stakeCents) || value.stakeCents < 100 || value.stakeCents > 10_000 : value.mode === "daily" ? !validDaily(value.challenge) : value.challenge !== undefined)) return null;
       if (value.status === "active") value.resumed = true;
     }
     if (value.version >= 3) {

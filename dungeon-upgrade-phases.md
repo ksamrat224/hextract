@@ -1,6 +1,6 @@
 # Hextract — Current Hunt Gameplay Roadmap
 
-**Direction updated December 12, 2026:** Extraction is intended to replace Hunt as the core wallet-staked game, not merely be a prominent local-practice link. The current Extraction V1 candidate has no stake or payout and uses a public deterministic seed. The separate [Staked Extraction V2 design](docs/STAKED_EXTRACTION_V2.md) defines a repeatable versioned run, shared fictional-credit ledger, room VRF and once-only settlement. Only the proposed payout calculation and boundary tests exist so far; V2 is not deployed or enabled. The Hunt remains available for current Devnet play and recovery while V2 is built and verified.
+**Direction updated December 12, 2026:** Extraction is the intended core game; Hunt is now a labeled legacy route. The [Staked Extraction V2 implementation](docs/STAKED_EXTRACTION_V2.md) adds repeatable versioned run/ticket/receipt accounts, the shared fictional-credit ledger, room VRF, no run countdown, Practice simulated credits and a gated Devnet client. The compatible V2 program is **deployed on Devnet** and one fresh-wallet VRF, early extraction and collection lifecycle is verified. V2 creation is **not enabled** in the normal app pending broader scenario coverage and manual Phantom verification. The existing Hunt remains available for current Devnet play and recovery.
 
 ## Current baseline (November 30, 2026)
 

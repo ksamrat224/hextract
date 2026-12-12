@@ -54,15 +54,15 @@ export type Submission = {
   label: string; status: "pending" | "confirmed" | "failed" | "expired";
   accounts?: string[]; reservedLamports: number; returnedLamports?: number; feeLamports?: number; slot?: number; at: string;
 };
-export function assertWithinBudget(spent: number, next: number) {
-  if (![spent, next].every(n => Number.isSafeInteger(n) && n >= 0) || spent + next > MAX_SPEND)
-    throw Error("Phase 5 0.32 devnet SOL budget reached; no transaction sent");
+export function assertWithinBudget(spent: number, next: number, ceiling = MAX_SPEND) {
+  if (![spent, next, ceiling].every(n => Number.isSafeInteger(n) && n >= 0) || spent + next > ceiling)
+    throw Error(ceiling === MAX_SPEND ? "Phase 5 0.32 devnet SOL budget reached; no transaction sent" : `V2 Devnet budget ${ceiling / 1_000_000_000} SOL reached; no transaction sent`);
 }
 export class ReleaseJournal {
   readonly directory: string;
   readonly file: string;
   data: { version: 1; program: string; cluster: string; transactions: Submission[] };
-  constructor(directory: string) {
+  constructor(directory: string, readonly ceiling = MAX_SPEND) {
     this.directory = resolve(directory); mkdirSync(this.directory, { recursive: true });
     this.file = resolve(this.directory, "transactions.json");
     this.data = existsSync(this.file) ? JSON.parse(readFileSync(this.file, "utf8")) : { version: 1, program: PROGRAM_ID.toBase58(), cluster: "devnet", transactions: [] };
@@ -122,7 +122,7 @@ export class ReleaseJournal {
       if (!Number.isSafeInteger(returnedLamports) || returnedLamports < 0) throw Error("Invalid sweep amount");
       reservedLamports = fee;
     }
-    assertWithinBudget(this.reserved, reservedLamports);
+    assertWithinBudget(this.reserved, reservedLamports, this.ceiling);
     const block = await connection.getLatestBlockhash();
     // Conservative expiry bound: newer block cannot expire before the signed block.
     this.data.transactions.push({ signature, endpoint: connection.rpcEndpoint, lastValidBlockHeight: block.lastValidBlockHeight, label, accounts: tx.compileMessage().accountKeys.map(key => key.toBase58()), status: "pending", reservedLamports, returnedLamports, feeLamports: fee, at: new Date().toISOString() });

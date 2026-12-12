@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     ".next-quest-tests/**",
     ".next-live-hunts/**",
     ".next-phase5-candidate/**",
+    ".next-staked-v2-candidate/**",
     "test-results/**",
     "playwright-report/**",
     "out/**",

@@ -17,6 +17,7 @@
     "verify:devnet-reservations": "node --env-file=.env.local --import tsx scripts/devnet-reservations.ts",
     "verify:devnet-sessions": "NEXT_PUBLIC_HUNT_V5_ENABLED=true node --env-file=.env.local --import tsx scripts/devnet-session-check.ts",
     "verify:extraction-live": "NEXT_PUBLIC_EXTRACTION_COMPETITION_ENABLED=true node --env-file=.env.local --import tsx scripts/devnet-extraction-live.ts",
+    "verify:staked-extraction": "node --env-file=.env.local --import tsx scripts/staked-extraction-release.ts",
     "extraction:organizer": "node --env-file=.env.local --import tsx scripts/extraction-organizer.ts"
   },
   "dependencies": {
