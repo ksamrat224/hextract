@@ -77,14 +77,33 @@ test("inventory decisions remain inside the modal and require an explicit keyboa
 
 test("navigation links look like buttons and work with Tab and Enter on a fresh visit", async ({page}) => {
   await page.goto("/");
-  const entry = page.getByRole("link",{name:"Try Extraction Practice",exact:true});
+  const entry = page.getByRole("link",{name:"Play Extraction Practice",exact:true});
   await tabTo(page,entry);
   expect(await entry.evaluate(el=>getComputedStyle(el).borderTopStyle)).toBe("solid");
   expect((await entry.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await page.keyboard.press("Enter"); await expect(page).toHaveURL(/\/extraction$/);
-  const back = page.getByRole("link",{name:"Back to hunt",exact:false});
+  const back = page.getByRole("link",{name:"All modes",exact:false});
   await tabTo(page,back); await page.keyboard.press("Enter");
-  await expect(page.getByRole("button",{name:"Play",exact:true})).toBeVisible();
+  await expect(page.getByRole("button",{name:"Play Hunt",exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Play Hunt",exact:true}).click();
+  await expect(page.getByRole("region",{name:"Six quest dungeon"})).toBeVisible();
+});
+
+for (const viewport of [{width:375,height:667},{width:844,height:390},{width:1280,height:720}]) test(`extraction is the visible primary landing action at ${viewport.width}x${viewport.height}`, async ({page}) => {
+  await page.setViewportSize(viewport);
+  await page.goto("/");
+  const primary = page.getByRole("link",{name:"Play Extraction Practice",exact:true});
+  const hunt = page.getByRole("button",{name:"Play Hunt",exact:true});
+  for (const action of [primary,hunt]) {
+    const box = (await action.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.x+box.width).toBeLessThanOrEqual(viewport.width);
+    expect(box.y+box.height).toBeLessThanOrEqual(viewport.height);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 for (const viewport of [{width:375,height:667},{width:768,height:900},{width:1280,height:720},{width:844,height:390}]) test(`pixel typography and complete dialog buttons at ${viewport.width}x${viewport.height}`, async ({page})=>{

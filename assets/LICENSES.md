@@ -21,6 +21,10 @@ Both fonts are self-hosted through Next.js font optimization. The dashboard adop
 
 The slime, next-step marker, spike tile and damage outline are original programmatic Phaser graphics authored for this repository. No third-party visual or sound asset is added. Existing door, player, floor and wall SVGs remain unchanged.
 
+## Dungeon atmosphere
+
+The stone rim, torchlight and embers are procedural graphics made for this repository; they add no image or audio assets. The optional renderer uses [three.js](https://threejs.org/) (MIT License, Copyright © 2010–2025 three.js authors; license included in the installed package). The original Phaser map and SVG artwork remain unchanged.
+
 ## Hextract logo
 
 `app/public/brand/hextract.png` is an unchanged copy of the Hextract branding image supplied by the project owner at `pictures/hextract.png`. It is used in the landing screen, dungeon header and browser icons. No third-party license or authorship is asserted. The existing hero art is unchanged.

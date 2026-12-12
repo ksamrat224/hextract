@@ -78,7 +78,7 @@ for (const reload of [false, true])
       }) as typeof crypto.getRandomValues;
     });
     await page.goto("/");
-    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
     const tracker = page.getByLabel("Daily route progress").first();
     await expect(tracker).toHaveText("0/3");
     await expect(page.locator(".hunt-route-ribbon")).toHaveCount(0);
@@ -116,7 +116,7 @@ for (const reload of [false, true])
         await expect(tracker).toHaveText(`${i + 1}/3`);
         if (reload && i === 0) {
           await page.reload();
-          await page.getByRole("button", { name: "Play", exact: true }).click();
+          await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
           await openDashboardPanel(page, "Journal");
           await expect(page.getByRole("dialog")).toContainText(
             "Unranked after recovery",
@@ -141,7 +141,7 @@ for (const reload of [false, true])
     await expect(page.getByRole("dialog")).toContainText("$98.00");
     expect((await read(page)).stamps[date].best).toBe(reload ? null : steps);
     await page.reload();
-    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
     await openDashboardPanel(page, "Journal");
     await expect(page.getByRole("dialog")).toContainText("1 daily stamps");
     expect((await read(page)).stamps[date].best).toBe(reload ? null : steps);
@@ -152,7 +152,7 @@ test("an off-route reveal visibly ends the optional route", async ({
 }) => {
   await page.clock.setFixedTime(new Date(`${date}T12:00:00Z`));
   await page.goto("/");
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
   await page.getByRole("button", { name: "Choose stake", exact: true }).click();
   await page.getByRole("button", { name: "Start hunt", exact: true }).click();
   const offRoute = QUESTS.find(

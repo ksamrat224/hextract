@@ -27,7 +27,7 @@ export default function Home() {
               HEXTRACT
             </b>
           </span>
-          <span className="q-brand-note">SIX QUESTS. THREE REVEALS.</span>
+          <span className="q-brand-note">SIX CHAMBERS. ONE WAY OUT.</span>
         </header>
       )}
       {playing ? (
@@ -43,18 +43,18 @@ export default function Home() {
             priority
           />
           <div className="quest-welcome-copy">
-            <p className="q-eyebrow">ONE STAKE. THREE DISCOVERIES.</p>
+            <p className="q-eyebrow">LOCAL PRACTICE · NO WALLET NEEDED</p>
             <h1 id="welcome-title">
-              Your path.
+              Enter the vault.
               <br />
-              <em>Your next quest.</em>
+              <em>Make it out.</em>
             </h1>
             <p>
-              Stake once. Hunt three of six guardians. Reveal your hidden loot.
+              Explore six chambers, carry your best two relics, and reach the portal before time runs out.
             </p>
             <div className="quest-play-actions">
-            <button className="q-button" onClick={() => setPlaying(true)}>
-              Play
+            <Link href="/extraction" className="q-button quest-primary-entry">
+              Play Extraction Practice
               <svg
                 aria-hidden="true"
                 width="20"
@@ -68,10 +68,12 @@ export default function Home() {
               >
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
+            </Link>
+            <button className="quest-secondary-entry" onClick={() => setPlaying(true)}>
+              Play Hunt
             </button>
-            <Link href="/extraction" className="extraction-entry">Try Extraction Practice</Link>
             </div>
-            <span className="q-demo">DEMO CREDITS · NO CASH VALUE</span>
+            <span className="q-demo">LOCAL DEMO GOLD · NO CASH VALUE</span>
             <Link href="/recovery">Recover an earlier V3 run ↗</Link>
           </div>
         </section>

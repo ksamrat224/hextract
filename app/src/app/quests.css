@@ -1301,8 +1301,12 @@
   align-items: stretch;
   gap: 12px;
 }
-.quest-play-actions > .q-button { flex: 0 1 180px; }
-.quest-play-actions > .extraction-entry {
+.quest-play-actions > .quest-primary-entry {
+  flex: 0 1 280px;
+  white-space: normal;
+}
+.quest-play-actions > .quest-secondary-entry {
+  flex: 0 1 180px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1316,14 +1320,14 @@
   text-align: center;
   text-decoration: none;
 }
-.quest-play-actions > .extraction-entry:hover { background: #342719; border-color: #efbd70; }
-.quest-play-actions > .extraction-entry:active { background: #48331c; }
+.quest-play-actions > .quest-secondary-entry:hover { background: #342719; border-color: #efbd70; }
+.quest-play-actions > .quest-secondary-entry:active { background: #48331c; }
 .quest-play-actions > :focus-visible { outline: 3px solid #ffd681; outline-offset: 3px; }
 @media (max-width: 700px) {
   .quest-play-actions { flex-direction: column; gap: 10px; }
-  .quest-play-actions > .q-button { flex: auto; }
-  .quest-play-actions > .extraction-entry { min-height: 48px; }
+  .quest-play-actions > :is(.quest-primary-entry, .quest-secondary-entry) { flex: auto; width: 100%; }
+  .quest-play-actions > .quest-secondary-entry { min-height: 48px; }
 }
 @media (max-height: 500px) and (min-width: 701px) {
-  .quest-play-actions > .extraction-entry { min-height: 48px; padding: 8px 14px; }
+  .quest-play-actions > .quest-secondary-entry { min-height: 48px; padding: 8px 14px; }
 }

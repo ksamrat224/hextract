@@ -1,12 +1,14 @@
 # Hextract
 
-**Live demo:** [Play Hextract](https://loot-or-loose-app.vercel.app/). The Vercel project builds from `app/`. Practice creates V6 hunts; normal Devnet creation remains V5 until manual Phantom verification is complete.
+**Live demo:** [Play Hextract](https://hextracts.vercel.app/). The Vercel project builds from `app/`. The current source makes Extraction Practice the main landing action and keeps Hunt as a separate mode; this is a temporary presentation change, **not** the intended wallet-staked core game, and it is not live until Vercel permits a new deployment. Hunt practice creates V6 hunts, while normal Devnet creation remains V5 until manual Phantom verification is complete.
 
-**Current UI: V6 rewards in new practice hunts; verified V5 rewards on devnet.** Stake once, explore six guardians, open three different quests and collect their combined random loot. New practice hunts average **95.55%** before cent rounding; existing V5 hunts retain **86.5%**. The compatible V6 program is deployed and live automated checks passed; `NEXT_PUBLIC_HUNT_V6_ENABLED=false` keeps normal devnet creation on V5 until guided Phantom verification passes. See [V6 release evidence](docs/DEVNET_V6_VERIFICATION.md). See [V6 economy and practice review](docs/HUNTS_V6.md), [V5 architecture](docs/HUNTS_V5.md), and [Nov 26 live session evidence and Phantom checklist](docs/DEVNET_SESSION_VERIFICATION.md). Earlier V3/V4 recovery remains at `/recovery` and `/recovery/quests`.
+**Hunt mode: V6 rewards in new practice hunts; verified V5 rewards on devnet.** Stake once, explore six guardians, open three different quests and collect their combined random loot. New practice hunts average **95.55%** before cent rounding; existing V5 hunts retain **86.5%**. The compatible V6 program is deployed and live automated checks passed; `NEXT_PUBLIC_HUNT_V6_ENABLED=false` keeps normal devnet creation on V5 until guided Phantom verification passes. See [V6 release evidence](docs/DEVNET_V6_VERIFICATION.md). See [V6 economy and practice review](docs/HUNTS_V6.md), [V5 architecture](docs/HUNTS_V5.md), and [Nov 26 live session evidence and Phantom checklist](docs/DEVNET_SESSION_VERIFICATION.md). Earlier V3/V4 recovery remains at `/recovery` and `/recovery/quests`.
 
 An optional **Daily Route** names three guardians each UTC day. The Journal button shows compact route progress; open the Journal for the three target names. Opening all three in any order and collecting earns a browser-local stamp; successful walking steps can set a personal best. Routes never change loot or credits, and recovered walking scores are unranked. See [the current gameplay roadmap](dungeon-upgrade-phases.md).
 
 The separate **Extraction Practice** mode has six walkable chambers, health, a two-item inventory, hazards, a three-minute timer and a portal. Local Daily Challenge records are browser data, not verified rankings. An isolated **onchain extraction candidate** uses MagicBlock ER gameplay and a Solana base-layer receipt for each terminal run. A fresh registered wallet completed three chambers, extraction and browser receipt collection on devnet in a controlled automated run; [Phase 5 evidence and limitations](docs/EXTRACTION_PHASE5.md) distinguish that from the still-pending manual Phantom check. The candidate uses a public deterministic seed, not extraction VRF. Normal-app extraction remains disabled. Earlier three-gate and wager prototypes remain available for recovery. All gold and credits are fictional; there are no real deposits or cash prizes.
+
+**Next core game:** wallet-staked Extraction, combining the chamber-and-portal loop with the existing fictional-credit ledger, is a separate [V2 design and rules prototype](docs/STAKED_EXTRACTION_V2.md). Its proposed gold-to-return schedule has tests, but the versioned run, authenticated randomness, settlement instructions and client are not implemented or deployed. The current Extraction candidate cannot safely be presented as the staked game.
 
 The [isolated Phase 5 preview](https://hextract-60e2kigjt-samratkarki225-1939s-projects.vercel.app/extraction/competition) is deployed with Vercel sign-in protection for a registered devnet wallet. Its current event ends December 6, 2026 at 06:46:50 UTC. The normal production app remains gated pending the manual Phantom walkthrough.
 
@@ -17,6 +19,7 @@ The [isolated Phase 5 preview](https://hextract-60e2kigjt-samratkarki225-1939s-p
 - [docs/QUESTS_V4.md](docs/QUESTS_V4.md) — historical single-quest V4 rules and recovery.
 - [docs/EXTRACTION_PRACTICE.md](docs/EXTRACTION_PRACTICE.md) — local chambers, hazards and records.
 - [docs/EXTRACTION_ONCHAIN.md](docs/EXTRACTION_ONCHAIN.md) — onchain candidate rules and trust boundaries.
+- [docs/STAKED_EXTRACTION_V2.md](docs/STAKED_EXTRACTION_V2.md) — proposed core wallet-staked Extraction and implementation boundary.
 - [docs/EXTRACTION_PHASE5.md](docs/EXTRACTION_PHASE5.md) — devnet evidence and manual acceptance checklist.
 - [docs/EXTRACTION_DEMO.md](docs/EXTRACTION_DEMO.md) — repeatable candidate recording sequence and disclosure.
 
@@ -36,7 +39,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000` and choose **Play** to stake once and open three of six quests with V6 practice rewards. V4 devnet is gated by `NEXT_PUBLIC_QUEST_V4_ENABLED=false`. The following describes the earlier game at `/recovery`: **Risk gates → Local practice** offers $2/$5/custom demo stakes and voluntary 1.25×/2×/3× gates with published odds. Movement is safe, and returns include the stake. Practice uses browser randomness and resets when its game context is discarded; it creates no blockchain receipt. The original free local and devnet game code remains in the repository but is hidden from the landing page.
+Open `http://localhost:3000` and choose **Play Extraction Practice** for the primary, wallet-free chamber-and-portal game. **Play Hunt** opens the separate three-quest game with V6 practice rewards; its Devnet creation remains on V5. V4 devnet is gated by `NEXT_PUBLIC_QUEST_V4_ENABLED=false`. The following describes the earlier game at `/recovery`: **Risk gates → Local practice** offers $2/$5/custom demo stakes and voluntary 1.25×/2×/3× gates with published odds. Movement is safe, and returns include the stake. Practice uses browser randomness and resets when its game context is discarded; it creates no blockchain receipt. The original free local and devnet game code remains in the repository but is hidden from the landing page.
 
 ## Verify the source
 

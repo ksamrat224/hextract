@@ -5,6 +5,7 @@ use ephemeral_rollups_sdk::ephem::MagicIntentBundleBuilder;
 use session_keys::{session_auth_or, Session, SessionError, SessionTokenV2};
 pub mod extraction;
 pub use extraction::*;
+pub mod extraction_stake;
 pub mod hunt;
 pub use hunt::*;
 pub mod quest;

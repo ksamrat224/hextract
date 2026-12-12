@@ -27,7 +27,7 @@ async function start(page: Page, buckets: number[] = [40, 0, 99]) {
     }) as typeof crypto.getRandomValues;
   }, buckets);
   await page.goto("/");
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
   await page.getByRole("button", { name: "Choose stake", exact: true }).click();
   await page.getByRole("button", { name: "Start hunt", exact: true }).click();
 }
@@ -145,13 +145,13 @@ for (const [width, height] of [
           document.documentElement.scrollHeight > innerHeight,
       );
     expect(await overflow()).toBe(false);
-    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
     await expect(
       page.getByRole("radio", { name: "Devnet", exact: true }),
     ).toBeDisabled();
     await expect
       .poll(
-        async () => (await page.locator("canvas").boundingBox())?.width ?? 0,
+        async () => (await page.locator(".game-canvas > canvas").boundingBox())?.width ?? 0,
       )
       .toBeGreaterThan(width === 375 ? 300 : 200);
     expect(await overflow()).toBe(false);
@@ -212,7 +212,7 @@ test("practice reload retains loot and completes the same pending draw", async (
     page.getByRole("dialog", { name: "Quest revealed" }),
   ).toBeVisible();
   await page.reload();
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
   await expect(page.getByLabel("Demo amounts")).toContainText("$0.80");
   await expect(page.getByLabel("Demo amounts")).toContainText("1/3");
   for (const step of approachPath(QUESTS[1], QUESTS[0]))
@@ -223,7 +223,7 @@ test("practice reload retains loot and completes the same pending draw", async (
     .getByRole("button", { name: "Open quest", exact: true })
     .click();
   await page.reload();
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
   await expect(page.getByLabel("Demo amounts")).toContainText("2/3");
   await expect(page.getByLabel("Demo amounts")).toContainText("$2.30");
   await expect(

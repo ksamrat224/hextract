@@ -440,7 +440,7 @@ async function fixture(page: Page, sessionControls = false) {
   });
   const connect = async () => {
     await page.goto("http://localhost:3102");
-    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
 
     await page.getByRole("radio", { name: "Devnet", exact: true }).check();
     await connectWallet(page);
@@ -514,7 +514,7 @@ test("V5 reload restores the same attempt and disconnect clears its state", asyn
     page.getByRole("button", { name: "Authorize gameplay session" }),
   ).toBeVisible();
   await page.reload();
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
 
   await page.getByRole("radio", { name: "Devnet", exact: true }).check();
   await connectWallet(page);
@@ -563,7 +563,7 @@ test("V5 ambiguous cancellation survives reload without resending", async ({
   ).toBeVisible();
   expect(game.uploads()).toBe(1);
   await page.reload();
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
 
   await page.getByRole("radio", { name: "Devnet", exact: true }).check();
   await connectWallet(page);
@@ -624,7 +624,7 @@ test("an unresolved V3 run blocks V5 preparation", async ({ page }) => {
   const game = await fixture(page);
   game.blockWithV3();
   await page.goto("http://localhost:3102");
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
   await page.getByRole("radio", { name: "Devnet", exact: true }).check();
   await connectWallet(page);
   await expect(
@@ -642,7 +642,7 @@ test("an unresolved V4 quest directs V5 players to its recovery route", async ({
   const game = await fixture(page);
   game.blockWithV4();
   await page.goto("http://localhost:3102");
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
   await page.getByRole("radio", { name: "Devnet", exact: true }).check();
   await connectWallet(page);
   await expect(

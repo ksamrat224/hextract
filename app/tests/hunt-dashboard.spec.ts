@@ -14,7 +14,7 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
     const game = page.getByRole("region", { name: "Six quest dungeon" });
     const cards = game.locator(".q-amounts > span");
     await expect(cards).toHaveCount(4);
@@ -79,7 +79,7 @@ test("desktop shortcuts only prefill the explicit start dialog", async ({
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
   await page
     .getByLabel("Quick stake amounts")
     .getByRole("button", { name: "$5", exact: true })
@@ -137,7 +137,7 @@ for (const pending of [false, true])
       );
     }, pending);
     await page.goto("/");
-    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
     await expect(
       page.locator('.hunt-progress-pips > i[data-complete="true"]'),
     ).toHaveCount(1);
@@ -149,7 +149,7 @@ for (const pending of [false, true])
       ).toBeVisible();
       await expect
         .poll(
-          async () => (await page.locator("canvas").boundingBox())?.width || 0,
+          async () => (await page.locator(".game-canvas > canvas").boundingBox())?.width || 0,
         )
         .toBeGreaterThanOrEqual(300);
     }
@@ -159,7 +159,7 @@ test("dashboard text, gold actions and focus colors meet contrast requirements",
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
   const ratios = await page.locator(".hunt-game").evaluate((el) => {
     const styles = getComputedStyle(el),
       canvas = document.createElement("canvas");

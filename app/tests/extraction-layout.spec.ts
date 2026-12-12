@@ -10,7 +10,7 @@ for(const [width,height] of [[375,667],[768,900],[1280,720],[844,390],[1920,1080
     }
     await page.goto("/extraction");
     await expect(page.getByRole("button",{name:active?"Hold to extract · E":"Start run",exact:true})).toBeVisible();
-    await page.locator("canvas").waitFor();
+    await page.locator(".extraction-board .game-canvas > canvas").waitFor();
     expect(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight && document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     const panel=page.locator(".extraction-panel");
     expect(await panel.evaluate(el=>el.scrollHeight<=el.clientHeight+1)).toBe(true);
