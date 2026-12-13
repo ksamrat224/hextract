@@ -20,6 +20,9 @@ app/.next-practice-tests/
 
 # Local design references; approved shipped assets live under app/public/brand/.
 /pictures/
+# Keep the downloaded KayKit source pack local. Only the curated arena subset ships.
+/app/public/models/dungeon/gltf/
+/app/public/models/dungeon/textures/
 app/.next-quest-tests/
 
 app/.next-live-hunts/

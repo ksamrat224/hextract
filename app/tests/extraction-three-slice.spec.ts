@@ -1,10 +1,26 @@
 import { expect, test } from "@playwright/test";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
 import { CHAMBERS } from "../src/game/extraction-chambers";
 import { extractionVisualState } from "../src/game/extraction-visual-state";
 import { INITIAL_DEMO } from "../src/game/model";
 import { EXTRACTION_V2_STORAGE } from "../src/game/extraction-practice-v2";
 
 test.use({ launchOptions: { args: ["--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } });
+
+test("curated KayKit arena models retain their binary and texture dependencies", () => {
+  const dir = resolve(process.cwd(), "public/models/dungeon/arena");
+  const models = readdirSync(dir).filter(file => file.endsWith(".gltf"));
+  expect(models.length).toBeGreaterThan(20);
+  for (const file of models) {
+    const gltf = JSON.parse(readFileSync(resolve(dir, file), "utf8")) as {
+      buffers: { uri: string }[]; images: { uri: string }[];
+    };
+    for (const { uri } of [...gltf.buffers, ...gltf.images]) {
+      expect(existsSync(resolve(dir, uri)), `${file} references ${uri}`).toBe(true);
+    }
+  }
+});
 
 test("visual adapter reflects confirmed state without changing it", () => {
   const state = { ...INITIAL_DEMO, x: 4, y: 3, opened: 1 };
@@ -26,9 +42,20 @@ for (const [width, height] of [[375, 667], [768, 900], [1280, 720], [844, 390], 
     const board = page.locator(".extraction-board .game-canvas");
     await expect(board).toHaveAttribute("data-renderer", "three");
     await expect(board.locator("canvas")).toHaveCount(1);
+    await expect(board.locator(".arena-door-label")).toHaveCount(6);
     const box = await board.boundingBox();
     expect(box!.width).toBeGreaterThanOrEqual(300);
     expect(box!.height).toBeGreaterThanOrEqual(200);
+    for (const label of await board.locator(".arena-door-label").all()) {
+      const marker = await label.boundingBox();
+      expect(marker!.x).toBeGreaterThanOrEqual(box!.x);
+      expect(marker!.y).toBeGreaterThanOrEqual(box!.y);
+      expect(marker!.x + marker!.width).toBeLessThanOrEqual(box!.x + box!.width);
+      expect(marker!.y + marker!.height).toBeLessThanOrEqual(box!.y + box!.height);
+    }
+    const playerMarker = await board.locator(".arena-player-label").boundingBox();
+    expect(playerMarker!.y).toBeGreaterThanOrEqual(box!.y);
+    expect(playerMarker!.y + playerMarker!.height).toBeLessThanOrEqual(box!.y + box!.height);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.getByRole("button", { name: "Start run" }).click();
     await expect(page.getByRole("status", { name: "Current location" })).toHaveText("Dungeon arena");
