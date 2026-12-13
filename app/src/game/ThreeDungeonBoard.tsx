@@ -2,11 +2,12 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html, OrthographicCamera } from "@react-three/drei";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { Direction } from "./model";
 import type { ExtractionVisualState } from "./extraction-visual-state";
 import { KayKitArena } from "./KayKitArena";
+import { AnimatedRogue } from "./AnimatedRogue";
 
 type Props = {
   state: ExtractionVisualState;
@@ -91,15 +92,8 @@ function Portal({ x, y, reduced }: { x: number; y: number; reduced: boolean }) {
   </group>;
 }
 
-function Explorer({ x, y, reduced, arena }: { x: number; y: number; reduced: boolean; arena: boolean }) {
+function ExplorerPlaceholder({ x, y, arena }: { x: number; y: number; arena: boolean }) {
   const group = useRef<THREE.Group>(null);
-  useFrame((_, delta) => {
-    if (!group.current) return;
-    const [targetX, , targetZ] = world(x, y);
-    const smoothing = reduced ? 1 : Math.min(1, delta * 12);
-    group.current.position.x = THREE.MathUtils.lerp(group.current.position.x, targetX, smoothing);
-    group.current.position.z = THREE.MathUtils.lerp(group.current.position.z, targetZ, smoothing);
-  });
   return <group ref={group} position={world(x, y)} scale={arena ? 1.3 : 1}>
     <mesh position={[0, 0.36, 0]}><coneGeometry args={[0.28, 0.72, 7]} /><meshStandardMaterial color="#5e464e" /></mesh>
     <mesh position={[0, 0.8, 0]}><sphereGeometry args={[0.17, 8, 6]} /><meshStandardMaterial color="#e3b88f" /></mesh>
@@ -109,7 +103,7 @@ function Explorer({ x, y, reduced, arena }: { x: number; y: number; reduced: boo
   </group>;
 }
 
-function Scene({ state, reduced }: { state: ExtractionVisualState; reduced: boolean }) {
+function Scene({ state, reduced, onReady, onAnimation }: { state: ExtractionVisualState; reduced: boolean; onReady: (ready: boolean) => void; onAnimation: (name: string) => void }) {
   const arena = state.entrances.length > 0;
   return <>
     <Camera />
@@ -130,7 +124,9 @@ function Scene({ state, reduced }: { state: ExtractionVisualState; reduced: bool
       <mesh position={[state.hazards.slime.x - 7.5, 0.12, state.hazards.slime.y - 4.5]}><sphereGeometry args={[0.28, 8, 6]} /><meshStandardMaterial color="#7a5ac1" emissive="#462973" emissiveIntensity={0.45} /></mesh>
       <mesh position={[state.hazards.spike.x - 7.5, 0.16, state.hazards.spike.y - 4.5]}><coneGeometry args={[0.3, 0.32, 5]} /><meshStandardMaterial color={state.hazards.phase === "Active" ? "#eb7173" : "#72717a"} /></mesh>
     </>}
-    <Explorer x={state.player.x} y={state.player.y} reduced={reduced} arena={arena} />
+    <Suspense fallback={<ExplorerPlaceholder x={state.player.x} y={state.player.y} arena={arena} />}>
+      <AnimatedRogue state={state} reduced={reduced} arena={arena} onReady={onReady} onAnimation={onAnimation} />
+    </Suspense>
   </>;
 }
 
@@ -140,6 +136,10 @@ export default function ThreeDungeonBoard({ state, onMove, onInteract, onFailure
   useEffect(() => { callbacks.current = { onMove, onInteract }; stateRef.current = state; }, [onMove, onInteract, state]);
   const lastMove = useRef(0);
   const reduced = useReducedMotion();
+  const [characterReady, setCharacterReady] = useState(false);
+  const [animation, setAnimation] = useState("loading");
+  const onReady = useCallback((ready: boolean) => setCharacterReady(ready), []);
+  const onAnimation = useCallback((name: string) => setAnimation(name), []);
   useEffect(() => {
     const keydown = (event: KeyboardEvent) => {
       if (!stateRef.current.active || document.querySelector("dialog[open],.wallet-adapter-dropdown-list-active")) return;
@@ -159,10 +159,10 @@ export default function ThreeDungeonBoard({ state, onMove, onInteract, onFailure
     return () => window.removeEventListener("keydown", keydown);
   }, []);
   return <>
-    <div className="game-canvas extraction-three-canvas" aria-label="Isometric dungeon map: use WASD or arrow keys to move" data-renderer="three">
+    <div className="game-canvas extraction-three-canvas" aria-label="Isometric dungeon map: use WASD or arrow keys to move" data-renderer="three" data-character-ready={characterReady} data-animation={animation}>
       <Canvas dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: "low-power", alpha: false }}
         onCreated={({ gl }) => gl.domElement.addEventListener("webglcontextlost", onFailure, { once: true })}>
-        <Scene state={state} reduced={reduced} />
+        <Scene state={state} reduced={reduced} onReady={onReady} onAnimation={onAnimation} />
       </Canvas>
     </div>
     <div className="touch-controls" aria-label="Touch game controls">

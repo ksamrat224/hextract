@@ -34,3 +34,9 @@ Only selected glTF models, their matching binary buffers and the shared `dungeon
 ## Hextract logo
 
 `app/public/brand/hextract.png` is an unchanged copy of the Hextract branding image supplied by the project owner at `pictures/hextract.png`. It is used in the landing screen, dungeon header and browser icons. No third-party license or authorship is asserted. The existing hero art is unchanged.
+
+## KayKit Adventurers Rogue
+
+The Practice-only 3D explorer uses selected files from **KayKit Adventurers Character Pack 2.0 FREE**, created and distributed by Kay Lousberg ([kaylousberg.com](https://www.kaylousberg.com/)). The supplied license is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and explicitly allows commercial use. Its full notice is copied to `assets/KayKit-Adventurers-License.txt`.
+
+Only `Rogue.glb`, the Rig Medium General and Movement Basic animation GLBs, and the dagger glTF with its binary and `rogue_texture.png` ship under `app/public/models/characters/rogue/`. The complete downloaded pack remains local and ignored by Git. The character is a visual layer only; it does not change movement or outcomes.

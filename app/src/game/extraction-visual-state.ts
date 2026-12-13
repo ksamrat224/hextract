@@ -13,6 +13,7 @@ export type ExtractionVisualState = {
   returnDoor: { x: number; y: number } | null;
   portal: { x: number; y: number } | null;
   hazards: HazardView | undefined;
+  run: { id: string; hp: number; status: "active" | "extracted" | "dead" | "timed_out" | "forfeited"; opened: number; carried: string; scene: number | null } | null;
 };
 
 export function extractionVisualState(
@@ -20,6 +21,7 @@ export function extractionVisualState(
   chamber: ChamberLayout | undefined,
   hazards: HazardView | undefined,
   portal: { x: number; y: number } | undefined,
+  run: ExtractionVisualState["run"] = null,
 ): ExtractionVisualState {
   return {
     map: chamber?.map ?? MAP,
@@ -40,5 +42,6 @@ export function extractionVisualState(
     returnDoor: chamber?.entrance ?? null,
     portal: portal ?? null,
     hazards,
+    run,
   };
 }

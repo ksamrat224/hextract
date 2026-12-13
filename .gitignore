@@ -23,6 +23,8 @@ app/.next-practice-tests/
 # Keep the downloaded KayKit source pack local. Only the curated arena subset ships.
 /app/public/models/dungeon/gltf/
 /app/public/models/dungeon/textures/
+# Preserve the complete downloaded character pack locally; ship only curated Rogue files.
+/app/public/models/characters/KayKit_Adventurers_2.0_FREE/
 app/.next-quest-tests/
 
 app/.next-live-hunts/
