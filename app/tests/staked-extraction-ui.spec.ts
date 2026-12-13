@@ -1,12 +1,18 @@
 import { test, expect } from "@playwright/test";
 
 test("enabled Devnet setup reaches the wallet-backed Extraction page", async ({ page }) => {
+  const hydrationErrors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" && message.text().includes("Hydration failed"))
+      hydrationErrors.push(message.text());
+  });
   await page.goto("http://localhost:3244/extraction/setup");
   await page.getByRole("button", { name: "Devnet" }).click();
   await page.getByRole("link", { name: /Continue to Devnet/ }).click();
   await expect(page).toHaveURL(/\/extraction\/staked$/);
   await expect(page.getByRole("heading", { name: "Connect for Devnet" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Select Wallet" })).toBeVisible();
+  expect(hydrationErrors).toEqual([]);
 });
 
 for (const [width, height] of [[375, 667], [844, 390], [1280, 720]]) {

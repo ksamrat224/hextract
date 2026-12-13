@@ -17,6 +17,11 @@ test("the desktop atmosphere stays decorative during hunt input and dialog use",
 });
 
 test("failed desktop WebGL and small screens retain the CSS frame and playable Phaser board", async ({ page }) => {
+  const rendererErrors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" && message.text().includes("THREE.WebGLRenderer"))
+      rendererErrors.push(message.text());
+  });
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...args: unknown[]) {
@@ -36,6 +41,7 @@ test("failed desktop WebGL and small screens retain the CSS frame and playable P
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.setViewportSize({ width: 844, height: 390 });
   await expect(board.locator(".dungeon-atmosphere-layer canvas")).toHaveCount(0);
+  expect(rendererErrors).toEqual([]);
 });
 
 test("reduced motion stays static and the atmosphere is absent from competition", async ({ page }) => {

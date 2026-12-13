@@ -27,7 +27,18 @@ export function DungeonAtmosphere() {
       try {
         const THREE = await import("three");
         if (current !== generation) return;
+        // Renderer construction logs a console error before throwing when WebGL
+        // is unavailable. Probe once and hand the same context to Three instead.
+        const canvas = document.createElement("canvas");
+        const webglContext = canvas.getContext("webgl2", {
+          alpha: true,
+          antialias: false,
+          powerPreference: "low-power",
+        });
+        if (!webglContext) return;
         const renderer = new THREE.WebGLRenderer({
+          canvas,
+          context: webglContext,
           alpha: true,
           antialias: false,
           powerPreference: "low-power",
