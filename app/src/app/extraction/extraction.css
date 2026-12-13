@@ -276,6 +276,30 @@
   .extraction-staked .extraction-board .game-canvas { flex:none; height:230px; min-height:230px; }
   .extraction-staked .extraction-panel { min-height:300px; overflow:auto; }
 }
+
+/* Practice V2 visual slice: protect the playable board from flex/grid collapse. */
+.extraction-v2 .extraction-board .game-canvas { width:100%; min-height:200px; }
+.extraction-v2 .extraction-board .extraction-three-canvas { overflow:hidden; background:#15131b; }
+.extraction-v2 .arena-door-label { color:#fff6dc; background:#141016e8; border:1px solid #c99b5d; border-radius:3px; padding:1px 3px; font-family:var(--font-silkscreen), monospace; font-size:11px; line-height:1; white-space:nowrap; box-shadow:0 1px 5px #000a; }
+.extraction-v2 .arena-player-label { color:#17110b; background:#f6bf68; border:1px solid #fff2bf; border-radius:3px; padding:2px 4px; font-family:var(--font-silkscreen), monospace; font-size:10px; line-height:1; white-space:nowrap; box-shadow:0 1px 8px #f6a44888; }
+.extraction-v2 .extraction-board .extraction-renderer-loading { background:#15131b; }
+.extraction-v2 .extraction-renderer-note { flex:none; margin:0 0 8px; padding:8px 12px; border:1px solid #876334; border-radius:8px; background:#302315; color:#ffe0a0; font-size:12px; line-height:1.4; }
+.extraction-v2 .extraction-three-canvas canvas { display:block; width:100%; height:100%; }
+.extraction-v2 .touch-interact { white-space:nowrap; font-size:10px; padding-inline:8px; min-width:96px; }
+@media (max-width:500px) { .extraction-v2 .touch-interact span { display:none; } }
+@media (max-width:800px) {
+  .extraction-shell.extraction-v2 { height:auto; min-height:100dvh; overflow:visible; }
+  .extraction-v2 .extraction-layout { flex:none; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto; }
+  .extraction-v2 .extraction-board { min-height:0; overflow:visible; }
+  .extraction-v2 .extraction-board .game-canvas { flex:none; height:auto; min-height:200px; aspect-ratio:8/5; }
+  .extraction-v2 .extraction-panel { min-height:0; overflow:visible; }
+}
+@media (max-height:500px) and (min-width:801px) {
+  .extraction-shell.extraction-v2 { height:auto; min-height:100dvh; overflow:visible; }
+  .extraction-v2 .extraction-layout { flex:none; }
+  .extraction-v2 .extraction-board .game-canvas { flex:none; height:auto; aspect-ratio:8/5; }
+  .extraction-v2 .extraction-panel { overflow:visible; }
+}
 @media (max-height:500px) { .extraction-competition .extraction-header h1 { font-size: 14px; } }
 .extraction-competition .extraction-intro > button {
   flex: none; min-width: 124px; padding: 6px 10px; font-size: 10px;

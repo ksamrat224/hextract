@@ -25,6 +25,18 @@ The slime, next-step marker, spike tile and damage outline are original programm
 
 The stone rim, torchlight and embers are procedural graphics made for this repository; they add no image or audio assets. The optional renderer uses [three.js](https://threejs.org/) (MIT License, Copyright © 2010–2025 three.js authors; license included in the installed package). The original Phaser map and SVG artwork remain unchanged.
 
+## KayKit dungeon arena
+
+The Practice-only 3D arena uses a curated subset of **KayKit: Dungeon Asset Pack 1.1 FREE**, created and distributed by Kay Lousberg ([kaylousberg.com](https://www.kaylousberg.com/)). The supplied pack license is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and explicitly permits personal, educational and commercial projects. Credit is encouraged but not required. A copy of the supplied notice is at `assets/KayKit-Dungeon-License.txt`; the complete source-asset inventory is in `docs/KAYKIT_ASSET_INVENTORY.md`.
+
+Only selected glTF models, their matching binary buffers and the shared `dungeon_texture.png` atlas under `app/public/models/dungeon/arena/` are distributed. The full downloaded pack under the sibling `gltf/` and `textures/` folders is kept local and ignored by Git. The licensed assets do not include a portal or explorer character; those remain original procedural visuals in the current slice.
+
 ## Hextract logo
 
 `app/public/brand/hextract.png` is an unchanged copy of the Hextract branding image supplied by the project owner at `pictures/hextract.png`. It is used in the landing screen, dungeon header and browser icons. No third-party license or authorship is asserted. The existing hero art is unchanged.
+
+## KayKit Adventurers Rogue
+
+The Practice-only 3D explorer uses selected files from **KayKit Adventurers Character Pack 2.0 FREE**, created and distributed by Kay Lousberg ([kaylousberg.com](https://www.kaylousberg.com/)). The supplied license is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and explicitly allows commercial use. Its full notice is copied to `assets/KayKit-Adventurers-License.txt`.
+
+Only `Rogue.glb`, the Rig Medium General and Movement Basic animation GLBs, and the dagger glTF with its binary and `rogue_texture.png` ship under `app/public/models/characters/rogue/`. The complete downloaded pack remains local and ignored by Git. The character is a visual layer only; it does not change movement or outcomes.

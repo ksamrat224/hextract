@@ -55,12 +55,19 @@ test("Extraction setup keeps its back control beside the centered mode card", as
   expect(Math.abs(card!.x+card!.width/2-960)).toBeLessThan(2);
 });
 for(const [width,height] of [[375,667],[768,900],[1280,720],[844,390],[1920,1080]])
-  test(`V2 Practice setup and board avoid overflow at ${width}x${height}`,async({page})=>{
+  test(`V2 Practice board stays playable at ${width}x${height}`,async({page})=>{
     await page.setViewportSize({width,height});await page.emulateMedia({reducedMotion:"reduce"});
     await page.goto("/extraction/v2");
     await expect(page.getByRole("button",{name:"Start run"})).toBeVisible();
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight)).toBe(true);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    const board=await page.locator(".extraction-board .game-canvas").boundingBox();
+    expect(board).not.toBeNull();
+    expect(board!.width).toBeGreaterThanOrEqual(300);
+    expect(board!.height).toBeGreaterThanOrEqual(200);
     await page.getByRole("button",{name:"Start run"}).click();
     await expect(page.getByRole("button",{name:"Forfeit run"})).toBeVisible();
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight)).toBe(true);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    const activeBoard=await page.locator(".extraction-board .game-canvas").boundingBox();
+    expect(activeBoard!.width).toBeGreaterThanOrEqual(300);
+    expect(activeBoard!.height).toBeGreaterThanOrEqual(200);
   });
