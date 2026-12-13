@@ -1,10 +1,14 @@
 "use client";
-import type { KeyboardEvent } from "react";
+import { useSyncExternalStore, type KeyboardEvent } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 
 /** Keep the adapter's wallet actions; supply keyboard navigation for its menu. */
+const subscribeToMount = () => () => {};
+const clientMounted = () => true;
+const serverMounted = () => false;
 export function HuntWalletCard() {
+  const mounted = useSyncExternalStore(subscribeToMount, clientMounted, serverMounted);
   const { connected, connecting } = useWallet();
   const handleKeys = (event: KeyboardEvent<HTMLDivElement>) => {
     const card = event.currentTarget;
@@ -85,15 +89,23 @@ export function HuntWalletCard() {
     >
       <div className="hunt-wallet-caption">
         <span>
-          {connected
+          {!mounted
+            ? "Connect a devnet wallet"
+            : connected
             ? "Wallet connected"
             : connecting
             ? "Connecting wallet…"
             : "Connect a devnet wallet"}
         </span>
-        <i data-connected={connected} aria-hidden="true" />
+        <i data-connected={mounted && connected} aria-hidden="true" />
       </div>
-      <WalletMultiButton />
+      {mounted ? (
+        <WalletMultiButton />
+      ) : (
+        <button type="button" className="wallet-adapter-button" disabled>
+          Loading wallet…
+        </button>
+      )}
     </div>
   );
 }

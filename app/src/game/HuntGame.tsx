@@ -1072,6 +1072,7 @@ export function HuntGame() {
         <div className="q-world">
           <div className="q-board">
             <PhaserBoard
+              atmosphere
               state={board}
               exploration={{ tiles: discovery.tiles }}
               onMove={move}

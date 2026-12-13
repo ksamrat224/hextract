@@ -13,7 +13,7 @@ const scope = "loot-discovery:v1:practice";
 const moves = ["Move up", "Move right", "Move down", "Move left"];
 async function enter(page: Page) {
   await page.goto("/");
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
 }
 async function journal(page: Page) {
   await openDashboardPanel(page, "Journal");
@@ -72,7 +72,7 @@ test("guide follows actual actions, dismissal persists and journal can replay it
   await expect(page.getByLabel("Hunt guide")).toContainText("Choose a stake");
   await page.getByRole("button", { name: "Dismiss guide" }).click();
   await page.reload();
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
   await expect(page.getByLabel("Hunt guide")).toHaveCount(0);
   const dialog = await journal(page);
   await dialog.getByRole("button", { name: "Replay guide" }).click();
@@ -167,7 +167,7 @@ for (const [name, ids] of [
     await page.keyboard.press("Escape");
     await expectDashboardFocus(page, "Journal");
     await page.reload();
-    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
     await expect(await journal(page)).toContainText("3/6");
     await expect(
       page.getByRole("dialog").getByText("Earned", { exact: true }),
@@ -190,7 +190,7 @@ test("map discovery survives reload and resets on a new practice hunt", async ({
     .toBeGreaterThan(first.tiles.length);
   const explored = await savedMap(page);
   await page.reload();
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
   await expect
     .poll(async () => (await savedMap(page))?.hunt)
     .toBe(explored.hunt);

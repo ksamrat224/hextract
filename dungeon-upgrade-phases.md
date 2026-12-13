@@ -1,5 +1,7 @@
 # Hextract — Current Hunt Gameplay Roadmap
 
+**Direction updated December 12, 2026:** Extraction is the intended core game; Hunt is now a labeled legacy route. The [Staked Extraction V2 implementation](docs/STAKED_EXTRACTION_V2.md) adds repeatable versioned run/ticket/receipt accounts, the shared fictional-credit ledger, room VRF, no run countdown, Practice simulated credits and a gated Devnet client. The compatible V2 program is **deployed on Devnet** and one fresh-wallet VRF, early extraction and collection lifecycle is verified. V2 creation is **not enabled** in the normal app pending broader scenario coverage and manual Phantom verification. The existing Hunt remains available for current Devnet play and recovery.
+
 ## Current baseline (November 30, 2026)
 
 The active game is the V5/V6 hunt: stake once, walk to any three distinct guardians, reveal independent rewards from a shared pool, and collect once. V6 practice and the compatible deployed program already exist. Normal devnet creation remains V5 until required manual Phantom verification passes. See [V6 status](docs/HUNTS_V6.md).

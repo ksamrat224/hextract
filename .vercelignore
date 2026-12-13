@@ -1,0 +1,12 @@
+.git/
+.vercel/
+.next/
+app/.next*/
+node_modules/
+app/node_modules/
+target/
+app/test-results/
+app/playwright-report/
+pictures/
+.env.local
+app/.env.local

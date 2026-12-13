@@ -15,6 +15,7 @@ import { GATES } from "./wager-rules";
 import { GUARDIANS } from "./hunt-discovery";
 import type { HazardView } from "./extraction-hazards";
 import type { ChamberLayout } from "./extraction-chambers";
+import { DungeonAtmosphere } from "./DungeonAtmosphere";
 
 type Props = {
   state: DemoState;
@@ -28,6 +29,7 @@ type Props = {
   portal?: { x: number; y: number };
   chamber?: ChamberLayout;
   extractionHazards?: HazardView;
+  atmosphere?: boolean;
 };
 
 export function PhaserBoard({
@@ -42,6 +44,7 @@ export function PhaserBoard({
   portal,
   chamber,
   extractionHazards,
+  atmosphere = false,
 }: Props) {
   const hazardRef = useRef(extractionHazards);
   hazardRef.current = extractionHazards;
@@ -428,10 +431,12 @@ export function PhaserBoard({
     <>
       <div
         ref={host}
-        className="game-canvas"
+        className={`game-canvas${atmosphere ? " has-dungeon-atmosphere" : ""}`}
         aria-description={extractionHazards ? `Spikes at 7,4: ${extractionHazards.phase}. Slime at ${extractionHazards.slime.x},${extractionHazards.slime.y}; next tile ${extractionHazards.next.x},${extractionHazards.next.y}.` : undefined}
         aria-label={chamber ? `${chamber.object} chamber: use WASD or arrow keys to move` : "Dungeon map: use WASD or arrow keys to move"}
-      />
+      >
+        {atmosphere && <DungeonAtmosphere />}
+      </div>
       <div className="touch-controls" aria-label="Touch game controls">
         <div className="touch-pad">
           <button aria-label="Move up" onClick={() => onMove(0)}>

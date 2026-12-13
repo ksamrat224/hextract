@@ -27,7 +27,7 @@ for (const [width,height] of [[375,667],[768,900],[1280,720],[844,390]]) {
     await expect(recap.locator(".extraction-score > strong")).toHaveText("44");
     const replayBounds=await recap.getByRole("button",{name:"Play again"}).boundingBox();
     expect(replayBounds!.y+replayBounds!.height).toBeLessThanOrEqual(height);
-    await page.locator("canvas").waitFor();
+    await page.locator(".extraction-board .game-canvas > canvas").waitFor();
     await page.screenshot({path:`/tmp/extraction-result-ready-${width}.png`,fullPage:true});
     expect(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight && document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     expect(await page.locator(".extraction-panel").evaluate(el=>el.scrollHeight<=el.clientHeight+1)).toBe(true);

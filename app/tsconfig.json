@@ -42,7 +42,9 @@
     ".next-quest-tests/types/**/*.ts",
     ".next-quest-tests/dev/types/**/*.ts",
     ".next-live-hunts/types/**/*.ts",
-    ".next-live-hunts/dev/types/**/*.ts"
+    ".next-live-hunts/dev/types/**/*.ts",
+    ".next-staked-v2-candidate/types/**/*.ts",
+    ".next-staked-v2-candidate/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

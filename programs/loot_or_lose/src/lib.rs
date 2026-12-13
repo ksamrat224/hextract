@@ -5,6 +5,9 @@ use ephemeral_rollups_sdk::ephem::MagicIntentBundleBuilder;
 use session_keys::{session_auth_or, Session, SessionError, SessionTokenV2};
 pub mod extraction;
 pub use extraction::*;
+pub mod extraction_stake;
+pub mod staked_extraction;
+pub use staked_extraction::*;
 pub mod hunt;
 pub use hunt::*;
 pub mod quest;
@@ -83,6 +86,42 @@ fn expire_if_needed(run: &mut RunState) -> Result<bool> {
 #[program]
 pub mod loot_or_lose {
     use super::*;
+
+    pub fn create_staked_extraction_v2(ctx: Context<CreateStakedExtraction>, index:u64, stake:u64) -> Result<()> {
+        staked_extraction::create_staked_extraction(ctx,index,stake)
+    }
+    pub fn delegate_staked_extraction_v2(ctx: Context<DelegateStakedExtraction>, index:u64) -> Result<()> {
+        staked_extraction::delegate_staked_extraction(ctx,index)
+    }
+    pub fn authorize_staked_extraction_v2(ctx: Context<WalletStakedExtraction>, index:u64, signer:Pubkey, expires:i64) -> Result<()> {
+        staked_extraction::authorize_staked_extraction(ctx,index,signer,expires)
+    }
+    pub fn revoke_staked_extraction_v2(ctx: Context<WalletStakedExtraction>, index:u64) -> Result<()> {
+        staked_extraction::revoke_staked_extraction(ctx,index)
+    }
+    #[session_auth_or(ctx.accounts.run.authority == ctx.accounts.signer.key(), SessionError::InvalidToken)]
+    pub fn staked_extraction_action_v2(ctx: Context<UpdateStakedExtraction>, index:u64, nonce:u64, action:ExtractionCommand) -> Result<()> {
+        staked_extraction::action_staked_extraction(ctx,index,nonce,action)
+    }
+    #[session_auth_or(ctx.accounts.run.authority == ctx.accounts.signer.key(), SessionError::InvalidToken)]
+    pub fn request_staked_loot_v2(ctx: Context<RequestStakedLoot>, index:u64, nonce:u64) -> Result<()> {
+        staked_extraction::request_staked_loot(ctx,index,nonce)
+    }
+    pub fn resolve_staked_loot(ctx: Context<ResolveStakedLoot>, randomness:[u8;32], index:u64, request_nonce:u64, room:u8, slot:u8) -> Result<()> {
+        staked_extraction::resolve_staked_loot_handler(ctx,randomness,index,request_nonce,room,slot)
+    }
+    pub fn cancel_staked_extraction_v2(ctx: Context<WalletStakedExtraction>, index:u64) -> Result<()> {
+        staked_extraction::cancel_staked_extraction(ctx,index)
+    }
+    pub fn forfeit_staked_extraction_v2(ctx: Context<WalletStakedExtraction>, index:u64) -> Result<()> {
+        staked_extraction::forfeit_staked_extraction(ctx,index)
+    }
+    pub fn finalize_staked_extraction_v2(ctx: Context<FinalizeStakedExtraction>, index:u64) -> Result<()> {
+        staked_extraction::finalize_staked_extraction(ctx,index)
+    }
+    pub fn collect_staked_extraction_v2(ctx: Context<CollectStakedExtraction>, index:u64) -> Result<()> {
+        staked_extraction::collect_staked_extraction(ctx,index)
+    }
 
     pub fn create_extraction_event(
         ctx: Context<CreateExtractionEvent>,

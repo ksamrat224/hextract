@@ -4,16 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { HuntGame } from "@/game/HuntGame";
 export default function Home() {
-  const [playing, setPlaying] = useState(false);
+  const [legacyHunt,setLegacyHunt] = useState(false);
   return (
-    <main
-      className={`quest-shell ${
-        playing
-          ? "quest-shell-playing hunt-dashboard-shell"
-          : "quest-shell-welcome"
-      }`}
-    >
-      {!playing && (
+    <main className={`quest-shell ${legacyHunt?"quest-shell-playing hunt-dashboard-shell":"quest-shell-welcome"}`}>
+      {legacyHunt ? <HuntGame /> : <>
         <header className="quest-brand">
           <span>
             <Image
@@ -27,12 +21,8 @@ export default function Home() {
               HEXTRACT
             </b>
           </span>
-          <span className="q-brand-note">SIX QUESTS. THREE REVEALS.</span>
+          <span className="q-brand-note">SIX CHAMBERS. ONE WAY OUT.</span>
         </header>
-      )}
-      {playing ? (
-        <HuntGame />
-      ) : (
         <section className="quest-welcome" aria-labelledby="welcome-title">
           <Image
             className="quest-hero"
@@ -43,18 +33,18 @@ export default function Home() {
             priority
           />
           <div className="quest-welcome-copy">
-            <p className="q-eyebrow">ONE STAKE. THREE DISCOVERIES.</p>
+            <p className="q-eyebrow">LOCAL PRACTICE · NO WALLET NEEDED</p>
             <h1 id="welcome-title">
-              Your path.
+              Enter the vault.
               <br />
-              <em>Your next quest.</em>
+              <em>Make it out.</em>
             </h1>
             <p>
-              Stake once. Hunt three of six guardians. Reveal your hidden loot.
+              Stake once, explore six chambers, carry your best two relics, and make it to the portal. Practice is free; Devnet uses fictional demo credits.
             </p>
             <div className="quest-play-actions">
-            <button className="q-button" onClick={() => setPlaying(true)}>
-              Play
+            <Link href="/extraction/setup" className="q-button quest-primary-entry">
+              Play Extraction
               <svg
                 aria-hidden="true"
                 width="20"
@@ -68,14 +58,15 @@ export default function Home() {
               >
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
-            </button>
-            <Link href="/extraction" className="extraction-entry">Try Extraction Practice</Link>
+            </Link>
+            <button className="quest-secondary-entry" onClick={()=>setLegacyHunt(true)}>Play Hunt</button>
             </div>
-            <span className="q-demo">DEMO CREDITS · NO CASH VALUE</span>
+            <span className="q-demo">LOCAL DEMO GOLD · NO CASH VALUE</span>
+            <Link href="/hunt">Legacy Hunt route ↗</Link>
             <Link href="/recovery">Recover an earlier V3 run ↗</Link>
           </div>
         </section>
-      )}
+      </>}
     </main>
   );
 }

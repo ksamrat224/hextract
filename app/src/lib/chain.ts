@@ -9,6 +9,7 @@ import {
   Connection,
   Keypair,
   PublicKey,
+  SYSVAR_CLOCK_PUBKEY,
   SystemProgram,
   Transaction,
   type TransactionSignature,
@@ -75,6 +76,23 @@ export type GameSession = {
 };
 export const SESSION_TOP_UP_LAMPORTS = 2_000_000;
 export const SESSION_LIFETIME_SECONDS = 240;
+// The program allows at most 240 seconds from Solana's Clock, not the browser clock.
+// Leave room for confirmed-RPC lag and transaction construction before simulation.
+export const SESSION_CLOCK_MARGIN_SECONDS = 15;
+export function sessionExpiryFromClusterTime(clusterTime: number): number {
+  if (!Number.isSafeInteger(clusterTime) || clusterTime <= 0)
+    throw new Error("Invalid Solana clock; gameplay session was not created");
+  return clusterTime + SESSION_LIFETIME_SECONDS - SESSION_CLOCK_MARGIN_SECONDS;
+}
+async function clusterUnixTime(): Promise<number> {
+  const info = await rpcDeadline(base.getAccountInfo(SYSVAR_CLOCK_PUBKEY, "confirmed"));
+  if (!info || info.data.length !== 40)
+    throw new Error("Could not read the Solana clock; gameplay session was not created");
+  const timestamp = Number(info.data.readBigInt64LE(32));
+  if (!Number.isSafeInteger(timestamp) || timestamp <= 0)
+    throw new Error("Invalid Solana clock; gameplay session was not created");
+  return timestamp;
+}
 export async function rpcDeadline<T>(
   operation: Promise<T>,
   milliseconds = 15000
@@ -350,7 +368,8 @@ export async function buildGameSession(wallet: AnchorWallet): Promise<{
       process.env.NEXT_PUBLIC_WAGER_V3_ENABLED === "true" ||
       process.env.NEXT_PUBLIC_QUEST_V4_ENABLED === "true" ||
       process.env.NEXT_PUBLIC_HUNT_V5_ENABLED === "true" ||
-      process.env.NEXT_PUBLIC_EXTRACTION_COMPETITION_ENABLED === "true"
+      process.env.NEXT_PUBLIC_EXTRACTION_COMPETITION_ENABLED === "true" ||
+      process.env.NEXT_PUBLIC_STAKED_EXTRACTION_V2_ENABLED === "true"
     )
   ) {
     throw new Error(
@@ -360,7 +379,7 @@ export async function buildGameSession(wallet: AnchorWallet): Promise<{
   const { SessionTokenManager } = await import("@magicblock-labs/gum-sdk");
   const manager = new SessionTokenManager(wallet, base);
   const signer = Keypair.generate();
-  const expiresAt = Math.floor(Date.now() / 1000) + SESSION_LIFETIME_SECONDS;
+  const expiresAt = sessionExpiryFromClusterTime(await clusterUnixTime());
   const token = PublicKey.findProgramAddressSync(
     [
       Buffer.from("session_token_v2"),

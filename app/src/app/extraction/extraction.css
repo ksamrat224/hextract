@@ -1,7 +1,7 @@
 .extraction-shell { min-height: 100dvh; padding: 20px max(16px, calc((100vw - 1500px)/2)); background: #100c09; color: #f6eee2; font-family: var(--font-hunt-body), sans-serif; }
 .extraction-header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
 .extraction-header h1 { margin:4px 0; font-size:clamp(22px,2vw,30px); }
-.extraction-header a, .extraction-entry { color:#f0be68; }
+.extraction-header a { color:#f0be68; }
 .extraction-kicker { color:#e2ae58; font-size:11px; letter-spacing:.12em; }
 .extraction-intro { color:#c3b5a4; font-size:13px; margin:8px 0 14px; }
 .extraction-warning { color:#ffca78; }
@@ -77,6 +77,18 @@
   outline-offset: 3px;
 }
 .extraction-shell button:disabled { opacity: .55; cursor: not-allowed; }
+.extraction-stake-label { display:grid; gap:8px; margin:14px 0; color:#d8c8b4; font-size:13px; }
+.extraction-stake-label input { width:100%; min-height:44px; padding:10px 12px; border:1px solid #997443; border-radius:8px; background:#110d0a; color:#f6eee2; font:400 16px var(--font-hunt-display),monospace; }
+.extraction-stake-label input:focus-visible { outline:3px solid #ffd681; outline-offset:2px; }
+.extraction-payout-rules { margin:14px 0; border:1px solid #624e35; border-radius:8px; padding:12px; color:#d8c8b4; font-size:13px; line-height:1.5; }
+.extraction-payout-rules summary { cursor:pointer; color:#f0be68; font-weight:700; }
+.extraction-setup { gap:20px; padding-block:clamp(24px,7vh,80px); }
+.extraction-setup > .extraction-panel { width:100%; max-height:none; overflow:visible; }
+.extraction-setup h1 { font:400 clamp(20px,4vw,34px)/1.45 var(--font-hunt-display),monospace; overflow-wrap:anywhere; }
+.extraction-setup-modes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:22px 0; }
+.extraction-setup-modes button[aria-pressed="true"] { color:#1a1108; background:#e6ad55; border-color:#f0be68; }
+.extraction-setup-primary { display:flex; margin:18px 0; background:#e6ad55; color:#1a1108; border-color:#f0be68; }
+.legacy-hunt-return { display:inline-flex; margin:8px 24px; padding:8px 12px; border:1px solid #624e35; border-radius:8px; color:#efbd70; text-decoration:none; }
 .extraction-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .extraction-actions > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .extraction-dialog { padding: 24px; }
@@ -123,6 +135,9 @@
 /* The board and action panel share the remaining viewport, as in the hunt. */
 .extraction-shell { box-sizing: border-box; height: 100dvh; min-height: 0; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
 .extraction-shell > * { flex-shrink: 0; }
+/* Setup is a scrollable, centered entry page, not the fixed-height game shell. */
+.extraction-shell.extraction-setup { display:grid; grid-template-columns:minmax(0,620px); justify-content:center; justify-items:stretch; align-content:start; height:auto; min-height:100dvh; overflow:visible; gap:20px; }
+.extraction-shell.extraction-setup > .extraction-back { justify-self:start; width:auto; max-width:none; }
 .extraction-intro { margin: 0; }
 .extraction-stats { margin: 0; }
 .extraction-layout { flex: 1; min-height: 0; }
@@ -244,6 +259,23 @@
 .extraction-competition .extraction-panel { overflow-y: auto; }
 .extraction-competition [role="alert"] { overflow-wrap: anywhere; color: #ffd681; }
 .extraction-competition a:focus-visible { outline: 3px solid #ffd681; outline-offset: 3px; }
+.extraction-staked .extraction-intro { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+@media (max-width: 800px) and (min-height: 501px) {
+  /* Wallet setup and recovery need room below the playable board on phones. */
+  .extraction-shell.extraction-staked { height:auto; min-height:100dvh; overflow:visible; }
+  .extraction-staked .extraction-intro { flex-wrap:wrap; }
+  .extraction-staked .extraction-layout { display:flex; flex-direction:column; flex:none; }
+  .extraction-staked .extraction-board { flex:none; }
+  .extraction-staked .extraction-board .game-canvas { flex:none; height:clamp(190px,56vw,300px); min-height:190px; }
+  .extraction-staked .extraction-panel { flex:none; overflow:visible; }
+}
+@media (max-height: 500px) {
+  .extraction-shell.extraction-staked { height:auto; min-height:100dvh; overflow:visible; }
+  .extraction-staked .extraction-intro { flex-wrap:wrap; }
+  .extraction-staked .extraction-layout { flex:none; min-height:300px; }
+  .extraction-staked .extraction-board .game-canvas { flex:none; height:230px; min-height:230px; }
+  .extraction-staked .extraction-panel { min-height:300px; overflow:auto; }
+}
 @media (max-height:500px) { .extraction-competition .extraction-header h1 { font-size: 14px; } }
 .extraction-competition .extraction-intro > button {
   flex: none; min-width: 124px; padding: 6px 10px; font-size: 10px;

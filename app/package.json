@@ -17,6 +17,7 @@
     "verify:devnet-reservations": "node --env-file=.env.local --import tsx scripts/devnet-reservations.ts",
     "verify:devnet-sessions": "NEXT_PUBLIC_HUNT_V5_ENABLED=true node --env-file=.env.local --import tsx scripts/devnet-session-check.ts",
     "verify:extraction-live": "NEXT_PUBLIC_EXTRACTION_COMPETITION_ENABLED=true node --env-file=.env.local --import tsx scripts/devnet-extraction-live.ts",
+    "verify:staked-extraction": "node --env-file=.env.local --import tsx scripts/staked-extraction-release.ts",
     "extraction:organizer": "node --env-file=.env.local --import tsx scripts/extraction-organizer.ts"
   },
   "dependencies": {
@@ -30,7 +31,8 @@
     "next": "16.4.6",
     "phaser": "3.90.0",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "three": "0.181.2"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
@@ -38,6 +40,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "0.181.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",

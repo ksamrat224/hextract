@@ -162,7 +162,7 @@ for (const version of [5, 6])
       }
     }, version);
     await page.goto("/");
-    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
     await expect(page.getByLabel("Demo amounts")).toContainText("2/3");
     const loot = version === 5 ? "$3.83" : "$2.30";
     await expect(page.getByLabel("Demo amounts")).toContainText(loot);
@@ -176,7 +176,7 @@ for (const version of [5, 6])
     await expect(rules).toContainText(version === 5 ? "86.5%" : "95.55%");
     await page.keyboard.press("Escape");
     await page.reload();
-    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
     await expect(page.getByLabel("Demo amounts")).toContainText(loot);
     await expect(page.getByLabel("Demo amounts")).toContainText("2/3");
     const moves = ["Move up", "Move right", "Move down", "Move left"];
@@ -218,7 +218,7 @@ test("new practice hunts show V6 rules without changing quest popup copy", async
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await page.getByRole("button", { name: "Play Hunt", exact: true }).click();
   await openDashboardPanel(page, "Reward rules");
   const dialog = page.getByRole("dialog", { name: "Reward rules" });
   await expect(dialog).toContainText("Rules V6");
