@@ -8,7 +8,7 @@ import {
   type Idl,
   type AnchorProvider,
 } from "@coral-xyz/anchor";
-import { Connection, Keypair, PublicKey, Transaction } from "@solana/web3.js";
+import { Connection, Keypair, PublicKey, SYSVAR_CLOCK_PUBKEY, Transaction } from "@solana/web3.js";
 import idl from "../src/lib/loot_or_lose.json";
 import { pda } from "../src/lib/hunt-chain";
 
@@ -230,6 +230,17 @@ async function fixture(page: Page, sessionControls = false) {
       case "getAccountInfo": {
         const key = rpc.params[0];
         let value: unknown = null;
+        if (key === SYSVAR_CLOCK_PUBKEY.toBase58()) {
+          const data = Buffer.alloc(40);
+          data.writeBigInt64LE(BigInt(Math.floor(Date.now() / 1000)), 32);
+          value = {
+            owner: "Sysvar1111111111111111111111111111111111111",
+            executable: false,
+            lamports: 1,
+            rentEpoch: 0,
+            data: [data.toString("base64"), "base64"],
+          };
+        }
         if (key === playerKey)
           value = await encode("huntPlayer", {
             authority,

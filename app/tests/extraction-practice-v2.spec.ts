@@ -27,7 +27,7 @@ test("main setup selects Practice and new local runs keep their stake without a 
   await page.goto("/extraction/setup");
   await expect(page.getByRole("button",{name:"Free Practice"})).toHaveAttribute("aria-pressed","true");
   await page.getByRole("button",{name:"Devnet"}).click();
-  await expect(page.getByRole("status")).toContainText("waiting for live VRF");
+  await expect(page.getByRole("status")).toContainText("remaining wallet checks");
   await page.getByRole("button",{name:"Free Practice"}).click();
   await page.getByRole("link",{name:"Continue to Practice"}).click();
   await expect(page).toHaveURL(/\/extraction\/v2$/);
@@ -42,6 +42,17 @@ test("main setup selects Practice and new local runs keep their stake without a 
   await dialog.getByRole("button",{name:"Forfeit run"}).click();
   await expect(page.getByRole("heading",{name:"Run forfeited"})).toBeVisible();
   await expect(page.getByLabel("Run status")).toContainText("$95.00");
+});
+test("Extraction setup keeps its back control beside the centered mode card", async ({page}) => {
+  await page.setViewportSize({width:1920,height:1080});
+  await page.goto("/extraction/setup");
+  const back=await page.getByRole("link",{name:"← Back"}).boundingBox();
+  const card=await page.locator(".extraction-setup > .extraction-panel").boundingBox();
+  expect(back).not.toBeNull();
+  expect(card).not.toBeNull();
+  expect(back!.width).toBeLessThan(200);
+  expect(Math.abs(back!.x-card!.x)).toBeLessThan(2);
+  expect(Math.abs(card!.x+card!.width/2-960)).toBeLessThan(2);
 });
 for(const [width,height] of [[375,667],[768,900],[1280,720],[844,390],[1920,1080]])
   test(`V2 Practice setup and board avoid overflow at ${width}x${height}`,async({page})=>{

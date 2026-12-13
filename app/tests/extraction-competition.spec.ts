@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { BN, Program, type Idl, type AnchorProvider } from "@coral-xyz/anchor";
-import { Connection, Keypair, PublicKey, SystemInstruction, SystemProgram } from "@solana/web3.js";
+import { Connection, Keypair, PublicKey, SYSVAR_CLOCK_PUBKEY, SystemInstruction, SystemProgram } from "@solana/web3.js";
 import idl from "../src/lib/loot_or_lose.json";
 import { base, program } from "../src/lib/chain";
 import { BorshInstructionCoder } from "@coral-xyz/anchor";
@@ -418,7 +418,19 @@ async function candidate(
       result = {
         context: { slot: 100 },
         value:
-          params[0] === pinnedEvent.toBase58()
+          params[0] === SYSVAR_CLOCK_PUBKEY.toBase58()
+            ? {
+                owner: "Sysvar1111111111111111111111111111111111111",
+                executable: false,
+                lamports: 1,
+                rentEpoch: 0,
+                data: [(() => {
+                  const data = Buffer.alloc(40);
+                  data.writeBigInt64LE(BigInt(Math.floor(Date.now() / 1000)), 32);
+                  return data.toString("base64");
+                })(), "base64"],
+              }
+            : params[0] === pinnedEvent.toBase58()
             ? eventInfo
             : params[0] === runKey.toBase58()
             ? runInfo

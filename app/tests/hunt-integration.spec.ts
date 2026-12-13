@@ -4,6 +4,7 @@ import {
   Connection,
   Keypair,
   PublicKey,
+  SYSVAR_CLOCK_PUBKEY,
   type AccountInfo,
 } from "@solana/web3.js";
 import type { AnchorWallet } from "@solana/wallet-adapter-react";
@@ -25,6 +26,23 @@ const wallet: AnchorWallet = {
   },
 };
 
+function clockAccount(timestamp: number): AccountInfo<Buffer> {
+  const data = Buffer.alloc(40);
+  data.writeBigInt64LE(BigInt(timestamp), 32);
+  return {
+    data,
+    executable: false,
+    lamports: 1,
+    owner: new PublicKey("Sysvar1111111111111111111111111111111111111"),
+    rentEpoch: 0,
+  };
+}
+function mockMissingAccountsWithClock(address: PublicKey) {
+  return Promise.resolve(address.equals(SYSVAR_CLOCK_PUBKEY)
+    ? clockAccount(Math.floor(Date.now() / 1000))
+    : null);
+}
+
 test("fresh preparation fits one packet and authorizes before delegating", async () => {
   const original = base.getAccountInfo;
   const flag = process.env.NEXT_PUBLIC_HUNT_V5_ENABLED,
@@ -32,10 +50,11 @@ test("fresh preparation fits one packet and authorizes before delegating", async
     pid = process.env.NEXT_PUBLIC_GAME_PROGRAM_ID;
   // chain.DEPLOYED_ID is evaluated on import, so this test's command sets public configuration.
   process.env.NEXT_PUBLIC_NETWORK = "devnet";
-  base.getAccountInfo = async () => null;
+  base.getAccountInfo = mockMissingAccountsWithClock;
   try {
     const result = await buildHuntPreparation(wallet, 200);
-    expect(result.session.expiresAt - Date.now() / 1000).toBeGreaterThan(235);
+    expect(result.session.expiresAt - Date.now() / 1000).toBeGreaterThan(215);
+    expect(result.session.expiresAt - Date.now() / 1000).toBeLessThanOrEqual(225);
     expect(
       result.combined.serialize({
         requireAllSignatures: false,
@@ -246,7 +265,7 @@ test("preflight and wallet rejection never upload a preparation", async () => {
     return "unexpected";
   };
   const original = base.getAccountInfo;
-  base.getAccountInfo = async () => null;
+  base.getAccountInfo = mockMissingAccountsWithClock;
   try {
     const { combined, session } = await buildHuntPreparation(wallet, 200);
     const rejecting = {

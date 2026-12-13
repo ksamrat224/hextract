@@ -146,7 +146,7 @@ function StakedExtractionRuntime({wallet}:{wallet:ReturnType<typeof useAnchorWal
   };
   if(!stakedExtractionEnabled)return <main className="extraction-shell"><Link href="/extraction/setup" className="extraction-back">← Setup</Link><h1>Devnet Extraction is awaiting verification</h1><p>New V2 runs are disabled. Use Practice or recover an existing Hunt or competition entry.</p></main>;
   const board={...INITIAL_DEMO,x:s?.x??1,y:s?.y??1,hp:s?.hp??100,opened:s?.opened??0,secondsLeft:180,outcome:s&&terminal(snapshot!.phase)?"escaped" as const:"active" as const};
-  return <main className="extraction-shell extraction-competition" aria-busy={busy}>
+  return <main className="extraction-shell extraction-competition extraction-staked" aria-busy={busy}>
     <header className="extraction-header"><div><span className="extraction-kicker">HEXTRACT · DEVNET · FICTIONAL DEMO CREDITS</span><h1>Staked Extraction</h1></div><Link href="/extraction/setup" className="extraction-back">← Setup</Link></header>
     <div className="extraction-intro"><span>Wallet-staked run · MagicBlock room VRF · no run countdown</span><HuntWalletCard/></div>
     {error&&<p role="alert" className="extraction-warning">{error}</p>}{message&&<p role="status">{message}</p>}
