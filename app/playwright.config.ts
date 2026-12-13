@@ -39,5 +39,12 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       timeout: 120000,
     },
+    {
+      command:
+        "NEXT_TEST_DIST=.next-three-tests NEXT_PUBLIC_STAKED_EXTRACTION_V2_ENABLED=false NEXT_PUBLIC_EXTRACTION_3D_PRACTICE_ENABLED=true npm run dev -- --hostname localhost --port 3256",
+      url: "http://localhost:3256",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120000,
+    },
   ],
 });

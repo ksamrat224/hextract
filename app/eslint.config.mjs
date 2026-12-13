@@ -9,6 +9,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".next-*/**",
     ".next-wager-tests/**",
     ".next-practice-tests/**",
     ".next-quest-tests/**",
